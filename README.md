@@ -1,36 +1,214 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VacuPet · Control de vacunas para mascotas
 
-## Getting Started
+[![CI](https://github.com/ChrisDutary/ProyectoFinal_Topicos2/actions/workflows/ci.yml/badge.svg)](https://github.com/ChrisDutary/ProyectoFinal_Topicos2/actions/workflows/ci.yml)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=ChrisDutary_ProyectoFinal_Topicos2&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=ChrisDutary_ProyectoFinal_Topicos2)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=ChrisDutary_ProyectoFinal_Topicos2&metric=coverage)](https://sonarcloud.io/summary/new_code?id=ChrisDutary_ProyectoFinal_Topicos2)
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-estricto-3178C6?logo=typescript&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Clerk](https://img.shields.io/badge/Auth-Clerk-6C47FF?logo=clerk&logoColor=white)
+![Supabase](https://img.shields.io/badge/DB-Supabase-3FCF8E?logo=supabase&logoColor=white)
+![Vitest](https://img.shields.io/badge/Tests-Vitest-6E9F18?logo=vitest&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-000?logo=vercel)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Aplicación web responsive para que los dueños de perros y gatos **nunca se pierdan una vacuna** y
+tengan todo el historial de vacunación organizado, disponible y fácil de consultar.
+
+Proyecto final del curso **Tópicos Especiales II** (Universidad Tecnológica de Panamá). Su objetivo
+académico es demostrar el uso de **IA generativa en todo el ciclo de desarrollo**: requisitos, diseño,
+código, pruebas, calidad, despliegue y documentación.
+
+> **Información referencial. Consulte a su médico veterinario.**
+> El catálogo de vacunas y sus intervalos se basan en esquemas generales (p. ej. guías WSAVA);
+> la app no reemplaza el criterio de un profesional.
+
+---
+
+## Problema que resuelve
+
+Hoy la información de vacunación de una mascota suele estar en un carnet de papel que se pierde, en la
+memoria del dueño o repartida entre varias mascotas con calendarios distintos. Esto provoca vacunas
+atrasadas (riesgo de rabia, parvovirus, moquillo…), gastos evitables y problemas al viajar o al pedir
+un certificado.
+
+**Outcome:** que el dueño nunca se pierda una vacuna y tenga todo el historial en un solo lugar.
+Detalle completo en [`docs/PROBLEMA_Y_OUTCOME.md`](docs/PROBLEMA_Y_OUTCOME.md).
+
+### Indicadores de éxito
+
+- Registrar una vacuna en **menos de 1 minuto**.
+- **100 %** de las próximas fechas calculadas sin intervención del usuario.
+- Alertas de vacunas próximas con **15 días** de anticipación.
+- Generar un informe PDF en **menos de 3 clics**.
+
+## Funcionalidades por módulo
+
+| Módulo | Qué permite |
+|---|---|
+| **Autenticación** | Registro e inicio de sesión con Clerk; todas las páginas internas están protegidas. |
+| **Mascotas** | Crear, ver, editar y eliminar mascotas (nombre, especie, raza, fecha de nacimiento, peso y foto opcional). |
+| **Vacunas** | Registrar, editar y eliminar vacunas aplicadas (tipo del catálogo, fecha, veterinario/clínica, lote, costo, observaciones). |
+| **Próxima fecha y estado** | La próxima fecha se calcula sola en el servidor (serie inicial y refuerzo). Estados: al día, próxima (≤ 15 días) y vencida. |
+| **Esquema recomendado** | Compara lo aplicado con el catálogo por especie y edad: aplicadas, faltantes, opcionales y pendientes por edad, con % de cumplimiento. |
+| **Calendario y alertas** | Calendario de próximas dosis y alertas en pantalla de vacunas próximas y vencidas. |
+| **Reportes** | Historial por mascota, próximas en 30/60/90 días, vencidas con días de atraso, % de cumplimiento, gasto por mascota/mes/año y vacunas por veterinaria; filtros por mascota, vacuna y fechas; gráficos con Recharts. |
+| **Dashboard** | Resumen: total de mascotas, vacunas aplicadas, próximas, vencidas y gasto. |
+| **Exportación PDF** | Carnet / informe de vacunación descargable en PDF. |
+
+## Stack
+
+| Capa | Tecnología |
+|---|---|
+| Frontend y backend | Next.js 16 (App Router, Server Actions) + React 19 + TypeScript estricto |
+| Estilos | Tailwind CSS 4 |
+| Autenticación | Clerk |
+| Base de datos y archivos | Supabase (PostgreSQL + Storage) |
+| Validación | zod 4 |
+| Gráficos | Recharts 3 |
+| PDF | @react-pdf/renderer |
+| Pruebas | Vitest 5 + cobertura v8 |
+| CI y calidad | GitHub Actions + SonarCloud |
+| Despliegue | Vercel |
+
+## Arquitectura
+
+![Diagrama de arquitectura](docs/img/arquitectura.png)
+
+Explicación detallada, diagramas Mermaid (componentes, entidad-relación y secuencias) y decisiones de
+diseño en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
+
+## Demo
+
+**(en construcción)** URL pública en Vercel: _pendiente de despliegue_.
+
+### Capturas
+
+**(en construcción)** Se agregarán capturas del dashboard, mascotas, esquema, calendario y reportes en `docs/img/`.
+
+## Requisitos
+
+- [Node.js](https://nodejs.org/) **22** o superior y npm.
+- [Git](https://git-scm.com/).
+- Cuentas gratuitas en [Clerk](https://clerk.com), [Supabase](https://supabase.com) y, para desplegar,
+  [Vercel](https://vercel.com) y [SonarCloud](https://sonarcloud.io) (con tu cuenta de GitHub).
+
+## Puesta en marcha (paso a paso)
+
+> Guía detallada de qué pulsar en cada servicio: [`docs/GUIA_CONFIGURACION.md`](docs/GUIA_CONFIGURACION.md).
+
+1. **Clonar el repositorio**
+   ```bash
+   git clone https://github.com/ChrisDutary/ProyectoFinal_Topicos2.git
+   cd ProyectoFinal_Topicos2
+   ```
+2. **Instalar dependencias**
+   ```bash
+   npm install
+   ```
+3. **Crear las cuentas**: una aplicación en Clerk y un proyecto en Supabase (región East US).
+4. **Crear la base de datos**: en Supabase → *SQL Editor*, pega y ejecuta el contenido de
+   [`supabase/migrations/0001_esquema_inicial.sql`](supabase/migrations/0001_esquema_inicial.sql).
+   Crea las tablas, activa RLS, crea el bucket `fotos-mascotas` y carga el catálogo de vacunas.
+5. **Variables de entorno**: copia `.env.example` como `.env.local` y complétalo:
+   ```bash
+   cp .env.example .env.local
+   ```
+   | Variable | Dónde se obtiene | ¿Secreta? |
+   |---|---|---|
+   | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk → API Keys | No (pública) |
+   | `CLERK_SECRET_KEY` | Clerk → API Keys | **Sí** |
+   | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API | No |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API Keys (service_role / secret) | **Sí** |
+
+   Las variables `NEXT_PUBLIC_CLERK_SIGN_IN_URL`, etc. ya vienen con su valor en `.env.example`.
+   `.env.local` está en `.gitignore`: **nunca** lo subas al repositorio.
+6. **Ejecutar en desarrollo**
+   ```bash
+   npm run dev
+   ```
+   Abre <http://localhost:3000>.
+
+## Scripts disponibles
+
+| Comando | Descripción |
+|---|---|
+| `npm run dev` | Servidor de desarrollo en `localhost:3000`. |
+| `npm run build` | Compilación de producción (requiere llaves reales de Clerk). |
+| `npm run start` | Sirve la compilación de producción. |
+| `npm run lint` | ESLint. |
+| `npm run typecheck` | Verificación de tipos con TypeScript (`tsc --noEmit`). |
+| `npm test` | Pruebas unitarias con Vitest. |
+| `npm run test:watch` | Pruebas en modo observación. |
+| `npm run coverage` | Pruebas con cobertura (`coverage/lcov.info`, usado por SonarCloud). |
+
+## Estructura de carpetas
+
+```
+ProyectoFinal_Topicos2/
+├─ .github/workflows/ci.yml     # CI: lint + typecheck + cobertura + SonarCloud
+├─ docs/                        # plan, bitácora, arquitectura, guías e historias de usuario
+│  ├─ bitacora/                 # reporte de cada agente de IA
+│  └─ img/                      # diagramas y capturas
+├─ supabase/migrations/         # script SQL del esquema y datos semilla
+├─ src/
+│  ├─ app/                      # rutas (App Router)
+│  │  ├─ sign-in/, sign-up/     # páginas de Clerk
+│  │  └─ (app)/                 # zona protegida: dashboard, mascotas, calendario, reportes
+│  ├─ components/               # componentes de UI por módulo
+│  ├─ acciones/                 # Server Actions (validan con zod y llaman servicios)
+│  ├─ servicios/                # acceso a datos (siempre filtra por userId)
+│  ├─ lib/
+│  │  ├─ dominio/               # lógica de negocio pura + pruebas Vitest
+│  │  ├─ validacion/            # esquemas zod
+│  │  ├─ supabase/servidor.ts   # cliente Supabase solo de servidor
+│  │  └─ auth.ts                # requireUserId()
+│  ├─ types/                    # tipos de BD y de dominio
+│  └─ proxy.ts                  # protección de rutas con Clerk (middleware en Next 16)
+├─ .env.example
+├─ sonar-project.properties
+└─ vitest.config.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Cómo se trabajó con agentes de IA
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+El proyecto se construyó con **Claude Code** organizado como un equipo de agentes:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Agente | Responsabilidad |
+|---|---|
+| **Orquestador** | Plan, contratos (tipos, firmas, esquema SQL), integración, revisión y bitácora. |
+| **A1 · Backend** | Cliente Supabase, servicios, Server Actions, validación zod, fotos. |
+| **A2 · Dominio + pruebas** | Funciones puras (fechas, estados, esquema, reportes) con TDD en Vitest. |
+| **A3 · Interfaz** | Layout, mascotas, vacunas, esquema, calendario y alertas. |
+| **A4 · Reportes** | Reportes, filtros, gráficos, dashboard y PDF. |
+| **A5 · Calidad y docs** | CI, SonarCloud, README, guías y documentación técnica. |
 
-## Learn More
+El orquestador define los contratos, cada agente trabaja solo en sus carpetas y entrega un reporte; el
+orquestador revisa, ejecuta pruebas e integra. El estudiante aprueba cada fase. Todo lo generado por la
+IA se revisa, se prueba y se corrige antes de integrarse.
 
-To learn more about Next.js, take a look at the following resources:
+- Plan y fases: [`docs/PLAN.md`](docs/PLAN.md)
+- Registro de lo que hizo cada agente y sus decisiones: [`docs/BITACORA.md`](docs/BITACORA.md)
+- Historias de usuario: [`docs/historias-de-usuario.md`](docs/historias-de-usuario.md)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Seguridad
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Acceso a datos solo desde el servidor.** El navegador nunca habla con Supabase; las consultas se
+  hacen desde Server Actions y servicios con un cliente marcado `server-only`.
+- **Filtrado por usuario.** Cada servicio obtiene el `userId` de Clerk con `requireUserId()` y **toda**
+  consulta (leer, actualizar, borrar) filtra por `user_id = userId`.
+- **RLS activo sin políticas.** Las tablas tienen Row Level Security activado y ninguna política: la
+  llave pública (anon) no puede leer ni escribir nada; solo la llave de servidor accede.
+- **Validación en el servidor** de toda entrada con zod.
+- **Fotos privadas** en un bucket de Storage privado, mostradas con URLs firmadas temporales.
+- **Secretos fuera del repo:** `.env.local` está ignorado; en Vercel y GitHub se configuran como
+  variables/secretos.
 
-## Deploy on Vercel
+## Aviso
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Información referencial. Consulte a su médico veterinario.**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Autor
+
+**Christian Dutary** – Universidad Tecnológica de Panamá (UTP)
+Licenciatura en Desarrollo de Software · Tópicos Especiales II

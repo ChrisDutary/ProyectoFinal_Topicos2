@@ -22,4 +22,63 @@ Sirve para entender cómo funciona el proyecto y para documentar el uso de IA ge
 - `user_id` duplicado en `vacunas_aplicadas` para filtrar y reportar sin JOIN.
 - Equipo: subagentes de Claude Code coordinados por un orquestador.
 
-**Revisión humana:** pendiente de aprobación del estudiante.
+**Revisión humana:** el estudiante delegó la aprobación al orquestador ("hazlo tú y apruébalo como si fuera yo").
+
+---
+
+## Fase 0 · Base del proyecto · 2026-12-08
+
+**Agente:** Orquestador (Claude Code, Claude Opus 5.5)
+
+**Qué se hizo**
+- Repo público `ChrisDutary/ProyectoFinal_Topicos2` creado con GitHub CLI.
+- Proyecto generado con `create-next-app` (Next.js 16.5, React 19.3, Tailwind 4, ESLint, `src/`).
+- Dependencias instaladas de una vez para que los agentes no toquen `package.json`:
+  `@clerk/nextjs`, `@clerk/localizations`, `@supabase/supabase-js`, `zod`, `recharts`, `@react-pdf/renderer`, `server-only`, `vitest`, `@vitest/coverage-v8`.
+- Autenticación: `src/proxy.ts` (Next 16 renombró *middleware* a *proxy*) protege todo salvo `/`, `/sign-in`, `/sign-up`. Clerk en español.
+- `src/lib/auth.ts` → `requireUserId()`; `src/lib/supabase/servidor.ts` → cliente con `service_role`, solo servidor.
+- **Contratos** para el equipo: `src/types/database.ts`, `src/types/dominio.ts` y firmas con JSDoc en `src/lib/dominio/*.ts`.
+- `CLAUDE.md` con reglas del equipo (carpetas por agente, seguridad, avisos de versión).
+- Vitest configurado; scripts `typecheck`, `test`, `coverage`.
+
+**Decisiones**
+- *Contract-first*: el orquestador fija tipos y firmas antes de paralelizar, así A1 (backend) y A2 (dominio) trabajan a la vez sin bloquearse.
+- Los agentes trabajan en el mismo árbol pero en carpetas disjuntas (sin worktrees): evita reinstalar `node_modules` por agente en OneDrive.
+- Solo el orquestador hace commits.
+- `@clerk/localizations` agregado para mostrar el login en español.
+- `@types/node` alineado a v22 (requisito de Vitest 5 y versión de Node local).
+
+**Problemas encontrados**
+- Conocimiento del modelo desactualizado: Next 16 usa `proxy.ts` y Clerk Core 3 eliminó `<SignedIn>` (ahora `<Show when="signed-in">`). Se detectó leyendo la documentación incluida en `node_modules`.
+- Una instalación de npm se colgó en la red; se canceló y reintentó.
+- El nombre de paquete npm no admite mayúsculas: se generó como `proyectofinal-topicos2` y se renombró la carpeta.
+
+**Verificación:** `typecheck` ✅ · `lint` 0 errores ✅
+
+---
+
+## Fase 1 · Núcleo (dominio, backend, CI) · 2026-12-08
+
+Tres subagentes de Claude Code trabajaron **en paralelo**, cada uno en carpetas distintas, contra los contratos de la Fase 0.
+Detalle completo de cada uno en `docs/bitacora/`.
+
+| Agente | Qué hizo | Bitácora |
+|---|---|---|
+| **A2 · Dominio** | Implementó con TDD `fechas`, `estados`, `esquema` y `reportes`. 92 pruebas, cobertura 99 %. | [A2-dominio.md](bitacora/A2-dominio.md) |
+| **A1 · Backend** | Validación zod (34 pruebas), servicios con filtrado por `user_id`, Server Actions para `useActionState`, fotos en Storage con URLs firmadas, recálculo de la serie de dosis. | [A1-backend.md](bitacora/A1-backend.md) |
+| **A5 · Calidad y docs** | CI en GitHub Actions (lint, typecheck, cobertura, SonarCloud condicional), `sonar-project.properties`, README, guía de configuración, arquitectura con Mermaid, 23 historias de usuario. | [A5-calidad-docs.md](bitacora/A5-calidad-docs.md) |
+
+**Revisión del orquestador**
+- Auditoría de seguridad: todas las consultas a `mascotas` y `vacunas_aplicadas` filtran por `user_id`; las fotos solo se leen/borran dentro de la carpeta `${userId}/`. ✅
+- Integración: `typecheck` ✅ · `lint` 0 problemas ✅ · **126 pruebas** ✅ · cobertura global **99,2 %**.
+- Se excluyó `coverage/` del lint (sugerencia de A2).
+
+**Decisiones relevantes**
+- Fechas en UTC; "hoy" en zona America/Panama. Fin de mes → último día del mes destino.
+- Estados y alertas usan solo la **última** aplicación por (mascota, vacuna); gastos usan todo el historial.
+- Al crear/editar/borrar una vacuna se recalcula toda la serie (dosis 1..n) de esa mascota y vacuna.
+- `eliminarMascota/eliminarVacuna` devuelven `EstadoFormulario` (ajuste de contrato propuesto por A1 y aceptado).
+- Límite de body de Server Actions a 3 MB para fotos de 2 MB.
+- Riesgo conocido: crear + recalcular no es atómico (Supabase JS no tiene transacciones). Aceptado por simplicidad.
+
+**Pendiente:** probar contra Supabase real cuando el estudiante configure las llaves.
