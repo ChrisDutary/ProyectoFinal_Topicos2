@@ -82,3 +82,28 @@ Detalle completo de cada uno en `docs/bitacora/`.
 - Riesgo conocido: crear + recalcular no es atómico (Supabase JS no tiene transacciones). Aceptado por simplicidad.
 
 **Pendiente:** probar contra Supabase real cuando el estudiante configure las llaves.
+
+---
+
+## Fase 2 · Pantallas, reportes y PDF · 2026-12-08
+
+Antes de paralelizar, el orquestador creó un **kit de UI compartido** (`src/components/ui`) y documentó en `CLAUDE.md`
+que el proyecto usa *Cache Components* (todo dato dinámico va en `<Suspense>`). Luego dos subagentes trabajaron en paralelo.
+
+| Agente | Qué hizo | Bitácora |
+|---|---|---|
+| **A3 · Interfaz** | Layout responsive (barra superior / inferior móvil) con banner de alertas; CRUD de mascotas con foto; registro/edición de vacunas con vista previa de la próxima fecha; esquema recomendado con % de cumplimiento, fichas y aviso referencial; calendario mensual; landing. 43 pruebas de utilidades de UI. | [A3-interfaz.md](bitacora/A3-interfaz.md) |
+| **A4 · Reportes** | Capa pura `src/lib/reportes` (7 informes, dashboard, carnet) sobre el dominio de A2; dashboard con KPIs y gráficos Recharts; página de reportes con pestañas y filtros por GET; PDF del informe y **carnet digital** con `@react-pdf/renderer` en Route Handlers protegidos. | [A4-reportes.md](bitacora/A4-reportes.md) |
+
+**Revisión e integración del orquestador**
+- Corrigió `sign-in`/`sign-up` (envueltos en `<Suspense>`), detectado por A3 y A4 al compilar.
+- Verificó que ningún componente cliente importe servicios y que las rutas PDF exijan sesión y filtren por usuario (404 si la mascota es ajena).
+- Resultado: `typecheck` ✅ · `lint` ✅ · **228 pruebas** ✅ · cobertura **99,7 %** · `next build` ✅ (17 rutas, con llaves de Clerk ficticias en variables de entorno).
+
+**Decisiones relevantes**
+- El estado de una dosis se calcula sobre el historial completo antes de filtrar (evita que una dosis vieja parezca vigente).
+- Cada informe aplica solo los filtros que tienen sentido para él; el formulario muestra solo esos.
+- PDF en 1 clic desde reportes y desde la ficha de la mascota (indicador de éxito: < 3 clics).
+- Exportación a Excel fuera de alcance (decisión de planificación).
+
+**Pendiente:** pruebas con Supabase real y despliegue (Fase 3).

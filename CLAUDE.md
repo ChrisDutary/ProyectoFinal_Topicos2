@@ -12,6 +12,12 @@ Recharts 3 · @react-pdf/renderer · Vitest 5.
 ## Avisos de versión (tu conocimiento puede estar desactualizado)
 - **Next 16:** el middleware se llama `src/proxy.ts`. Lee `node_modules/next/dist/docs/` antes de usar APIs que no conozcas.
   `params` y `searchParams` de páginas son **Promise** (usar `await`). Hay tipos globales `PageProps<"/ruta">` y `LayoutProps<"/ruta">`.
+- **Cache Components activado** (`cacheComponents: true` en `next.config.ts`): todo acceso a datos dinámicos
+  (`auth()`, `currentUser()`, servicios, `searchParams`) debe estar dentro de un `<Suspense>` o el build falla.
+  Patrón: la página exporta un componente que renderiza `<Suspense fallback={...}><Contenido /></Suspense>` y
+  `Contenido` es async y carga los datos. Lee `node_modules/next/dist/docs/` sobre Cache Components antes de empezar.
+- **UI compartida:** usa `src/components/ui` (botones, tarjetas, `EstadoBadge`, `AvisoReferencial`, formato de fecha
+  `dd/mm/aaaa` y moneda `B/.`). Tema claro, color principal emerald, mobile-first.
 - **Clerk Core 3:** `<SignedIn>/<SignedOut>` ya NO existen → usar `<Show when="signed-in">`. `auth()` es async y se importa de `@clerk/nextjs/server`.
 - **zod 4:** `z.email()`, `z.iso.date()`, `error` en vez de `message`/`errorMap`.
 
