@@ -1,0 +1,25 @@
+# Mantenimiento: evita que Supabase (plan gratis) pause el proyecto por inactividad.
+# Una vez al día visita /api/salud de la app publicada, que hace una consulta mínima
+# a la base de datos. También se puede ejecutar a mano desde la pestaña Actions.
+name: Mantenimiento
+
+on:
+  schedule:
+    # Todos los días a las 12:17 UTC (7:17 a. m. en Panamá).
+    - cron: "17 12 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  mantener-activa:
+    name: Mantener activa la base de datos
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Visitar /api/salud
+        run: |
+          respuesta=$(curl --fail --silent --show-error --retry 3 --retry-delay 20 --max-time 30 \
+            https://vacupet.vercel.app/api/salud)
+          echo "$respuesta"
+          echo "$respuesta" | grep -q '"ok":true'

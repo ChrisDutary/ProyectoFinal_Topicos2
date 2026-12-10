@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icono, type NombreIcono } from "@/components/marca";
 import { construirQuery, PERIODOS } from "@/lib/reportes/parametros";
 import type { Periodo } from "@/lib/reportes/tipos";
 import type { Mascota } from "@/types/dominio";
@@ -9,15 +10,25 @@ function Chip({ href, activo, children }: { href: string; activo: boolean; child
       <Link
         href={href}
         aria-current={activo ? "page" : undefined}
-        className={`inline-flex min-h-9 items-center rounded-full px-3.5 py-1.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
+        className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium leading-none whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
           activo
-            ? "bg-emerald-600 text-white"
-            : "bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"
+            ? "bg-emerald-600 text-white shadow-sm"
+            : "bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-emerald-50 hover:text-emerald-800 hover:ring-emerald-200"
         }`}
       >
+        {activo && <Icono nombre="check" className="size-4" />}
         {children}
       </Link>
     </li>
+  );
+}
+
+function Etiqueta({ id, icono, children }: { id: string; icono: NombreIcono; children: React.ReactNode }) {
+  return (
+    <p id={id} className="mb-2.5 flex items-center gap-2 text-sm font-semibold text-slate-800">
+      <Icono nombre={icono} className="size-4 text-emerald-600" />
+      {children}
+    </p>
   );
 }
 
@@ -41,13 +52,11 @@ export function FiltrosReporte({
   const ordenadas = [...mascotas].sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4 rounded-2xl bg-white p-4 ring-1 ring-slate-200 sm:p-5">
       {ordenadas.length > 1 && (
         <nav aria-labelledby="filtro-mascota">
-          <p id="filtro-mascota" className="mb-1.5 text-sm font-medium text-slate-700">
-            Ver mascota
-          </p>
-          <ul className="flex flex-wrap gap-2">
+          <Etiqueta id="filtro-mascota" icono="mascotas">Ver mascota</Etiqueta>
+          <ul className="flex flex-wrap gap-2.5">
             <Chip href={url({ periodo })} activo={!mascotaId}>
               Todas
             </Chip>
@@ -60,10 +69,10 @@ export function FiltrosReporte({
         </nav>
       )}
       <nav aria-labelledby="filtro-periodo">
-        <p id="filtro-periodo" className="mb-1.5 text-sm font-medium text-slate-700">
-          Historial y gastos de
-        </p>
-        <ul className="flex flex-wrap gap-2">
+        <Etiqueta id="filtro-periodo" icono="calendario">
+          Período <span className="font-normal text-slate-500">(historial y gastos)</span>
+        </Etiqueta>
+        <ul className="flex flex-wrap gap-2.5">
           {PERIODOS.map((p) => (
             <Chip key={p.id} href={url({ mascotaId, periodo: p.id })} activo={p.id === periodo}>
               {p.etiqueta}

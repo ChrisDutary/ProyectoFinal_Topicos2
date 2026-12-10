@@ -243,3 +243,14 @@ alerta de foto, reportes por mascota, sin emojis) y el orquestador retomó las c
 **Calidad tras la Fase 5:** la Quality Gate falló por cobertura de código nuevo (75,7 %); se definió medir la cobertura sobre la lógica
 de negocio (`src/lib`) en `sonar-project.properties` → **Gate OK, cobertura 98,9 %**, 0 bugs, 0 vulnerabilidades, 0 *code smells*.
 Verificado en producción: crear mascota con avatar, cambiar avatar, quitar foto, reportes a 390 px sin desbordamiento.
+
+### Fase 5c · Mantenimiento automático y ajustes · 2026-12-09
+
+- **Pausa de Supabase:** el plan gratis pausa el proyecto tras ~1 semana con poca actividad (los datos se conservan y se reactiva con
+  *Resume project*). Para evitarlo se agregó `GET /api/salud` (pública, cuenta el catálogo sin devolver datos; `connection()` para que no se
+  pre-renderice con Cache Components) y el workflow `.github/workflows/mantenimiento.yml`, que la visita cada día a las 7:17 a. m. (Panamá).
+  Nota: GitHub desactiva los workflows programados si el repo pasa 60 días sin actividad.
+- **Filtros de Reportes:** más espacio y legibilidad (panel, etiquetas con ícono, chips más amplios con marca de selección).
+- **"No se agregó una vacuna":** el estudiante usaba su servidor local `npm run dev`, que se dañó (`WorkerExitError`, código 0xC0000142)
+  al reescribir/borrar muchos archivos con el servidor encendido. No era un error de la app: en producción se registró una vacuna de
+  prueba sin problemas (luego se borró). Solución: reiniciar el servidor local.
