@@ -179,3 +179,12 @@ análisis automático). El orquestador leyó los hallazgos con la API pública d
 
 **Pendiente:** la cobertura (99,7 % en Vitest) no aparece en SonarCloud porque el análisis automático no ejecuta pruebas.
 Para verla: desactivar *Automatic Analysis* y configurar el secret `SONAR_TOKEN` en GitHub (el CI ya tiene el paso listo).
+
+**Actualización · análisis desde CI (commit `1dec503`)**
+- El estudiante desactivó *Automatic Analysis* y generó el token; el orquestador lo guardó como secret `SONAR_TOKEN` en GitHub
+  (leído del `.env.local` y enviado por tubería a `gh secret set`, sin mostrarse) y agregó `workflow_dispatch` al CI.
+- Resultado: **Quality Gate: OK** · 0 bugs · 0 vulnerabilidades · 0 *code smells* · 0 *hotspots* · A/A/A · duplicación 0,0 % · 5 778 líneas.
+- **Cobertura en SonarCloud: 58,1 %.** Difiere del 99,7 % de Vitest porque SonarCloud mide **todo** `src/` (páginas, componentes y
+  servicios con Supabase), mientras que las pruebas unitarias cubren la **lógica de negocio** (`src/lib`: dominio, validación,
+  reportes y utilidades de UI), que es lo que pide el proyecto. La capa de interfaz y servicios se validó con las pruebas
+  end-to-end de la Fase 3a.
