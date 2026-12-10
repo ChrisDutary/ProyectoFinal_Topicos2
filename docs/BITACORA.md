@@ -188,3 +188,17 @@ Para verla: desactivar *Automatic Analysis* y configurar el secret `SONAR_TOKEN`
   servicios con Supabase), mientras que las pruebas unitarias cubren la **lógica de negocio** (`src/lib`: dominio, validación,
   reportes y utilidades de UI), que es lo que pide el proyecto. La capa de interfaz y servicios se validó con las pruebas
   end-to-end de la Fase 3a.
+
+---
+
+## Fase 4 · Cierre · 2026-12-09
+
+| Quién | Qué hizo |
+|---|---|
+| **Orquestador** | Tomó 13 capturas nuevas desde producción (escritorio y móvil, sesión iniciada y anónima); al revisarlas detectó y corrigió un bug visual (columna "Total" oculta en las tablas de gastos) y validó la corrección en producción; escribió [RESUMEN_USO_IA.md](RESUMEN_USO_IA.md); revisó README (manual, resumen, calidad, scripts) y verificó que no haya enlaces rotos. |
+| **A5 · Documentación** | Escribió el [MANUAL_USUARIO.md](MANUAL_USUARIO.md): 13 secciones con 17 capturas, ejemplo de serie inicial vs refuerzo, significado de estados, 10 preguntas frecuentes y aviso referencial. Bitácora: [A5-manual.md](bitacora/A5-manual.md). |
+
+**Verificación final:** typecheck ✅ · lint ✅ · 228 pruebas ✅ · CI ✅ · SonarCloud Quality Gate OK · producción en https://vacupet.vercel.app ✅
+
+**Estado del proyecto: terminado.** Pendientes opcionales: automatizar las pruebas end-to-end (p. ej. Playwright), función SQL para
+escrituras atómicas, dominio propio para usar Clerk en modo producción, y migrar `createRouteMatcher` cuando Clerk lo retire.

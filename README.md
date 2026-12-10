@@ -149,6 +149,8 @@ _Capturas tomadas durante las pruebas end-to-end con datos de prueba._
 | `npm test` | Pruebas unitarias con Vitest. |
 | `npm run test:watch` | Pruebas en modo observación. |
 | `npm run coverage` | Pruebas con cobertura (`coverage/lcov.info`, usado por SonarCloud). |
+| `npm run verificar:bd` | Verifica la conexión con Supabase, las tablas, el catálogo y el bucket de fotos. |
+| `npm run ver:vacunas` | Diagnóstico: lista las vacunas aplicadas con su próxima fecha calculada. |
 
 ## Estructura de carpetas
 
@@ -198,6 +200,20 @@ IA se revisa, se prueba y se corrige antes de integrarse.
 - Plan y fases: [`docs/PLAN.md`](docs/PLAN.md)
 - Registro de lo que hizo cada agente y sus decisiones: [`docs/BITACORA.md`](docs/BITACORA.md)
 - Historias de usuario: [`docs/historias-de-usuario.md`](docs/historias-de-usuario.md)
+- **Resumen del uso de IA** (métricas, errores detectados, límites y lecciones): [`docs/RESUMEN_USO_IA.md`](docs/RESUMEN_USO_IA.md)
+
+## Manual de usuario
+
+Guía paso a paso con capturas para el dueño de la mascota: [`docs/MANUAL_USUARIO.md`](docs/MANUAL_USUARIO.md).
+
+## Calidad
+
+| Indicador | Resultado |
+|---|---|
+| Pruebas unitarias (Vitest) | 228 · cobertura de la lógica de negocio 99,7 % |
+| Pruebas end-to-end con datos reales | 17 escenarios ✅ (ver bitácora, Fase 3a) |
+| SonarCloud | Quality Gate OK · 0 bugs · 0 vulnerabilidades · 0 code smells · A/A/A |
+| CI (GitHub Actions) | Lint, tipos, pruebas y SonarCloud en cada push |
 
 ## Seguridad
 
