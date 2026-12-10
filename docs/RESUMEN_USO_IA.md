@@ -66,7 +66,7 @@ flowchart TB
 |---|---|
 | Agentes de IA utilizados | 1 orquestador + 5 subagentes (6 lanzamientos; A5 participó dos veces) |
 | Tiempo de los subagentes | A1 ≈ 6 min · A2 ≈ 5 min · A5 ≈ 5 min · A3 ≈ 14 min · A4 ≈ 14 min · A5 manual ≈ 3 min (en paralelo por fase) |
-| Commits | 13 al cierre del proyecto, todos revisados por el orquestador |
+| Commits | 13 al cierre del proyecto (incluido este ajuste), todos revisados por el orquestador |
 | Código fuente | 105 archivos `.ts/.tsx`, ~7 100 líneas (sin pruebas) |
 | Pruebas unitarias | 228 en 20 archivos · cobertura de la lógica de negocio (`src/lib`) **99,7 %** |
 | Pruebas end-to-end | 17 escenarios (incluido aislamiento entre usuarios) |
