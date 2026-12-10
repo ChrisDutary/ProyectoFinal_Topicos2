@@ -48,7 +48,6 @@ export function FormMascota({ accion, hoy, mascota, fotoActualUrl, especieBloque
           required
           maxLength={60}
           autoComplete="off"
-          autoFocus={!editando}
           defaultValue={v("nombre", mascota?.nombre)}
           aria-invalid={!!err("nombre")}
           aria-describedby={idsDescripcion("nombre", false, !!err("nombre"))}

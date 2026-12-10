@@ -100,7 +100,6 @@ function Formulario({
           aria-invalid={!!err("vacuna_id")}
           aria-describedby={idsDescripcion("vacuna_id", false, !!err("vacuna_id"))}
           className={clasesInput(!!err("vacuna_id"))}
-          autoFocus={!registro && !vacunaInicial}
         >
           <option value="">Elige una vacuna…</option>
           {esenciales.length > 0 && (

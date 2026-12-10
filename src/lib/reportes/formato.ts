@@ -84,7 +84,8 @@ export function nombreArchivoPdf(prefijo: string, nombre: string, fecha: FechaIS
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    // Tras colapsar a un solo guion, basta quitar uno por extremo (regex lineal, sin backtracking).
+    .replace(/^-|-$/g, "");
   return [prefijo, slug, fecha].filter(Boolean).join("-") + ".pdf";
 }
 
