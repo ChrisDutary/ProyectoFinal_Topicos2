@@ -11,16 +11,19 @@ export function Tabla({
   columnas,
   children,
   pie,
+  compacta = false,
 }: {
   /** Leyenda accesible de la tabla (se muestra oculta para lectores de pantalla). */
   titulo: string;
   columnas: Columna[];
   children: ReactNode;
   pie?: ReactNode;
+  /** Tablas de pocas columnas en tarjetas angostas: sin ancho mínimo (evita que la última columna quede oculta). */
+  compacta?: boolean;
 }) {
   return (
-    <div className="-mx-4 overflow-x-auto sm:mx-0">
-      <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
+    <div className={compacta ? "overflow-x-auto" : "-mx-4 overflow-x-auto sm:mx-0"}>
+      <table className={`w-full border-collapse text-left text-sm ${compacta ? "" : "min-w-[34rem]"}`}>
         <caption className="sr-only">{titulo}</caption>
         <thead>
           <tr className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-600">

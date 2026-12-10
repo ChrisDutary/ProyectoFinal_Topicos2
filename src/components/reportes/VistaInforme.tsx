@@ -265,7 +265,7 @@ function VistaCumplimiento({ informe }: { informe: InformeCumplimiento }) {
 
 function TablaTotales({ titulo, columna, filas }: { titulo: string; columna: string; filas: TotalPorClave[] }) {
   return (
-    <Tabla titulo={titulo} columnas={[{ texto: columna }, { texto: "Total", alinear: "der" }]}>
+    <Tabla compacta titulo={titulo} columnas={[{ texto: columna }, { texto: "Total", alinear: "der" }]}>
       {filas.map((t) => (
         <tr key={t.clave}>
           <Celda>{t.etiqueta}</Celda>
