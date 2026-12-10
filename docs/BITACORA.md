@@ -254,3 +254,28 @@ Verificado en producción: crear mascota con avatar, cambiar avatar, quitar foto
 - **"No se agregó una vacuna":** el estudiante usaba su servidor local `npm run dev`, que se dañó (`WorkerExitError`, código 0xC0000142)
   al reescribir/borrar muchos archivos con el servidor encendido. No era un error de la app: en producción se registró una vacuna de
   prueba sin problemas (luego se borró). Solución: reiniciar el servidor local.
+
+### Fase 6 · Inicio, mascota compañera, Cuidado y formulario ampliado · 2026-12-10 (rama `feature/inicio-companero-cuidado`)
+
+Pedido del estudiante: una pestaña de inicio tras iniciar sesión (el panel de gráficas pasa a Reportes), una mascota "compañera"
+flotante tipo tamagotchi, un formulario con más datos opcionales y una sección de aseo inspirada en una app de referencia.
+Se trabajó en una **rama aparte**; el merge a `main` queda pendiente de aprobación del estudiante.
+
+- **Orquestador (contratos):** migración `0003_datos_extra_mascota.sql` (sexo, esterilizado, color, microchip, alergias, notas y
+  `principal` con índice único parcial: máx. una compañera por usuario), tipos en `database.ts`/`dominio.ts`, fixtures, 5 íconos
+  nuevos (inicio, cuidado, corazon, burbuja, cerrar), navegación de 5 pestañas (Inicio · Mascotas · Calendario · Cuidado · Reportes),
+  montaje de la compañera en el layout, enlaces `/dashboard` → `/inicio` y revalidación de rutas nuevas.
+- **A7 · Inicio** ([A7-inicio.md](bitacora/A7-inicio.md)): `/inicio` con frase de estado (verde/ámbar/rojo), "Lo que toca" con
+  "Registrar dosis" (vacuna preseleccionada), carrusel "Mis mascotas", accesos rápidos y bienvenida en 3 pasos. El panel de gráficas
+  pasa a `/reportes/panel` (botón "Ver panel con gráficas"); `/dashboard` redirige a `/inicio`.
+- **A8 · Compañera** ([A8-companero.md](bitacora/A8-companero.md)): botón circular con la foto/avatar de la mascota principal,
+  burbuja "¡Woof!"/"¡Miau!", panel tipo chat con avisos reales de vacunas, necesidades (comida, paseo/juego, baño/aseo, cariño)
+  que bajan con el tiempo y acciones; lógica pura en `src/lib/companero` (56 pruebas).
+- **A9 · Formulario** ([A9-formulario.md](bitacora/A9-formulario.md)): secciones plegables con campos opcionales, casilla
+  "Mostrar como mi mascota compañera", ficha y carnet PDF con los datos nuevos.
+- **A10 · Cuidado** ([A10-cuidado.md](bitacora/A10-cuidado.md)): `/cuidado` con selector Perro/Gato, pestañas Aseo/Salud/Rutina,
+  tarjeta destacada, grilla de tarjetas ilustradas con favoritos, modales (`<dialog>`) con pasos y lista de verificación semanal.
+
+**Verificación (orquestador):** typecheck, lint, 390 pruebas y build OK. Probado en navegador a 390 px (sin scroll horizontal) y en
+escritorio: Inicio, compañera (abrir, acción "Pasear"), Cuidado (modal), formulario, Reportes → panel, redirección de `/dashboard`.
+**Requisito de despliegue:** ejecutar `0003_datos_extra_mascota.sql` en Supabase antes de crear/editar mascotas con la versión nueva.

@@ -40,7 +40,9 @@ async function sesionValida(): Promise<boolean> {
 
 /**
  * Crea una mascota. Uso: `useActionState(crearMascota, ESTADO_INICIAL)`.
- * Campos: nombre, especie, raza, fecha_nacimiento, peso_kg, foto (file, opcional).
+ * Campos: nombre, especie, fecha_nacimiento (obligatorios); raza, peso_kg, avatar,
+ * sexo ("macho"|"hembra"|""), esterilizado ("si"|"no"|""), color, microchip,
+ * alergias, notas, principal (checkbox) y foto (file), todos opcionales.
  * Éxito → redirige a `/mascotas/{id}`.
  */
 export async function crearMascota(

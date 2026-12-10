@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Mascota } from "@/types/dominio";
 import { edadLegible } from "@/lib/ui/edad";
 import { AvatarMascota, NOMBRE_ESPECIE } from "./AvatarMascota";
+import { NOMBRE_SEXO } from "./datosExtra";
 
 /** Tarjeta de la lista de mascotas; toda la tarjeta enlaza a la ficha. */
 export function TarjetaMascota({
@@ -31,7 +32,10 @@ export function TarjetaMascota({
           {NOMBRE_ESPECIE[mascota.especie]}
           {mascota.raza ? ` · ${mascota.raza}` : ""}
         </p>
-        <p className="text-sm text-slate-600">{edadLegible(mascota.fecha_nacimiento, hoy)}</p>
+        <p className="text-sm text-slate-600">
+          {edadLegible(mascota.fecha_nacimiento, hoy)}
+          {mascota.sexo && <span className="text-slate-500"> · {NOMBRE_SEXO[mascota.sexo]}</span>}
+        </p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {vencidas > 0 && (
             <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-800 ring-1 ring-inset ring-red-200">

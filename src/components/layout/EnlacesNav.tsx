@@ -3,9 +3,10 @@ import { Icono, type NombreIcono } from "@/components/marca";
 
 /** Secciones principales de la app (orden de la navegación). */
 export const SECCIONES: readonly { href: string; etiqueta: string; icono: NombreIcono }[] = [
-  { href: "/dashboard", etiqueta: "Panel", icono: "panel" },
+  { href: "/inicio", etiqueta: "Inicio", icono: "inicio" },
   { href: "/mascotas", etiqueta: "Mascotas", icono: "mascotas" },
   { href: "/calendario", etiqueta: "Calendario", icono: "calendario" },
+  { href: "/cuidado", etiqueta: "Cuidado", icono: "cuidado" },
   { href: "/reportes", etiqueta: "Reportes", icono: "reportes" },
 ];
 
@@ -52,7 +53,7 @@ export function EnlacesNav({
     );
   }
   return (
-    <ul className="grid grid-cols-4">
+    <ul className="grid grid-cols-5">
       {SECCIONES.map((s) => {
         const activa = esSeccionActiva(pathname, s.href);
         return (
@@ -65,7 +66,7 @@ export function EnlacesNav({
               }`}
             >
               <span
-                className={`flex h-7 w-12 items-center justify-center rounded-full ${activa ? "bg-emerald-50" : ""}`}
+                className={`flex h-7 w-11 items-center justify-center rounded-full ${activa ? "bg-emerald-50" : ""}`}
               >
                 <Icono nombre={s.icono} className="size-5" />
               </span>

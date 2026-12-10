@@ -74,7 +74,7 @@ function BotonesSesion() {
         </Link>
       </Show>
       <Show when="signed-in">
-        <Link href="/dashboard" className={`${clasesBoton("primario")} px-5 py-2.5 text-base`}>
+        <Link href="/inicio" className={`${clasesBoton("primario")} px-5 py-2.5 text-base`}>
           Ir a mi panel
         </Link>
         <Link href="/mascotas" className={`${clasesBoton("secundario")} px-5 py-2.5 text-base`}>

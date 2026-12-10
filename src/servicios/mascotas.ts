@@ -34,12 +34,42 @@ export async function obtenerMascota(id: string): Promise<Mascota | null> {
 }
 
 /**
- * Crea una mascota. Si viene foto, la sube después de insertar (la ruta
+ * Quita la marca de "compañera" (`principal`) a las mascotas del usuario,
+ * excepto `exceptoId`. Se llama ANTES de marcar otra como principal para
+ * respetar el índice único parcial `mascotas_una_principal_por_usuario`.
+ */
+async function desmarcarPrincipales(userId: string, exceptoId?: string): Promise<void> {
+  let consulta = getSupabase()
+    .from("mascotas")
+    .update({ principal: false })
+    .eq("user_id", userId)
+    .eq("principal", true);
+  if (exceptoId) consulta = consulta.neq("id", exceptoId);
+  const { error } = await consulta;
+  if (error) throw errorInterno("mascotas.desmarcarPrincipales", error);
+}
+
+/** true si el usuario aún no tiene mascotas (la primera se sugiere como compañera). */
+export async function esPrimeraMascota(): Promise<boolean> {
+  const userId = await requireUserId();
+  const { count, error } = await getSupabase()
+    .from("mascotas")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId);
+  if (error) throw errorInterno("mascotas.contar", error);
+  return (count ?? 0) === 0;
+}
+
+/**
+ * Crea una mascota. Si `datos.principal`, antes se desmarca la compañera
+ * anterior (máx. una por usuario). Si viene foto, la sube después de insertar (la ruta
  * usa el id) y guarda `foto_path`. Si la subida falla, se revierte el insert.
  */
 export async function crearMascota(datos: DatosMascota, foto?: File | null): Promise<Mascota> {
   const userId = await requireUserId();
   const supabase = getSupabase();
+
+  if (datos.principal) await desmarcarPrincipales(userId);
 
   const { data: creada, error } = await supabase
     .from("mascotas")
@@ -83,6 +113,7 @@ export type OpcionesFotoEdicion = {
  *  - No se puede cambiar la especie si ya tiene vacunas registradas
  *    (el catálogo depende de la especie).
  *  - La nueva fecha de nacimiento no puede ser posterior a una vacuna ya aplicada.
+ *  - Si `datos.principal`, las demás mascotas del usuario dejan de ser compañera.
  */
 export async function actualizarMascota(
   id: string,
@@ -118,6 +149,9 @@ export async function actualizarMascota(
       );
     }
   }
+
+  // Antes de subir la foto, para no dejarla huérfana si esto falla.
+  if (datos.principal && !actual.principal) await desmarcarPrincipales(userId, id);
 
   let nuevaRuta: string | null | undefined = undefined; // undefined = no cambia
   if (opciones.foto) {

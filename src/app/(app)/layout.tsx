@@ -5,6 +5,7 @@ import { Logo } from "@/components/marca";
 import { BannerAlertas } from "@/components/layout/BannerAlertas";
 import { EnlacesNav } from "@/components/layout/EnlacesNav";
 import { NavActiva } from "@/components/layout/NavActiva";
+import { Companero } from "@/components/companero/Companero";
 
 /**
  * Layout de la zona protegida (proxy.ts exige sesión).
@@ -31,8 +32,8 @@ export default function LayoutApp({ children }: { children: React.ReactNode }) {
           className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-2.5"
         >
           <Link
-            href="/dashboard"
-            aria-label="VacuPet, ir al panel"
+            href="/inicio"
+            aria-label="VacuPet, ir al inicio"
             className="shrink-0 rounded text-lg text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
           >
             <Logo />
@@ -53,6 +54,11 @@ export default function LayoutApp({ children }: { children: React.ReactNode }) {
       <main id="contenido" className="mx-auto w-full min-w-0 max-w-5xl flex-1 px-4 pt-6 pb-24 break-words sm:pb-10">
         {children}
       </main>
+
+      {/* Mascota compañera flotante (estilo tamagotchi). */}
+      <Suspense fallback={null}>
+        <Companero />
+      </Suspense>
 
       <nav
         aria-label="Principal (móvil)"

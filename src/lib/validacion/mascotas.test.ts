@@ -29,6 +29,13 @@ describe("esquema de mascota", () => {
       fecha_nacimiento: "2024-01-10",
       peso_kg: null,
       avatar: null,
+      sexo: null,
+      esterilizado: null,
+      color: null,
+      microchip: null,
+      alergias: null,
+      notas: null,
+      principal: false,
     });
   });
 
@@ -92,6 +99,67 @@ describe("esquema de mascota", () => {
   });
 });
 
+describe("datos extra opcionales de la mascota", () => {
+  it("acepta todos los datos extra y los normaliza", () => {
+    const r = esquema.parse({
+      ...valida,
+      sexo: "hembra",
+      esterilizado: "si",
+      color: "  Atigrado  ",
+      microchip: "985-1120 00A",
+      alergias: "Pollo",
+      notas: "Le asustan los truenos.",
+      principal: "on",
+    });
+    expect(r).toMatchObject({
+      sexo: "hembra",
+      esterilizado: true,
+      color: "Atigrado",
+      microchip: "985-1120 00A",
+      alergias: "Pollo",
+      notas: "Le asustan los truenos.",
+      principal: true,
+    });
+  });
+
+  it("esterilizado: Sí / No / No sé → true / false / null", () => {
+    expect(esquema.parse({ ...valida, esterilizado: "si" }).esterilizado).toBe(true);
+    expect(esquema.parse({ ...valida, esterilizado: "no" }).esterilizado).toBe(false);
+    expect(esquema.parse({ ...valida, esterilizado: "" }).esterilizado).toBeNull();
+    expect(esquema.parse({ ...valida, esterilizado: null }).esterilizado).toBeNull();
+    expect(errores({ ...valida, esterilizado: "tal vez" }).esterilizado).toBeDefined();
+  });
+
+  it("sexo vacío → null y rechaza valores desconocidos", () => {
+    expect(esquema.parse({ ...valida, sexo: "" }).sexo).toBeNull();
+    expect(esquema.parse({ ...valida, sexo: "macho" }).sexo).toBe("macho");
+    expect(errores({ ...valida, sexo: "otro" }).sexo).toBeDefined();
+  });
+
+  it("principal: solo un checkbox marcado es true", () => {
+    expect(esquema.parse({ ...valida, principal: "on" }).principal).toBe(true);
+    expect(esquema.parse({ ...valida, principal: null }).principal).toBe(false);
+    expect(esquema.parse({ ...valida, principal: "off" }).principal).toBe(false);
+  });
+
+  it("respeta los límites de largo del SQL", () => {
+    expect(esquema.safeParse({ ...valida, color: "c".repeat(40) }).success).toBe(true);
+    expect(errores({ ...valida, color: "c".repeat(41) }).color).toBeDefined();
+    expect(esquema.safeParse({ ...valida, microchip: "1".repeat(30) }).success).toBe(true);
+    expect(errores({ ...valida, microchip: "1".repeat(31) }).microchip).toBeDefined();
+    expect(esquema.safeParse({ ...valida, alergias: "a".repeat(300) }).success).toBe(true);
+    expect(errores({ ...valida, alergias: "a".repeat(301) }).alergias).toBeDefined();
+    expect(esquema.safeParse({ ...valida, notas: "n".repeat(500) }).success).toBe(true);
+    expect(errores({ ...valida, notas: "n".repeat(501) }).notas).toBeDefined();
+  });
+
+  it("rechaza microchips con caracteres no permitidos", () => {
+    expect(errores({ ...valida, microchip: "123#456" }).microchip?.[0]).toMatch(/letras, números/);
+    expect(errores({ ...valida, microchip: "<script>" }).microchip).toBeDefined();
+    expect(esquema.parse({ ...valida, microchip: "   " }).microchip).toBeNull();
+  });
+});
+
 describe("lectura del FormData de mascota", () => {
   it("lee solo los campos esperados y el checkbox quitar_foto", () => {
     const fd = new FormData();
@@ -105,5 +173,7 @@ describe("lectura del FormData de mascota", () => {
     expect("otro" in campos).toBe(false);
     expect(quiereQuitarFoto(fd)).toBe(true);
     expect(quiereQuitarFoto(new FormData())).toBe(false);
+    expect(campos.principal).toBeNull();
+    expect(campos.sexo).toBeNull();
   });
 });

@@ -6,13 +6,44 @@ import { z } from "zod";
 import { hoyISO } from "@/lib/dominio/fechas";
 import { esAvatarValido } from "@/lib/marca/avatares";
 import type { FechaISO } from "@/types/dominio";
-import { aNumeroOpcional, fechaISO, leerCampos, restarAnios, textoOpcional } from "./comun";
+import { aNumeroOpcional, fechaISO, leerCampos, restarAnios, textoOpcional, vacioANull } from "./comun";
 
 /** Edad máxima aceptada para una mascota. */
 export const EDAD_MAXIMA_ANIOS = 30;
 
 /** `name` de los inputs del formulario de mascota (además de `foto` y `quitar_foto`). */
-export const CAMPOS_MASCOTA = ["nombre", "especie", "raza", "fecha_nacimiento", "peso_kg", "avatar"] as const;
+export const CAMPOS_MASCOTA = [
+  "nombre",
+  "especie",
+  "raza",
+  "fecha_nacimiento",
+  "peso_kg",
+  "avatar",
+  "sexo",
+  "esterilizado",
+  "color",
+  "microchip",
+  "alergias",
+  "notas",
+  "principal",
+] as const;
+
+/** Microchip: letras, números, guiones y espacios (el SQL limita a 30). */
+const PATRON_MICROCHIP = /^[A-Za-z0-9 -]+$/;
+
+/** Select/radio "Sí / No / No sé" → true / false / null. Otro valor se deja para que zod lo rechace. */
+export function aBooleanoOpcional(valor: unknown): unknown {
+  const v = vacioANull(valor);
+  if (v === null || typeof v === "boolean") return v;
+  if (v === "si") return true;
+  if (v === "no") return false;
+  return v;
+}
+
+/** Checkbox marcado ("on", "true", "1" o true) → true; cualquier otro valor → false. */
+export function aCasilla(valor: unknown): boolean {
+  return valor === true || valor === "on" || valor === "true" || valor === "1";
+}
 
 /**
  * Crea el esquema de mascota. `hoy` se puede inyectar (tests); por defecto
@@ -43,6 +74,23 @@ export function crearEsquemaMascota(hoy: FechaISO = hoyISO()) {
     ),
     /** Avatar ilustrado (opcional). Vacío → null; si viene, debe ser de la misma especie. */
     avatar: textoOpcional(50, "El avatar"),
+    // ----- Datos extra, todos opcionales (migración 0003) -----
+    sexo: z.preprocess(
+      vacioANull,
+      z.enum(["macho", "hembra"], { error: "Elige macho, hembra o déjalo sin indicar." }).nullable(),
+    ),
+    esterilizado: z.preprocess(
+      aBooleanoOpcional,
+      z.boolean({ error: "Elige Sí, No o No sé." }).nullable(),
+    ),
+    color: textoOpcional(40, "El color"),
+    microchip: textoOpcional(30, "El microchip").refine((v) => v === null || PATRON_MICROCHIP.test(v), {
+      error: "El microchip solo admite letras, números, guiones y espacios.",
+    }),
+    alergias: textoOpcional(300, "Alergias o condiciones"),
+    notas: textoOpcional(500, "Las notas"),
+    /** Mascota compañera (checkbox). Sin marcar → false. */
+    principal: z.preprocess(aCasilla, z.boolean()),
   }).superRefine((m, ctx) => {
     if (m.avatar && !esAvatarValido(m.avatar, m.especie)) {
       ctx.addIssue({ code: "custom", path: ["avatar"], message: "Elige un avatar de la lista para esta especie." });
@@ -59,6 +107,5 @@ export function leerFormMascota(formData: FormData) {
 
 /** true si el checkbox `quitar_foto` viene marcado. */
 export function quiereQuitarFoto(formData: FormData): boolean {
-  const v = formData.get("quitar_foto");
-  return v === "on" || v === "true" || v === "1";
+  return aCasilla(formData.get("quitar_foto"));
 }

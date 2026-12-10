@@ -35,7 +35,8 @@ export function estadoDesdeError(contexto: string, error: unknown): EstadoFormul
  * `/mascotas` como layout cubre `/mascotas`, `/mascotas/[id]` y sus subpáginas.
  */
 export function revalidarRutasApp(): void {
-  revalidatePath("/dashboard");
+  revalidatePath("/inicio");
+  revalidatePath("/reportes/panel");
   revalidatePath("/mascotas", "layout");
   revalidatePath("/calendario");
   revalidatePath("/reportes");

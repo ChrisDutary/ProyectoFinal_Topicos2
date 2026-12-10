@@ -14,7 +14,7 @@ export function ErrorCarga({ retry }: { retry: () => void }) {
       <p className="text-sm text-slate-600">Inténtalo de nuevo en unos segundos.</p>
       <div className="flex flex-wrap justify-center gap-2">
         <Boton onClick={() => retry()}>Reintentar</Boton>
-        <BotonEnlace href="/dashboard" variante="secundario">
+        <BotonEnlace href="/inicio" variante="secundario">
           Ir al panel
         </BotonEnlace>
       </div>
