@@ -8,6 +8,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Permite ejecutarlo a mano desde la pestaña Actions de GitHub.
+  workflow_dispatch:
 
 permissions:
   contents: read
