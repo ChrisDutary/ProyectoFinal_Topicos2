@@ -144,3 +144,17 @@ y dos scripts nuevos: `npm run verificar:bd` (conexión, tablas, catálogo, buck
 - Clerk marca `createRouteMatcher` como deprecado y recomienda validar en cada recurso. La app **ya lo hace** (`requireUserId()` en
   cada servicio y en las rutas PDF); el proxy queda como defensa adicional. Migrar cuando Clerk publique la próxima versión mayor.
 - Datos de demostración conservados para capturas del manual: usuario `prueba_vacupet` con las mascotas Nono y Michi.
+
+---
+
+## Fase 3b · Despliegue en Vercel · 2026-12-09
+
+**Quién:** el estudiante importó el repo en Vercel (proyecto *VacuPet*, preset Next.js) cargando las variables con *Import .env*;
+el orquestador validó el despliegue.
+
+- URL de producción: **https://vacupet.vercel.app** (build en 51 s).
+- Validado en producción: landing, rutas protegidas (handshake de Clerk), inicio de sesión, dashboard con datos de Supabase,
+  lista de mascotas con fotos firmadas, carnet PDF, y creación + eliminación de una mascota con foto (Server Action con archivo).
+- Se usa la instancia de **desarrollo** de Clerk (Clerk no admite `*.vercel.app` como dominio de producción); aceptable para el proyecto académico.
+- README actualizado con la URL y capturas reales de las pruebas.
+- Despliegue continuo: cada push a `main` vuelve a desplegar automáticamente.

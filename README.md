@@ -80,11 +80,19 @@ diseño en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
 
 ## Demo
 
-**(en construcción)** URL pública en Vercel: _pendiente de despliegue_.
+🌐 **App en producción:** https://vacupet.vercel.app
+
+Crea una cuenta gratis para probarla (Clerk en modo desarrollo: verás la etiqueta *Development mode* en el login).
 
 ### Capturas
 
-**(en construcción)** Se agregarán capturas del dashboard, mascotas, esquema, calendario y reportes en `docs/img/`.
+| Dashboard | Mis mascotas |
+|---|---|
+| ![Dashboard](docs/img/captura-dashboard.png) | ![Mascotas](docs/img/captura-mascotas.png) |
+| **Esquema recomendado** | **Calendario y alertas** |
+| ![Esquema](docs/img/captura-esquema.png) | ![Calendario](docs/img/captura-calendario.png) |
+
+_Capturas tomadas durante las pruebas end-to-end con datos de prueba._
 
 ## Requisitos
 
