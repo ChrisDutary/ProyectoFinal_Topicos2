@@ -107,3 +107,40 @@ que el proyecto usa *Cache Components* (todo dato dinámico va en `<Suspense>`).
 - Exportación a Excel fuera de alcance (decisión de planificación).
 
 **Pendiente:** pruebas con Supabase real y despliegue (Fase 3).
+
+---
+
+## Fase 3a · Pruebas con datos reales (Supabase + Clerk) · 2026-12-09
+
+**Agente:** Orquestador. El estudiante configuró Supabase (ejecutó la migración) y las llaves en `.env.local`.
+
+**Herramientas:** servidor `next dev`, navegador embebido de Orca controlado por CLI (formularios llenados como un usuario real),
+usuarios de prueba creados con la API de Clerk (correos `+clerk_test`, código de verificación de prueba `424242`),
+y dos scripts nuevos: `npm run verificar:bd` (conexión, tablas, catálogo, bucket) y `npm run ver:vacunas` (diagnóstico).
+
+**Corrección de configuración:** la URL de Supabase se había copiado con el sufijo `/rest/v1/`; se dejó solo la URL base.
+
+| # | Prueba | Resultado |
+|---|---|---|
+| 1 | Conexión a Supabase, 3 tablas, catálogo con 10 vacunas (6 perro, 4 gato), bucket privado de 2 MB | ✅ |
+| 2 | Acceso a la API de Supabase sin llave válida rechazado (HTTP 401) | ✅ |
+| 3 | Rutas protegidas sin sesión redirigen a `/sign-in` | ✅ |
+| 4 | Registro/inicio de sesión con Clerk (incluida verificación de dispositivo nuevo) | ✅ |
+| 5 | Crear mascota con foto (subida a Storage, mostrada con URL firmada) y peso con coma decimal (`8,5`) | ✅ |
+| 6 | Validaciones: fecha de nacimiento futura y peso negativo muestran errores por campo y se conservan los datos | ✅ |
+| 7 | Serie DHPP registrada **desordenada** (13-jul, 24-ago, 03-ago): el servidor recalculó dosis 1 → +3 sem, dosis 2 → +3 sem, dosis 3 → +12 meses | ✅ |
+| 8 | Estados: Leptospirosis 1 de 2 dosis → vencida (78 días); antirrábica felina → próxima (6 días); resto al día | ✅ |
+| 9 | Vacuna de perro inyectada manipulando el HTML en un gato → rechazada por el servidor | ✅ |
+| 10 | Dashboard: KPIs, gasto total B/. 108.50 (verificado a mano), dona por estado, cumplimiento (Nono 100 %, Michi 50 %) | ✅ |
+| 11 | Esquema recomendado con aviso referencial, aplicadas/opcionales/faltantes y fichas | ✅ |
+| 12 | Calendario mensual y lista de alertas; banner global "1 vencida y 1 próxima" | ✅ |
+| 13 | PDF: carnet y 3 informes (`application/pdf`, tildes y ñ correctas, dosis anteriores "Reemplazada") | ✅ |
+| 14 | **Aislamiento entre usuarios:** un segundo usuario no ve la lista, ficha, edición, esquema ni registro de vacunas de una mascota ajena ("No encontramos esta mascota") y su carnet PDF da 404 | ✅ |
+| 15 | Editar fecha de vacuna (vencida → al día, próxima recalculada) | ✅ |
+| 16 | Eliminar vacuna y eliminar mascota (con confirmación) | ✅ |
+| 17 | Log del servidor sin errores de ejecución | ✅ |
+
+**Observaciones**
+- Clerk marca `createRouteMatcher` como deprecado y recomienda validar en cada recurso. La app **ya lo hace** (`requireUserId()` en
+  cada servicio y en las rutas PDF); el proxy queda como defensa adicional. Migrar cuando Clerk publique la próxima versión mayor.
+- Datos de demostración conservados para capturas del manual: usuario `prueba_vacupet` con las mascotas Nono y Michi.

@@ -10,7 +10,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
-    "coverage": "vitest run --coverage --passWithNoTests"
+    "coverage": "vitest run --coverage --passWithNoTests",
+    "verificar:bd": "node --env-file=.env.local scripts/verificar-bd.mjs",
+    "ver:vacunas": "node --env-file=.env.local scripts/ver-vacunas.mjs"
   },
   "dependencies": {
     "@clerk/localizations": "^4.29.2",
