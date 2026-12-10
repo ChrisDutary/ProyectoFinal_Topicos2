@@ -4,6 +4,7 @@
  */
 import { z } from "zod";
 import { hoyISO } from "@/lib/dominio/fechas";
+import { esAvatarValido } from "@/lib/marca/avatares";
 import type { FechaISO } from "@/types/dominio";
 import { aNumeroOpcional, fechaISO, leerCampos, restarAnios, textoOpcional } from "./comun";
 
@@ -11,7 +12,7 @@ import { aNumeroOpcional, fechaISO, leerCampos, restarAnios, textoOpcional } fro
 export const EDAD_MAXIMA_ANIOS = 30;
 
 /** `name` de los inputs del formulario de mascota (además de `foto` y `quitar_foto`). */
-export const CAMPOS_MASCOTA = ["nombre", "especie", "raza", "fecha_nacimiento", "peso_kg"] as const;
+export const CAMPOS_MASCOTA = ["nombre", "especie", "raza", "fecha_nacimiento", "peso_kg", "avatar"] as const;
 
 /**
  * Crea el esquema de mascota. `hoy` se puede inyectar (tests); por defecto
@@ -40,6 +41,12 @@ export function crearEsquemaMascota(hoy: FechaISO = hoyISO()) {
         .lt(200, { error: "El peso debe ser menor que 200 kg." })
         .nullable(),
     ),
+    /** Avatar ilustrado (opcional). Vacío → null; si viene, debe ser de la misma especie. */
+    avatar: textoOpcional(50, "El avatar"),
+  }).superRefine((m, ctx) => {
+    if (m.avatar && !esAvatarValido(m.avatar, m.especie)) {
+      ctx.addIssue({ code: "custom", path: ["avatar"], message: "Elige un avatar de la lista para esta especie." });
+    }
   });
 }
 

@@ -18,6 +18,9 @@ Recharts 3 · @react-pdf/renderer · Vitest 5.
   `Contenido` es async y carga los datos. Lee `node_modules/next/dist/docs/` sobre Cache Components antes de empezar.
 - **UI compartida:** usa `src/components/ui` (botones, tarjetas, `EstadoBadge`, `AvisoReferencial`, formato de fecha
   `dd/mm/aaaa` y moneda `B/.`). Tema claro, color principal emerald, mobile-first.
+- **Sin emojis en la UI (Fase 5):** logo, íconos y avatares salen de `src/components/marca` (`<Logo/>`, `<Icono nombre=…/>`,
+  `<AvatarIlustrado/>`). Estilo minimalista **lineal**: trazo `currentColor`, sin relleno. Imagen de mascota: siempre
+  `<AvatarMascota url nombre especie avatar tamano/>` (foto si hay; si no, avatar ilustrado). Catálogo en `src/lib/marca/avatares.ts`.
 - **Clerk Core 3:** `<SignedIn>/<SignedOut>` ya NO existen → usar `<Show when="signed-in">`. `auth()` es async y se importa de `@clerk/nextjs/server`.
 - **zod 4:** `z.email()`, `z.iso.date()`, `error` en vez de `message`/`errorMap`.
 

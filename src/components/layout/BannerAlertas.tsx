@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
+import { Icono } from "@/components/marca";
 import { alertas } from "@/lib/dominio/estados";
 import { hoyISO } from "@/lib/dominio/fechas";
 import { listarVacunasUsuario } from "@/servicios/vacunas";
@@ -28,8 +29,9 @@ export async function BannerAlertas() {
   if (pendientes.length === 0) {
     return (
       <div className="border-b border-emerald-200 bg-emerald-50">
-        <p className="mx-auto max-w-5xl px-4 py-2 text-sm text-emerald-900">
-          ✅ Todo al día: no hay vacunas vencidas ni próximas en los siguientes 15 días.
+        <p className="mx-auto flex max-w-5xl items-start gap-2 px-4 py-2 text-sm text-emerald-900">
+          <Icono nombre="check" className="mt-0.5 size-4 shrink-0 text-emerald-700" />
+          <span>Todo al día: no hay vacunas vencidas ni próximas en los siguientes 15 días.</span>
         </p>
       </div>
     );
@@ -42,8 +44,12 @@ export async function BannerAlertas() {
         role="status"
         className="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-2 text-sm sm:flex-row sm:items-center sm:justify-between"
       >
-        <p className={hayVencidas ? "text-red-900" : "text-amber-900"}>
-          <span aria-hidden>{hayVencidas ? "⚠️ " : "⏰ "}</span>
+        <p className={`flex items-start gap-2 ${hayVencidas ? "text-red-900" : "text-amber-900"}`}>
+          <Icono
+            nombre={hayVencidas ? "alerta" : "reloj"}
+            className={`mt-0.5 size-4 shrink-0 ${hayVencidas ? "text-red-600" : "text-amber-600"}`}
+          />
+          <span>
           {hayVencidas && (
             <strong>
               {vencidas} {vencidas === 1 ? "vacuna vencida" : "vacunas vencidas"}
@@ -56,14 +62,16 @@ export async function BannerAlertas() {
             </strong>
           )}
           {proximas > 0 && " (en 15 días o menos)"}.
+          </span>
         </p>
         <Link
           href="/calendario"
-          className={`font-medium underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+          className={`inline-flex items-center gap-1 self-start pl-6 font-medium underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 sm:self-auto sm:pl-0 ${
             hayVencidas ? "text-red-800" : "text-amber-800"
           }`}
         >
-          Ver alertas en el calendario →
+          Ver alertas en el calendario
+          <Icono nombre="flecha-derecha" className="size-4" />
         </Link>
       </div>
     </div>

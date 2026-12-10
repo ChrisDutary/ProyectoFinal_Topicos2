@@ -1,83 +1,71 @@
 import { describe, expect, it } from "vitest";
 import { crearDatos, HOY } from "./__fixtures__";
 import { construirCarnet } from "./carnet";
-import { construirInforme } from "./informes";
-import { INFORMES } from "./parametros";
-import {
-  documentoDeInforme,
-  fichaCarnet,
-  seccionesCarnet,
-  seccionesDeInforme,
-  textoEmision,
-} from "./tablas";
+import { construirReporteMascotas } from "./resumen";
+import { documentoReporte, fichaCarnet, seccionesCarnet, textoEmision } from "./tablas";
 
 const datos = crearDatos();
-const vacios = crearDatos({ mascotas: [], aplicaciones: [] });
 
-describe("seccionesDeInforme", () => {
-  it("cada fila tiene tantas celdas como columnas (todos los informes)", () => {
-    for (const meta of INFORMES) {
-      for (const d of [datos, vacios]) {
-        const secciones = seccionesDeInforme(construirInforme(meta.id, d, {}, HOY, 90));
-        expect(secciones.length).toBeGreaterThan(0);
-        for (const s of secciones) {
-          for (const fila of s.filas) expect(fila).toHaveLength(s.columnas.length);
-          if (s.anchos) expect(s.anchos).toHaveLength(s.columnas.length);
-        }
+describe("documentoReporte", () => {
+  const doc = documentoReporte(construirReporteMascotas(datos, HOY));
+
+  it("título, subtítulo, frase e indicadores", () => {
+    expect(doc.titulo).toBe("Reporte de vacunación");
+    expect(doc.subtitulo).toBe("Todas las mascotas · Todo el historial");
+    expect(doc.resumen).toMatch(/^Tienes 3 mascotas\./);
+    expect(doc.indicadores).toEqual([
+      ["Vencidas", "1"],
+      ["Sin aplicar", "0"],
+      ["Próximos 15 días", "1"],
+      ["Gasto del período", "B/. 130.50"],
+    ]);
+  });
+
+  it("cada fila tiene tantas celdas como columnas", () => {
+    const vacios = documentoReporte(construirReporteMascotas(crearDatos({ aplicaciones: [] }), HOY));
+    for (const d of [doc, vacios]) {
+      const secciones = [...d.generales, ...d.mascotas.flatMap((m) => m.secciones)];
+      for (const s of secciones) {
+        for (const fila of s.filas) expect(fila).toHaveLength(s.columnas.length);
+        expect(s.anchos).toHaveLength(s.columnas.length);
       }
     }
   });
 
-  it("historial formatea fechas, costo, guiones y estado", () => {
-    const [firulais] = seccionesDeInforme(construirInforme("historial", datos, {}, HOY, 30));
-    expect(firulais.titulo).toBe("Firulais");
-    const a2 = firulais.filas.find((f) => f[0] === "10/01/2025")!;
-    expect(a2).toEqual(["10/01/2025", "Antirrábica", "Clínica Sol", "L-77", "B/. 15.50", "10/01/2026", "Vencida"]);
-    const a1 = firulais.filas.find((f) => f[0] === "10/01/2024")!;
-    expect(a1[3]).toBe("—");
-    expect(a1[6]).toBe("Reemplazada");
+  it("bloque de una mascota: línea, protección, pendientes, próximas, historial y gasto", () => {
+    const [firulais, , nono] = doc.mascotas;
+    expect(firulais.nombre).toBe("Firulais");
+    expect(firulais.linea).toBe("Perro · Mestizo · 2 años");
+    expect(firulais.proteccion).toBe("Protección: 50 %. Le falta 1 vacuna esencial.");
+    const [ahora, proximas, historial] = firulais.secciones;
+    expect(ahora.filas[0]).toEqual([
+      "Antirrábica",
+      "Vencida",
+      "Le toca el refuerzo desde el 10/01/2026 (hace 156 días). Protege contra: Rabia.",
+    ]);
+    expect(proximas.filas[0]).toEqual(["Polivalente DHPP", "Refuerzo", "25/06/2026", "En 10 días", "Próxima"]);
+    expect(historial.titulo).toBe("Historial (todo el historial)");
+    expect(historial.filas[0]).toEqual(["01/03/2026", "Leptospirosis", "Sin especificar", "B/. 20.00"]);
+    expect(historial.filas.find((f) => f[0] === "22/03/2024")?.[3]).toBe("—");
+    expect(firulais.gasto).toBe(
+      "Gasto en vacunas: B/. 100.50 (2024: B/. 65.00 · 2025: B/. 15.50 · 2026: B/. 20.00). 1 vacuna sin costo registrado",
+    );
+    expect(nono.linea).toBe("Gato · 6 semanas");
+    expect(nono.proteccion).toBe("Protección: Aún es muy joven para sus vacunas esenciales.");
+    expect(nono.secciones[0].filas).toEqual([]);
+    expect(nono.secciones[0].pie).toBe("Cuando tenga la edad: Triple felina (desde 8 semanas).");
+    expect(nono.gasto).toBe("Gasto en vacunas: B/. 0.00");
   });
 
-  it("faltantes incluye motivo y pendientes por edad", () => {
-    const secciones = seccionesDeInforme(construirInforme("faltantes", datos, {}, HOY, 30));
-    expect(secciones[0].titulo).toBe("Firulais · cumplimiento 50 %");
-    expect(secciones[0].filas[0]).toEqual(["Antirrábica", "Rabia", "Refuerzo vencido"]);
-    expect(secciones[2].filas[0][2]).toBe("Pendiente por edad (desde 8 semanas)");
-  });
-
-  it("próximas, vencidas, cumplimiento, gastos y veterinarias", () => {
-    const prox = seccionesDeInforme(construirInforme("proximas", datos, {}, HOY, 90))[0];
-    expect(prox.filas[0]).toEqual(["25/06/2026", "Firulais", "Polivalente DHPP", "En 10 días", "Próxima"]);
-    const venc = seccionesDeInforme(construirInforme("vencidas", datos, {}, HOY, 30))[0];
-    expect(venc.filas[0][3]).toBe("156");
-    const cum = seccionesDeInforme(construirInforme("cumplimiento", datos, {}, HOY, 30))[0];
-    expect(cum.filas[2]).toEqual(["Ñoño", "Gato", "0", "0", "0", "100 %"]);
-    expect(cum.pie).toBe("Promedio: 83 %");
-    const gastos = seccionesDeInforme(construirInforme("gastos", datos, {}, HOY, 30));
-    expect(gastos.map((s) => s.titulo)).toEqual(["Gasto por mascota", "Gasto por mes", "Gasto por año"]);
-    expect(gastos[0].pie).toBe("Total: B/. 130.50 (2 aplicación(es) sin costo no se suman)");
-    const vets = seccionesDeInforme(construirInforme("veterinarias", datos, {}, HOY, 30))[0];
+  it("sin aplicar y generales", () => {
+    const d = documentoReporte(construirReporteMascotas(crearDatos({ aplicaciones: [] }), HOY, { mascotaId: "m3", periodo: "anio" }));
+    expect(d.subtitulo).toBe("Solo Luna · Año 2026");
+    expect(d.mascotas[0].secciones[0].filas[0][1]).toBe("Sin aplicar");
+    expect(d.generales[0].filas).toEqual([]);
+    expect(d.generales[0].pie).toBe("Total: B/. 0.00");
+    const [gasto, vets] = doc.generales;
+    expect(gasto.filas[0]).toEqual(["ene 2024", "B/. 15.00"]);
     expect(vets.filas[0]).toEqual(["Clínica Sol", "3", "Firulais, Luna"]);
-  });
-
-  it("sin datos devuelve secciones vacías con mensaje", () => {
-    const [h] = seccionesDeInforme(construirInforme("historial", vacios, {}, HOY, 30));
-    expect(h.filas).toEqual([]);
-    expect(h.vacio).toBe("Sin resultados.");
-    const cum = seccionesDeInforme(construirInforme("cumplimiento", vacios, {}, HOY, 30))[0];
-    expect(cum.pie).toBeUndefined();
-    const gastos = seccionesDeInforme(construirInforme("gastos", vacios, {}, HOY, 30))[0];
-    expect(gastos.pie).toBe("Total: B/. 0.00");
-  });
-});
-
-describe("documentoDeInforme", () => {
-  it("usa la descripción de filtros o, si no hay, la del informe", () => {
-    const inf = construirInforme("gastos", datos, {}, HOY, 30);
-    expect(documentoDeInforme(inf, "Mascota: todas").subtitulo).toBe("Mascota: todas");
-    const doc = documentoDeInforme(inf, "");
-    expect(doc.titulo).toBe("Informe: Gastos");
-    expect(doc.subtitulo).toMatch(/Total gastado/);
   });
 });
 
@@ -96,6 +84,9 @@ describe("carnet", () => {
     });
     const [hist, prox, falt] = seccionesCarnet(c);
     expect(hist.filas).toHaveLength(6);
+    const a2 = hist.filas.find((f) => f[0] === "10/01/2025")!;
+    expect(a2).toEqual(["10/01/2025", "Antirrábica", "Clínica Sol", "L-77", "B/. 15.50", "10/01/2026", "Vencida"]);
+    expect(hist.filas.find((f) => f[0] === "10/01/2024")![6]).toBe("Reemplazada");
     expect(prox.filas[0]).toEqual(["Antirrábica", "10/01/2026", "Hace 156 días", "Vencida"]);
     expect(falt.filas[0][2]).toBe("Refuerzo vencido");
   });

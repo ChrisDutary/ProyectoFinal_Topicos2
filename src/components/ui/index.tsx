@@ -7,6 +7,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import type { EstadoVacuna } from "@/types/dominio";
 import { AVISO_REFERENCIAL } from "@/lib/dominio/esquema";
+import { Icono, type NombreIcono } from "@/components/marca";
 
 // ------------------------------- Botones -------------------------------
 
@@ -61,8 +62,8 @@ export function EncabezadoPagina({
 }) {
   return (
     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">{titulo}</h1>
+      <div className="min-w-0">
+        <h1 className="text-2xl font-bold break-words text-slate-900">{titulo}</h1>
         {descripcion && <p className="mt-1 text-sm text-slate-600">{descripcion}</p>}
       </div>
       {acciones && <div className="flex flex-wrap gap-2">{acciones}</div>}
@@ -74,13 +75,21 @@ export function EstadoVacio({
   titulo,
   descripcion,
   accion,
+  icono,
 }: {
   titulo: string;
   descripcion?: string;
   accion?: ReactNode;
+  /** Ícono lineal opcional sobre el título. */
+  icono?: NombreIcono;
 }) {
   return (
     <div className="rounded-xl border border-dashed border-slate-300 bg-white px-4 py-10 text-center">
+      {icono && (
+        <span className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+          <Icono nombre={icono} className="size-6" />
+        </span>
+      )}
       <p className="font-medium text-slate-800">{titulo}</p>
       {descripcion && <p className="mt-1 text-sm text-slate-600">{descripcion}</p>}
       {accion && <div className="mt-4 flex justify-center">{accion}</div>}
@@ -120,8 +129,9 @@ export function EstadoBadge({ estado }: { estado: EstadoVacuna }) {
 /** Aviso obligatorio en el esquema recomendado y fichas de vacunas. */
 export function AvisoReferencial() {
   return (
-    <p className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-900" role="note">
-      ℹ️ {AVISO_REFERENCIAL}
+    <p className="flex items-start gap-2 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-900" role="note">
+      <Icono nombre="info" className="mt-0.5 size-4 shrink-0 text-sky-700" />
+      <span>{AVISO_REFERENCIAL}</span>
     </p>
   );
 }
@@ -129,8 +139,9 @@ export function AvisoReferencial() {
 export function MensajeError({ children }: { children?: ReactNode }) {
   if (!children) return null;
   return (
-    <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
-      {children}
+    <p className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
+      <Icono nombre="alerta" className="mt-0.5 size-4 shrink-0 text-red-600" />
+      <span className="min-w-0">{children}</span>
     </p>
   );
 }
@@ -150,9 +161,13 @@ export function formatoMoneda(valor: number): string {
 
 // ---------------------------- Formularios (A3) ---------------------------
 
-/** Clases comunes de inputs, selects y textareas. `conError` pinta el borde rojo. */
+/**
+ * Clases comunes de inputs, selects y textareas. `conError` pinta el borde rojo.
+ * Móvil: `text-base` (16 px) evita que iOS haga zoom al enfocar (lo que "descuadra"
+ * la página) y `min-w-0` impide que un input de fecha empuje el ancho del contenedor.
+ */
 export function clasesInput(conError = false): string {
-  return `block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:outline-2 focus:outline-offset-1 disabled:bg-slate-100 ${
+  return `block w-full min-w-0 max-w-full rounded-lg border bg-white px-3 py-2 text-base text-slate-900 sm:text-sm shadow-sm placeholder:text-slate-400 focus:outline-2 focus:outline-offset-1 disabled:bg-slate-100 ${
     conError ? "border-red-400 focus:outline-red-500" : "border-slate-300 focus:outline-emerald-600"
   }`;
 }

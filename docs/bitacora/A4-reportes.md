@@ -123,3 +123,110 @@ y `Cache-Control: private, no-store`.
   `tablas.ts`.
 - Si el orquestador quiere los tipos `DatosInforme` en `src/types/dominio.ts`, `DatosReportes` del servicio
   podría pasar a ser un alias de ese tipo.
+
+---
+
+## Fase 5 · Reporte "una tarjeta por mascota"
+
+### Pedido
+"El reporte lo quiero diferente, más fácil de ver y entender, no tanto cuadrado." Formato elegido: **una
+tarjeta por mascota**. Además, en el celular la pestaña Cumplimiento desbordaba la página (barra de 7
+pestañas `min-w-max` de 644 px + tablas `min-w-[34rem]` → página de 562 px en un viewport de 390 px).
+
+### Qué hice
+1. **`/reportes` rediseñado** (sin pestañas ni tablas, mobile-first):
+   - **Resumen en lenguaje natural** ("Tienes 3 mascotas. 1 vacuna vencida y 1 que toca en los próximos
+     15 días.") + 4 indicadores: Vencidas, Sin aplicar, En 15 días, Gasto (del período).
+   - **Filtros mínimos como chips-enlace** (GET, funcionan sin JS): "Ver mascota" (Todas / cada una; solo si
+     hay más de una) y "Historial y gastos de" (Todo / Últimos 12 meses / Este año / Año pasado).
+   - **Una tarjeta por mascota**: `AvatarMascota` (foto firmada o avatar) + nombre (enlace a la ficha),
+     especie y edad, botón **Carnet PDF**; **Protección** (medidor + "Le falta 1 vacuna esencial" +
+     "1 de 2 vacunas esenciales al día"); **Qué hacer ahora** (vencidas y esenciales sin aplicar, con motivo
+     en palabras simples, "Protege contra: …" y botón **Registrar** →
+     `/mascotas/{id}/vacunas/nueva?vacuna={vacunaId}`); "Cuando tenga la edad: …"; **Próximas dosis**
+     ("En 10 días" + fecha + "Dosis 2 de 3"/"Refuerzo"); **Gasto** (total del período, desglose por año si
+     hay varios, vacunas sin costo); **Historial** colapsable (`<details>`, lista fecha · vacuna ·
+     veterinaria · costo).
+   - **Todas tus mascotas** (o "Gastos y veterinarias de X" si se filtra): gasto por mes (gráfico de barras
+     de 200 px **solo si hay gasto en 2 o más meses**; si no, una frase) y "Dónde se vacunaron" (lista
+     simple por veterinaria con sus mascotas).
+   - Botón **Descargar PDF** en el encabezado, con los mismos filtros. Aviso referencial con `Icono info`
+     (sin el emoji de `AvisoReferencial`).
+2. **PDF del reporte** (`/api/pdf/reporte?mascota=&periodo=`): resumen + indicadores, una sección por
+   mascota (cabecera con protección, "Qué hacer ahora", "Próximas dosis", "Historial", gasto) y "Todas tus
+   mascotas" (gasto por mes, dónde se vacunaron). Archivo `reporte-vacunas-<fecha>.pdf` o
+   `reporte-<mascota>-<fecha>.pdf`. Tablas de ≤ 12 filas no se parten entre páginas (antes quedaba un
+   encabezado huérfano al pie). El carnet PDF queda igual (sin emojis; verificado).
+3. **Dashboard**: quitado el emoji del saludo; `min-w-0` en las tarjetas con gráficos (evita que Recharts
+   ensanche la columna del grid) y KPI con `text-xl sm:text-2xl` + `break-words` para que "B/. 1234.50"
+   quepa en 2 columnas a 360 px.
+4. **Limpieza**: eliminé `VistaInforme`, `PestanasInforme`, `FormularioFiltros`, `tabla.tsx` y los 7
+   constructores de informes (`construirInforme`, `informeVacio`, `filtrosDeInforme`, `describirFiltros`,
+   `seccionesDeInforme`, `documentoDeInforme`, tipos `Informe*`/`TipoInforme`/`MetaInforme`) con sus
+   pruebas. La URL vieja (`?tab=…`) no falla: `tab` se ignora.
+
+### Cálculos (`src/lib/reportes/resumen.ts`, puro y probado)
+`construirReporteMascotas(datos, hoy, { mascotaId?, periodo? })` reutiliza el dominio (no duplica cálculos):
+- **Protección** = `evaluarEsquema().porcentajeCumplimiento` vía `cumplimientoDe`. Nivel: completa (sin
+  faltantes), parcial (≥ 50 %), baja (< 50 %), `sin_esquema` (ninguna esencial aplica aún → solo frase, sin
+  "100 %" engañoso).
+- **Qué hacer ahora** (`pendientesDe`): ítems del esquema cuya última dosis está **vencida** (obligatoria u
+  opcional; esta última con la nota "Es opcional: pregunta a tu veterinario") + obligatorias **sin aplicar**.
+  Una serie incompleta cuya siguiente dosis **aún no vence** no es urgente: aparece en Próximas como
+  "Dosis n de m" (pero sí cuenta como faltante en la protección). Orden: vencidas (más atrasadas primero),
+  obligatorias antes, luego sin aplicar.
+- **Próximas**: `conEstado(ultimasAplicaciones(...))` con días ≥ 0, ordenadas por fecha.
+- **Período** (`rangoDePeriodo`) solo afecta historial, gasto, gasto por mes y veterinarias; protección,
+  pendientes y próximas son siempre el estado actual (la UI lo indica con "Historial y gastos de").
+- Gráfico mensual: hasta 12 meses seguidos (con ceros, `gastoUltimosMeses`) que terminan al final del período.
+- Una mascota inexistente en `?mascota=` se ignora (se muestran todas, con aviso).
+
+### Decisiones de diseño (skills aplicados)
+- **dataviz · "¿es siquiera un gráfico?"**: los totales son *stat tiles* (etiqueta, número grande sin
+  `tabular-nums`, sin cajas pesadas), la protección es un **meter** (un ratio contra un límite: relleno con
+  severidad y pista de un tono más claro de la **misma gama**), y el gasto por mes es el único gráfico (es
+  una tendencia en el tiempo); con un solo mes se usa una frase en lugar de "un gráfico de una barra". Se
+  eliminaron la dona y las barras de cumplimiento del reporte (antipatrón de donut / un número por barra).
+- **dataviz · texto con tinta neutra y estado nunca solo por color**: números y etiquetas en slate; el color
+  va en el ícono o el medidor y siempre lo acompaña una palabra (EstadoBadge "Vencida"/"Próxima", "Sin
+  aplicar", frase de protección). Colores de estado reservados (rojo/ámbar/emerald), coherentes con
+  `ESTILO_ESTADO`. El gráfico mantiene tooltip, título y `aria-label` con todos los valores; `role="meter"`
+  con `aria-valuetext` en la protección.
+- **ux-copy (claro, conciso, útil, humano)**: frases en segunda persona y palabras simples ("Le toca el
+  refuerzo desde el 10/01/2026 (hace 156 días)", "Aún no tiene esta vacuna", "Nada pendiente por ahora");
+  CTA con verbo ("Registrar", "Descargar PDF", "Ver historial (6 vacunas)"); estados vacíos con qué es +
+  por qué + cómo empezar ("Aún no hay nada que mostrar. Registra a tu mascota y sus vacunas…"); mismos
+  términos en web y PDF ("vacuna esencial", "Qué hacer ahora", "Próximas dosis").
+- **Cero overflow a 360–390 px**: sin `min-w-*` mayores al ancho ni `-mx-*`; chips con `flex-wrap`;
+  cabecera de la tarjeta con `flex-wrap` (el botón Carnet baja de línea si no cabe); `min-w-0` +
+  `break-words` en textos largos; Recharts dentro de `ResponsiveContainer` y `min-w-0`.
+- En Próximas solo se muestra el badge cuando es "Próxima" (≤ 15 días): las "Al día" no necesitan atención
+  y así hay menos ruido.
+
+### Archivos
+| Archivo | Cambio |
+|---|---|
+| `src/lib/reportes/resumen.ts` (+test) | **Nuevo**: `construirReporteMascotas`, `resumenDeMascota`, `pendientesDe`, `proteccionDe`, `fraseResumen` |
+| `src/lib/reportes/parametros.ts` (+test) | Reescrito: `PERIODOS`, `parsearParametrosReporte` (mascota, periodo), `construirQuery`, `rangoDePeriodo`, `etiquetaPeriodo` |
+| `src/lib/reportes/informes.ts` (+test) | Reducido a piezas compartidas: `filasHistorial`, `cumplimientoDe/PorMascota`, `veterinariasDe`, `mascotasOrdenadas` |
+| `src/lib/reportes/tablas.ts` (+test) | `documentoReporte`, `seccionesMascota`, `textoGasto` (carnet sin cambios) |
+| `src/lib/reportes/formato.ts` (+test) | + `cantidad`, `haceDias`, `unirConY`, `describirReporte`; − `describirFiltros` |
+| `src/lib/reportes/tipos.ts` | Tipos del reporte por mascota y `DocumentoReporte`; fuera los `Informe*` |
+| `src/components/reportes/{ResumenGeneral,FiltrosReporte,TarjetaReporteMascota,SeccionGeneral}.tsx` | **Nuevos** |
+| `src/components/reportes/graficos.tsx` | Prop `alto` opcional |
+| `src/components/reportes/{VistaInforme,PestanasInforme,FormularioFiltros,tabla}.tsx` | **Eliminados** |
+| `src/components/pdf/documentos.tsx` (+test) | `ReportePdf` por mascota; tablas cortas sin corte de página |
+| `src/app/(app)/reportes/page.tsx` | Página nueva (Suspense; fotos con `urlsFotosFirmadas`) |
+| `src/app/api/pdf/reporte/route.ts` | Parámetros `mascota`, `periodo` |
+| `src/app/(app)/dashboard/page.tsx`, `src/components/dashboard/TarjetasKpi.tsx` | Sin emoji; anti-overflow |
+
+### Verificación
+`npm run typecheck` ✔ · `npm run lint` ✔ · `npm test` ✔ (25 archivos, 279 pruebas + 1 omitida del proyecto).
+Cobertura de `src/lib/reportes`: 100 % sentencias/funciones/líneas, 97.7 % ramas. Generé el PDF del reporte y
+del carnet con los datos ficticios (test temporal, ya borrado) y los revisé: tildes, ñ, B/., fechas, sin
+encabezados huérfanos. La prueba de humo permanente cubre reporte (todas / una mascota / sin vacunas) y carnet.
+
+### Pendientes / avisos
+- **Orquestador / A3**: `AvisoReferencial` de `src/components/ui` todavía muestra el emoji "ℹ️" (no lo toqué;
+  en /reportes uso un aviso propio con `Icono info`).
+- Verificación visual en móvil/escritorio con datos reales (la hará el orquestador).

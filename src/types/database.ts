@@ -31,6 +31,8 @@ export type MascotaRow = {
   fecha_nacimiento: string;
   peso_kg: number | null;
   foto_path: string | null;
+  /** Avatar ilustrado elegido (migración 0002). Ver src/lib/marca/avatares.ts. */
+  avatar: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -54,7 +56,7 @@ type Opcionales<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
 
 export type MascotaInsert = Opcionales<
   MascotaRow,
-  "id" | "raza" | "peso_kg" | "foto_path" | "created_at" | "updated_at"
+  "id" | "raza" | "peso_kg" | "foto_path" | "avatar" | "created_at" | "updated_at"
 >;
 export type VacunaAplicadaInsert = Opcionales<
   VacunaAplicadaRow,

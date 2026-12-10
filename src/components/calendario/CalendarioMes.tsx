@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icono } from "@/components/marca";
 import { ESTILO_ESTADO } from "@/components/ui";
 import {
   DIAS_SEMANA,
@@ -32,7 +33,7 @@ export function CalendarioMes({
   const anterior = claveMes(desplazarMes(mes, -1));
   const siguiente = claveMes(desplazarMes(mes, 1));
   const clasesNav =
-    "rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600";
+    "inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600";
 
   return (
     <section aria-labelledby="titulo-mes" className="space-y-3">
@@ -42,13 +43,15 @@ export function CalendarioMes({
         </h2>
         <nav aria-label="Cambiar de mes" className="flex gap-2">
           <Link href={`/calendario?mes=${anterior}`} className={clasesNav}>
-            ←<span className="sr-only"> Mes anterior</span>
+            <Icono nombre="flecha-izquierda" className="size-4" />
+            <span className="sr-only">Mes anterior</span>
           </Link>
           <Link href="/calendario" className={clasesNav}>
             Hoy
           </Link>
           <Link href={`/calendario?mes=${siguiente}`} className={clasesNav}>
-            →<span className="sr-only"> Mes siguiente</span>
+            <Icono nombre="flecha-derecha" className="size-4" />
+            <span className="sr-only">Mes siguiente</span>
           </Link>
         </nav>
       </div>
@@ -68,7 +71,7 @@ export function CalendarioMes({
             return (
               <li
                 key={celda.fecha}
-                className={`min-h-14 border-b border-r border-slate-100 p-1 sm:min-h-24 sm:p-1.5 [&:nth-child(7n)]:border-r-0 ${
+                className={`min-h-14 min-w-0 border-b border-r border-slate-100 p-1 sm:min-h-24 sm:p-1.5 [&:nth-child(7n)]:border-r-0 ${
                   celda.delMes ? "" : "bg-slate-50/70"
                 }`}
               >
@@ -89,13 +92,13 @@ export function CalendarioMes({
                     {delDia.length > 0 && (
                       <>
                         {/* Móvil: puntos */}
-                        <div className="mt-1 flex flex-wrap gap-0.5 sm:hidden" aria-hidden>
+                        <div className="mt-1 flex flex-wrap gap-0.5 px-0.5 sm:hidden" aria-hidden>
                           {delDia.map((e) => (
                             <span key={e.id} className={`size-2 rounded-full ${ESTILO_ESTADO[e.estado].punto}`} />
                           ))}
                         </div>
                         {/* Escritorio: chips con mascota y vacuna */}
-                        <ul className="mt-1 hidden space-y-1 sm:block">
+                        <ul className="mt-1 hidden min-w-0 space-y-1 sm:block">
                           {delDia.map((e) => (
                             <li key={e.id}>
                               <Link
@@ -118,7 +121,7 @@ export function CalendarioMes({
         </ol>
       </div>
 
-      <div className="flex flex-wrap gap-4 text-xs text-slate-600" aria-label="Leyenda de colores">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600" aria-label="Leyenda de colores">
         {(["al_dia", "proxima", "vencida"] as const).map((e) => (
           <span key={e} className="inline-flex items-center gap-1.5">
             <span className={`size-2.5 rounded-full ${ESTILO_ESTADO[e].punto}`} aria-hidden />

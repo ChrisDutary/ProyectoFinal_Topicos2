@@ -28,7 +28,16 @@ describe("esquema de mascota", () => {
       raza: null,
       fecha_nacimiento: "2024-01-10",
       peso_kg: null,
+      avatar: null,
     });
+  });
+
+  it("acepta un avatar de la misma especie y rechaza uno de otra", () => {
+    expect(esquema.parse({ ...valida, avatar: "perro-beagle" }).avatar).toBe("perro-beagle");
+    const r = esquema.safeParse({ ...valida, avatar: "gato-siames" });
+    expect(r.success).toBe(false);
+    expect(r.error?.issues[0].path).toEqual(["avatar"]);
+    expect(esquema.safeParse({ ...valida, avatar: "perro-inventado" }).success).toBe(false);
   });
 
   it("acepta peso con coma decimal y raza", () => {

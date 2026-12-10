@@ -2,9 +2,8 @@
 import { describe, expect, it } from "vitest";
 import { crearDatos, HOY } from "@/lib/reportes/__fixtures__";
 import { construirCarnet } from "@/lib/reportes/carnet";
-import { construirInforme } from "@/lib/reportes/informes";
-import { INFORMES } from "@/lib/reportes/parametros";
-import { documentoDeInforme } from "@/lib/reportes/tablas";
+import { construirReporteMascotas } from "@/lib/reportes/resumen";
+import { documentoReporte } from "@/lib/reportes/tablas";
 import { generarPdfCarnet, generarPdfReporte } from "./documentos";
 
 const esPdf = (b: Buffer) => b.subarray(0, 5).toString() === "%PDF-";
@@ -16,11 +15,12 @@ describe("PDF", () => {
     expect(esPdf(await generarPdfCarnet(construirCarnet(datos, "m2", HOY)!))).toBe(true);
   }, 30_000);
 
-  it("genera el PDF de cada informe", async () => {
-    const datos = crearDatos();
-    for (const meta of INFORMES) {
-      const doc = documentoDeInforme(construirInforme(meta.id, datos, {}, HOY, 90), "Ñandú · ¿tildes? áéíóú");
-      expect(esPdf(await generarPdfReporte(doc, HOY))).toBe(true);
-    }
+  it("genera el reporte por mascota (todas, una y sin vacunas)", async () => {
+    const casos = [
+      construirReporteMascotas(crearDatos(), HOY),
+      construirReporteMascotas(crearDatos(), HOY, { mascotaId: "m2", periodo: "anio" }),
+      construirReporteMascotas(crearDatos({ aplicaciones: [] }), HOY),
+    ];
+    for (const r of casos) expect(esPdf(await generarPdfReporte(documentoReporte(r), HOY))).toBe(true);
   }, 30_000);
 });

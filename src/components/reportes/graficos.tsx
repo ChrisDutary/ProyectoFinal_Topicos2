@@ -74,6 +74,7 @@ export function GraficoBarras({
   horizontal = false,
   nombreSerie = "Total",
   maximo,
+  alto: altoFijo,
 }: {
   titulo: string;
   descripcion?: string;
@@ -83,8 +84,10 @@ export function GraficoBarras({
   nombreSerie?: string;
   /** Tope fijo del eje de valores (p. ej. 100 para porcentajes). */
   maximo?: number;
+  /** Alto en px (vertical). Por defecto 260. */
+  alto?: number;
 }) {
-  const alto = horizontal ? Math.max(160, datos.length * 40 + 48) : 260;
+  const alto = horizontal ? Math.max(160, datos.length * 40 + 48) : (altoFijo ?? 260);
   const resumen = datos.map((d) => `${d.etiqueta}: ${formatear(d.valor, formato)}`).join("; ");
   const dominio: [number, number | "auto"] = [0, maximo ?? "auto"];
 

@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, useTransition } from "react";
 import type { EstadoFormulario } from "@/acciones/tipos";
+import { Icono } from "@/components/marca";
 import { clasesBoton } from "@/components/ui";
 
 /**
@@ -42,10 +43,11 @@ export function ConfirmarEliminacion({
         onClick={() => dialogo.current?.showModal()}
         className={
           compacto
-            ? "rounded px-1 text-sm font-medium text-red-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-red-600"
+            ? "inline-flex items-center gap-1 rounded px-1 text-sm font-medium text-red-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-red-600"
             : clasesBoton("peligro")
         }
       >
+        <Icono nombre="eliminar" className="size-4" />
         {textoBoton}
       </button>
       <dialog

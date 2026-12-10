@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { Icono } from "@/components/marca";
 import { EncabezadoPagina } from "@/components/ui";
 import { EsqueletoPagina } from "@/components/layout/Esqueletos";
 import { CalendarioMes } from "@/components/calendario/CalendarioMes";
@@ -55,20 +56,27 @@ async function Contenido({ searchParams }: Pick<PageProps<"/calendario">, "searc
           Alertas
         </h2>
         {pendientes.length === 0 ? (
-          <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-3 text-sm text-emerald-900">
-            ✅ Todo al día: no hay vacunas vencidas ni próximas en los siguientes 15 días.
+          <p className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-3 text-sm text-emerald-900">
+            <Icono nombre="check" className="mt-0.5 size-4 shrink-0 text-emerald-700" />
+            <span>Todo al día: no hay vacunas vencidas ni próximas en los siguientes 15 días.</span>
           </p>
         ) : (
           <>
             {vencidas.length > 0 && (
               <div className="space-y-2">
-                <h3 className="text-sm font-semibold text-red-800">Vencidas ({vencidas.length})</h3>
+                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-red-800">
+                  <Icono nombre="alerta" className="size-4" />
+                  Vencidas ({vencidas.length})
+                </h3>
                 <ListaDosis dosis={vencidas} vacio="" />
               </div>
             )}
             {proximas.length > 0 && (
               <div className="space-y-2">
-                <h3 className="text-sm font-semibold text-amber-800">Próximas 15 días ({proximas.length})</h3>
+                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-amber-800">
+                  <Icono nombre="reloj" className="size-4" />
+                  Próximas 15 días ({proximas.length})
+                </h3>
                 <ListaDosis dosis={proximas} vacio="" />
               </div>
             )}

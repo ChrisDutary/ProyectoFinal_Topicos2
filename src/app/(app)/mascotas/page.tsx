@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { Icono } from "@/components/marca";
 import { BotonEnlace, EncabezadoPagina, EstadoVacio } from "@/components/ui";
 import { EsqueletoTarjetas } from "@/components/layout/Esqueletos";
 import { TarjetaMascota } from "@/components/mascotas/TarjetaMascota";
@@ -18,7 +19,12 @@ export default function PaginaMascotas() {
       <EncabezadoPagina
         titulo="Mis mascotas"
         descripcion="Toca una mascota para ver su ficha e historial de vacunas."
-        acciones={<BotonEnlace href="/mascotas/nueva">+ Nueva mascota</BotonEnlace>}
+        acciones={
+          <BotonEnlace href="/mascotas/nueva">
+            <Icono nombre="mas" className="size-4" />
+            Nueva mascota
+          </BotonEnlace>
+        }
       />
       <Suspense fallback={<EsqueletoTarjetas />}>
         <ListaMascotas />
@@ -33,9 +39,15 @@ async function ListaMascotas() {
   if (mascotas.length === 0) {
     return (
       <EstadoVacio
+        icono="mascotas"
         titulo="Aún no registras mascotas"
         descripcion="Registra a tu perro o gato para llevar el control de sus vacunas."
-        accion={<BotonEnlace href="/mascotas/nueva">Registrar mi primera mascota</BotonEnlace>}
+        accion={
+          <BotonEnlace href="/mascotas/nueva">
+            <Icono nombre="mas" className="size-4" />
+            Registrar mi primera mascota
+          </BotonEnlace>
+        }
       />
     );
   }

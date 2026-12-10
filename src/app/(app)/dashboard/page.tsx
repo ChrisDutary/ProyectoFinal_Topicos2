@@ -32,8 +32,8 @@ async function ContenidoDashboard() {
   return (
     <section className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Hola, {usuario?.firstName ?? "dueño"} 👋</h1>
+        <div className="min-w-0">
+          <h1 className="break-words text-2xl font-bold text-slate-900">Hola, {usuario?.firstName ?? "dueño"}</h1>
           <p className="mt-1 text-sm text-slate-600">
             Resumen de la vacunación de tus mascotas al {formatoFecha(hoy)}.
           </p>
@@ -58,14 +58,14 @@ async function ContenidoDashboard() {
       ) : (
         <>
           <div className="grid gap-4 lg:grid-cols-2">
-            <Tarjeta>
+            <Tarjeta className="min-w-0">
               <GraficoDonaEstados
                 titulo="Estado de las vacunas"
                 descripcion="Última dosis de cada vacuna por mascota"
                 datos={d.porEstado}
               />
             </Tarjeta>
-            <Tarjeta>
+            <Tarjeta className="min-w-0">
               <h2 className="text-sm font-semibold text-slate-900">Próximas dosis (30 días)</h2>
               <p className="mb-2 text-xs text-slate-500">Toca el nombre para abrir la ficha de la mascota</p>
               <ListaProximas proximas={d.proximas30} />
@@ -73,7 +73,7 @@ async function ContenidoDashboard() {
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <Tarjeta>
+            <Tarjeta className="min-w-0">
               <GraficoBarras
                 titulo="Gasto por mes"
                 descripcion="Últimos 12 meses (solo vacunas con costo registrado)"
@@ -82,7 +82,7 @@ async function ContenidoDashboard() {
                 nombreSerie="Gasto"
               />
             </Tarjeta>
-            <Tarjeta>
+            <Tarjeta className="min-w-0">
               <GraficoBarras
                 titulo="Cumplimiento por mascota"
                 descripcion="% del esquema obligatorio al día"

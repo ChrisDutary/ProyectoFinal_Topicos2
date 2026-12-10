@@ -1,12 +1,13 @@
 import Link from "next/link";
+import { Icono, type NombreIcono } from "@/components/marca";
 
 /** Secciones principales de la app (orden de la navegación). */
-export const SECCIONES = [
-  { href: "/dashboard", etiqueta: "Panel", icono: "📊" },
-  { href: "/mascotas", etiqueta: "Mascotas", icono: "🐾" },
-  { href: "/calendario", etiqueta: "Calendario", icono: "📅" },
-  { href: "/reportes", etiqueta: "Reportes", icono: "📈" },
-] as const;
+export const SECCIONES: readonly { href: string; etiqueta: string; icono: NombreIcono }[] = [
+  { href: "/dashboard", etiqueta: "Panel", icono: "panel" },
+  { href: "/mascotas", etiqueta: "Mascotas", icono: "mascotas" },
+  { href: "/calendario", etiqueta: "Calendario", icono: "calendario" },
+  { href: "/reportes", etiqueta: "Reportes", icono: "reportes" },
+];
 
 /** true si la ruta actual pertenece a la sección. */
 export function esSeccionActiva(pathname: string | null, href: string): boolean {
@@ -37,10 +38,11 @@ export function EnlacesNav({
               <Link
                 href={s.href}
                 aria-current={activa ? "page" : undefined}
-                className={`rounded-lg px-3 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
                   activa ? "bg-emerald-50 text-emerald-800" : "text-slate-700 hover:bg-slate-100"
                 }`}
               >
+                <Icono nombre={s.icono} className="size-4" />
                 {s.etiqueta}
               </Link>
             </li>
@@ -58,14 +60,16 @@ export function EnlacesNav({
             <Link
               href={s.href}
               aria-current={activa ? "page" : undefined}
-              className={`flex flex-col items-center gap-0.5 py-2 text-xs font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-600 ${
+              className={`flex min-h-14 flex-col items-center justify-center gap-1 py-2 text-xs font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-600 ${
                 activa ? "text-emerald-700" : "text-slate-600"
               }`}
             >
-              <span className="text-lg leading-none" aria-hidden>
-                {s.icono}
+              <span
+                className={`flex h-7 w-12 items-center justify-center rounded-full ${activa ? "bg-emerald-50" : ""}`}
+              >
+                <Icono nombre={s.icono} className="size-5" />
               </span>
-              {s.etiqueta}
+              <span className="max-w-full truncate px-1">{s.etiqueta}</span>
             </Link>
           </li>
         );

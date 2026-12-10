@@ -28,6 +28,7 @@ export function crearMascota(datos: Partial<Mascota> = {}): Mascota {
     fecha_nacimiento: "2025-01-01",
     peso_kg: null,
     foto_path: null,
+    avatar: null,
     created_at: "2025-01-01T00:00:00Z",
     updated_at: "2025-01-01T00:00:00Z",
     ...datos,

@@ -202,3 +202,32 @@ Para verla: desactivar *Automatic Analysis* y configurar el secret `SONAR_TOKEN`
 
 **Estado del proyecto: terminado.** Pendientes opcionales: automatizar las pruebas end-to-end (p. ej. Playwright), función SQL para
 escrituras atómicas, dominio propio para usar Clerk en modo producción, y migrar `createRouteMatcher` cuando Clerk lo retire.
+
+---
+
+## Fase 5 · Mejoras de diseño pedidas por el estudiante · 2026-12-09
+
+**Pedidos:** (1) quitar emojis y crear logo/íconos propios; (2) avatares ilustrados seleccionables cuando no hay foto (referencia: hoja de
+caras de razas); (3) reportes más fáciles de entender; (4) en el celular, Reportes → Cumplimiento descuadraba la app; (5) alerta inmediata
+si la foto tiene formato incorrecto o pesa demasiado.
+
+**Decisiones del estudiante** (preguntadas antes de empezar): reportes con **una tarjeta por mascota**; íconos y avatares en estilo
+**minimalista lineal**; logo **huella + escudo**.
+
+**Diagnóstico del bug móvil (orquestador):** a 390 px la barra de pestañas medía 644 px (`min-w-max`) y las tablas tenían `min-w-[34rem]`,
+por lo que toda la página medía 562 px y el encabezado se cortaba.
+
+| Quién | Qué hizo |
+|---|---|
+| **Orquestador** | Contratos: migración `0002_avatar_mascota.sql`, tipo `avatar`, catálogo `src/lib/marca/avatares.ts` (16 avatares, con pruebas), firmas de `Logo`/`Icono`/`AvatarIlustrado`, validación del avatar en el servidor (debe ser de la misma especie), `AvatarMascota` con prop `avatar`, reglas "sin emojis" en `CLAUDE.md`. Integración, build y verificación visual. |
+| **A6 · Ilustración** (nuevo) | Logo escudo + huella, 22 íconos lineales, 16 avatares por raza, favicon `icon.svg`; hoja de muestra revisada visualmente e iterada (redibujó 5 razas); 44 pruebas. [A6-ilustracion.md](bitacora/A6-ilustracion.md) |
+| **A3 · Interfaz** | Reemplazó todos los emojis; selector de avatar accesible que cambia con la especie; enlace "Cambiar avatar"; alerta inmediata de foto (tipo y tamaño); ajustes móviles (inputs 16 px para evitar zoom en iOS, sin scroll horizontal). |
+| **A4 · Reportes** | Rediseño con skills `dataviz` y `design:ux-copy`: resumen en lenguaje natural, una tarjeta por mascota (protección, qué hacer ahora con botón Registrar, próximas, gasto, historial plegable), filtros en chips, un solo gráfico; PDF adaptado; dashboard sin emojis. Eliminó pestañas y tablas antiguas. |
+
+**Verificación del orquestador**
+- 0 emojis en `src/` · typecheck ✅ · lint ✅ · **279 pruebas** ✅ · `next build` ✅.
+- Con datos reales a 390 px: `/reportes`, `/dashboard`, `/mascotas` y `/mascotas/nueva` miden exactamente 390 px (sin scroll horizontal). ✅
+- Alerta de foto: archivo de 3,3 MB → "La foto pesa 3,3 MB. El máximo es 2 MB."; `.gif` → "Formato no permitido (.gif). Usa JPG, PNG o WEBP."; el campo se limpia. ✅
+- Observación: algunas razas (bulldog francés, pastor alemán) podrían retocarse si el estudiante lo pide.
+
+**Despliegue:** requiere ejecutar antes `supabase/migrations/0002_avatar_mascota.sql` en Supabase (si no, crear/editar mascotas falla).

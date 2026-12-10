@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { UserButton } from "@clerk/nextjs";
+import { Logo } from "@/components/marca";
 import { BannerAlertas } from "@/components/layout/BannerAlertas";
 import { EnlacesNav } from "@/components/layout/EnlacesNav";
 import { NavActiva } from "@/components/layout/NavActiva";
@@ -11,10 +12,13 @@ import { NavActiva } from "@/components/layout/NavActiva";
  * - Móvil: barra inferior fija con íconos (pulgar a mano).
  * - Banner de alertas (vencidas / próximas) bajo el encabezado.
  * Todo lo que depende de la petición (URL, sesión, datos) va en <Suspense>.
+ * Móvil: `overflow-x-clip` es la red de seguridad contra el scroll horizontal
+ * (a diferencia de `hidden`, no rompe el encabezado `sticky`) y `break-words`
+ * parte nombres largos sin espacios.
  */
 export default function LayoutApp({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-full flex-1 flex-col">
+    <div className="flex min-h-full w-full flex-1 flex-col overflow-x-clip">
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow"
@@ -24,18 +28,19 @@ export default function LayoutApp({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
         <nav
           aria-label="Principal"
-          className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3"
+          className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-2.5"
         >
           <Link
             href="/dashboard"
-            className="rounded text-lg font-bold text-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+            aria-label="VacuPet, ir al panel"
+            className="shrink-0 rounded text-lg text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
           >
-            <span aria-hidden>🐾 </span>VacuPet
+            <Logo />
           </Link>
           <Suspense fallback={<EnlacesNav variante="escritorio" pathname={null} />}>
             <NavActiva variante="escritorio" />
           </Suspense>
-          <div className="flex size-8 items-center justify-center">
+          <div className="flex size-8 shrink-0 items-center justify-center">
             <UserButton />
           </div>
         </nav>
@@ -45,7 +50,7 @@ export default function LayoutApp({ children }: { children: React.ReactNode }) {
         <BannerAlertas />
       </Suspense>
 
-      <main id="contenido" className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-24 sm:pb-10">
+      <main id="contenido" className="mx-auto w-full min-w-0 max-w-5xl flex-1 px-4 pt-6 pb-24 break-words sm:pb-10">
         {children}
       </main>
 

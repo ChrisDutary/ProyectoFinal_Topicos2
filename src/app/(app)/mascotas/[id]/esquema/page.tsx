@@ -2,7 +2,9 @@ import { Suspense, type ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Icono } from "@/components/marca";
 import { AvisoReferencial, BotonEnlace, EncabezadoPagina, Tarjeta } from "@/components/ui";
+import { AvatarMascota } from "@/components/mascotas/AvatarMascota";
 import { EsqueletoPagina } from "@/components/layout/Esqueletos";
 import { BarraCumplimiento } from "@/components/esquema/BarraCumplimiento";
 import { ItemEsquemaVista } from "@/components/esquema/ItemEsquemaVista";
@@ -11,6 +13,7 @@ import { hoyISO } from "@/lib/dominio/fechas";
 import { edadLegible } from "@/lib/ui/edad";
 import { motivoLegible } from "@/lib/ui/vacunas";
 import { listarCatalogo } from "@/servicios/catalogo";
+import { urlFotoFirmada } from "@/servicios/fotos";
 import { obtenerMascota } from "@/servicios/mascotas";
 import { listarVacunasDeMascota } from "@/servicios/vacunas";
 import type { ItemEsquema } from "@/types/dominio";
@@ -36,9 +39,10 @@ async function Contenido({ params }: Pick<Props, "params">) {
   const mascota = await obtenerMascota(id);
   if (!mascota) notFound();
 
-  const [catalogo, aplicadas] = await Promise.all([
+  const [catalogo, aplicadas, fotoUrl] = await Promise.all([
     listarCatalogo(mascota.especie),
     listarVacunasDeMascota(mascota.id),
+    urlFotoFirmada(mascota.foto_path),
   ]);
   const hoy = hoyISO();
   const resultado = evaluarEsquema({ mascota, catalogo, aplicadas, hoy });
@@ -53,14 +57,26 @@ async function Contenido({ params }: Pick<Props, "params">) {
     <>
       <Link
         href={`/mascotas/${mascota.id}`}
-        className="inline-block rounded text-sm text-slate-600 hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-600"
+        className="inline-flex items-center gap-1 rounded text-sm text-slate-600 hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-600"
       >
-        ← Ficha de {mascota.nombre}
+        <Icono nombre="flecha-izquierda" className="size-4" />
+        Ficha de {mascota.nombre}
       </Link>
-      <EncabezadoPagina
-        titulo={`Esquema recomendado de ${mascota.nombre}`}
-        descripcion={`${mascota.especie === "perro" ? "Perro" : "Gato"} · ${edadLegible(mascota.fecha_nacimiento, hoy)} (${resultado.edadSemanas} semanas)`}
-      />
+      <div className="flex items-start gap-3">
+        <AvatarMascota
+          url={fotoUrl}
+          nombre={mascota.nombre}
+          especie={mascota.especie}
+          avatar={mascota.avatar}
+          tamano="sm"
+        />
+        <div className="min-w-0 flex-1">
+          <EncabezadoPagina
+            titulo={`Esquema recomendado de ${mascota.nombre}`}
+            descripcion={`${mascota.especie === "perro" ? "Perro" : "Gato"} · ${edadLegible(mascota.fecha_nacimiento, hoy)} (${resultado.edadSemanas} semanas)`}
+          />
+        </div>
+      </div>
 
       <Tarjeta>
         <BarraCumplimiento porcentaje={resultado.porcentajeCumplimiento} />
@@ -82,6 +98,7 @@ async function Contenido({ params }: Pick<Props, "params">) {
             detalle={<span className="font-medium text-red-700">{motivoLegible(item)}</span>}
             accion={
               <BotonEnlace href={urlRegistrar(item.vacuna.id)} className="w-full sm:w-auto">
+                <Icono nombre="vacuna" className="size-4" />
                 Registrar<span className="sr-only"> {item.vacuna.nombre}</span>
               </BotonEnlace>
             }
@@ -115,6 +132,7 @@ async function Contenido({ params }: Pick<Props, "params">) {
             }
             accion={
               <BotonEnlace href={urlRegistrar(item.vacuna.id)} variante="secundario" className="w-full sm:w-auto">
+                <Icono nombre="vacuna" className="size-4" />
                 Registrar<span className="sr-only"> {item.vacuna.nombre}</span>
               </BotonEnlace>
             }

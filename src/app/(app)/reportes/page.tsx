@@ -1,12 +1,15 @@
 import { Suspense } from "react";
-import { FormularioFiltros } from "@/components/reportes/FormularioFiltros";
-import { PestanasInforme } from "@/components/reportes/PestanasInforme";
-import { VistaInforme } from "@/components/reportes/VistaInforme";
-import { AvisoReferencial, BotonEnlace, clasesBoton, EncabezadoPagina, EstadoVacio, MensajeError, Tarjeta } from "@/components/ui";
+import { Icono } from "@/components/marca";
+import { FiltrosReporte } from "@/components/reportes/FiltrosReporte";
+import { ResumenGeneral } from "@/components/reportes/ResumenGeneral";
+import { SeccionGeneral } from "@/components/reportes/SeccionGeneral";
+import { TarjetaReporteMascota } from "@/components/reportes/TarjetaReporteMascota";
+import { BotonEnlace, clasesBoton, EncabezadoPagina, EstadoVacio, MensajeError } from "@/components/ui";
+import { AVISO_REFERENCIAL } from "@/lib/dominio/esquema";
 import { hoyISO } from "@/lib/dominio/fechas";
-import { describirFiltros } from "@/lib/reportes/formato";
-import { construirInforme } from "@/lib/reportes/informes";
-import { construirQuery, metaInforme, parsearParametrosReporte } from "@/lib/reportes/parametros";
+import { construirQuery, parsearParametrosReporte } from "@/lib/reportes/parametros";
+import { construirReporteMascotas } from "@/lib/reportes/resumen";
+import { urlsFotosFirmadas } from "@/servicios/fotos";
 import { cargarDatosReportes } from "@/servicios/reportes";
 
 export const metadata = { title: "Reportes · VacuPet" };
@@ -14,9 +17,9 @@ export const metadata = { title: "Reportes · VacuPet" };
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 /**
- * Reportes (HU-18 a HU-23). Pestaña y filtros viajan en la URL (?tab=&mascota=
- * &vacuna=&desde=&hasta=&dias=), así cada vista se puede compartir y el PDF usa
- * exactamente los mismos parámetros. Lo dinámico va dentro de <Suspense>.
+ * Reportes (HU-18 a HU-23) como "una tarjeta por mascota". Los filtros
+ * (?mascota=&periodo=) viajan en la URL: funcionan sin JS y el PDF usa los
+ * mismos parámetros. Lo dinámico va dentro de <Suspense>.
  */
 export default function PaginaReportes({ searchParams }: Props) {
   return (
@@ -31,55 +34,71 @@ export default function PaginaReportes({ searchParams }: Props) {
 async function ContenidoReportes({ searchParams }: Props) {
   const parametros = parsearParametrosReporte(await searchParams);
   const datos = await cargarDatosReportes();
-  const hoy = hoyISO();
-  const { tab, filtros, dias } = parametros;
-  const meta = metaInforme(tab);
-  const urlPdf = `/api/pdf/reporte?${construirQuery(parametros)}`;
 
   if (datos.mascotas.length === 0) {
     return (
       <>
-        <EncabezadoPagina titulo="Reportes" descripcion="Consulta y descarga los informes de vacunación." />
+        <EncabezadoPagina titulo="Reportes" descripcion="Aquí verás cómo van las vacunas de tus mascotas." />
         <EstadoVacio
-          titulo="Aún no hay datos para reportar"
-          descripcion="Registra una mascota y sus vacunas para ver tus informes."
+          titulo="Aún no hay nada que mostrar"
+          descripcion="Registra a tu mascota y sus vacunas para ver su reporte."
           accion={<BotonEnlace href="/mascotas/nueva">Registrar mascota</BotonEnlace>}
         />
       </>
     );
   }
 
-  const informe = construirInforme(tab, datos, filtros, hoy, dias);
+  const fotos = await urlsFotosFirmadas(datos.mascotas.map((m) => m.foto_path));
+  // La hora se lee DESPUÉS de los datos dinámicos (regla de Cache Components).
+  const hoy = hoyISO();
+  const reporte = construirReporteMascotas(datos, hoy, parametros);
+  const query = construirQuery({ mascotaId: reporte.mascotaId, periodo: reporte.periodo });
+  const urlPdf = `/api/pdf/reporte${query ? `?${query}` : ""}`;
+  const filtrada = reporte.mascotaId ? reporte.mascotas[0] : undefined;
+  const errores = [
+    ...parametros.errores,
+    ...(parametros.mascotaId && !reporte.mascotaId ? ["No encontramos esa mascota; mostramos todas."] : []),
+  ];
 
   return (
     <>
       <EncabezadoPagina
         titulo="Reportes"
-        descripcion="Consulta tus informes y descárgalos en PDF."
+        descripcion="Cómo van las vacunas de tus mascotas y qué toca hacer."
         acciones={
           // <a> normal: es una descarga (Route Handler), no una página.
           <a href={urlPdf} className={clasesBoton("primario")} download>
+            <Icono nombre="descargar" className="size-4" />
             Descargar PDF
           </a>
         }
       />
-      <div className="space-y-5">
-        <PestanasInforme parametros={parametros} />
-        <div>
-          <h2 className="text-lg font-semibold text-slate-900">{meta.titulo}</h2>
-          <p className="text-sm text-slate-600">{meta.descripcion}</p>
+      <div className="space-y-6">
+        <FiltrosReporte mascotas={datos.mascotas} mascotaId={reporte.mascotaId} periodo={reporte.periodo} />
+        {errores.length > 0 && <MensajeError>{errores.join(" ")}</MensajeError>}
+
+        <ResumenGeneral resumen={reporte.general} etiquetaPeriodo={reporte.etiquetaPeriodo} />
+
+        <div className="grid gap-4 lg:grid-cols-2">
+          {reporte.mascotas.map((r) => (
+            <TarjetaReporteMascota
+              key={r.mascota.id}
+              resumen={r}
+              fotoUrl={r.mascota.foto_path ? (fotos[r.mascota.foto_path] ?? null) : null}
+              etiquetaPeriodo={reporte.etiquetaPeriodo}
+            />
+          ))}
         </div>
-        <Tarjeta>
-          <FormularioFiltros parametros={parametros} mascotas={datos.mascotas} catalogo={datos.catalogo} />
-          <p className="mt-3 text-xs text-slate-500" aria-live="polite">
-            {describirFiltros(tab, filtros, dias, datos)}
-          </p>
-        </Tarjeta>
-        {parametros.errores.length > 0 && (
-          <MensajeError>Se ignoraron filtros no válidos: {parametros.errores.join(" ")}</MensajeError>
-        )}
-        <VistaInforme informe={informe} />
-        {(tab === "faltantes" || tab === "cumplimiento") && <AvisoReferencial />}
+
+        <SeccionGeneral
+          reporte={reporte}
+          titulo={filtrada ? `Gastos y veterinarias de ${filtrada.mascota.nombre}` : "Todas tus mascotas"}
+        />
+
+        <p className="flex items-start gap-2 rounded-lg bg-sky-50 px-3 py-2 text-sm text-sky-900" role="note">
+          <Icono nombre="info" className="mt-0.5 size-4 shrink-0" />
+          {AVISO_REFERENCIAL}
+        </p>
       </div>
     </>
   );
@@ -87,14 +106,17 @@ async function ContenidoReportes({ searchParams }: Props) {
 
 function EsqueletoReportes() {
   return (
-    <div className="animate-pulse space-y-5" aria-busy="true" aria-label="Cargando reportes">
-      <div className="flex items-end justify-between">
+    <div className="animate-pulse space-y-6" aria-busy="true" aria-label="Cargando reportes">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="h-8 w-40 rounded bg-slate-200" />
         <div className="h-9 w-36 rounded-lg bg-slate-200" />
       </div>
-      <div className="h-10 rounded bg-slate-200" />
-      <div className="h-24 rounded-xl bg-slate-200" />
-      <div className="h-64 rounded-xl bg-slate-200" />
+      <div className="h-9 w-full max-w-md rounded-full bg-slate-200" />
+      <div className="h-36 rounded-2xl bg-slate-200" />
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="h-96 rounded-2xl bg-slate-200" />
+        <div className="h-96 rounded-2xl bg-slate-200" />
+      </div>
     </div>
   );
 }

@@ -22,7 +22,7 @@ export function TarjetaMascota({
       href={`/mascotas/${mascota.id}`}
       className="group flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
     >
-      <AvatarMascota url={fotoUrl} nombre={mascota.nombre} especie={mascota.especie} />
+      <AvatarMascota url={fotoUrl} nombre={mascota.nombre} especie={mascota.especie} avatar={mascota.avatar} />
       <div className="min-w-0 flex-1">
         <h2 className="truncate text-lg font-semibold text-slate-900 group-hover:text-emerald-800">
           {mascota.nombre}

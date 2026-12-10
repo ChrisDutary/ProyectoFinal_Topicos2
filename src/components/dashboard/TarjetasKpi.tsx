@@ -18,10 +18,10 @@ export function TarjetasKpi({ resumen }: { resumen: ResumenDashboard }) {
       {kpis.map((k) => (
         <div
           key={k.etiqueta}
-          className={`rounded-xl border border-l-4 border-slate-200 bg-white px-4 py-3 shadow-sm ${k.acento}`}
+          className={`min-w-0 rounded-xl border border-l-4 border-slate-200 bg-white px-4 py-3 shadow-sm ${k.acento}`}
         >
           <dt className="text-xs font-medium text-slate-600">{k.etiqueta}</dt>
-          <dd className="mt-1 text-2xl font-bold tabular-nums text-slate-900">{k.valor}</dd>
+          <dd className="mt-1 break-words text-xl font-bold text-slate-900 sm:text-2xl">{k.valor}</dd>
         </div>
       ))}
     </dl>

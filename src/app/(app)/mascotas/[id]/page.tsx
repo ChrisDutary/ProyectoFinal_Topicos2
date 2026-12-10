@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { eliminarMascota } from "@/acciones/mascotas";
+import { Icono } from "@/components/marca";
 import { BotonEnlace, EstadoVacio, clasesBoton, formatoFecha } from "@/components/ui";
 import { ConfirmarEliminacion } from "@/components/layout/ConfirmarEliminacion";
 import { EsqueletoPagina } from "@/components/layout/Esqueletos";
@@ -25,9 +26,10 @@ export default function PaginaMascota({ params }: PageProps<"/mascotas/[id]">) {
     <>
       <Link
         href="/mascotas"
-        className="mb-4 inline-block rounded text-sm text-slate-600 hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-600"
+        className="mb-4 inline-flex items-center gap-1 rounded text-sm text-slate-600 hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-600"
       >
-        ← Mis mascotas
+        <Icono nombre="flecha-izquierda" className="size-4" />
+        Mis mascotas
       </Link>
       <Suspense fallback={<EsqueletoPagina filas={2} />}>
         <FichaMascota params={params} />
@@ -55,10 +57,27 @@ async function FichaMascota({ params }: { params: Params }) {
         aria-labelledby="nombre-mascota"
         className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:p-6"
       >
-        <AvatarMascota url={fotoUrl} nombre={mascota.nombre} especie={mascota.especie} tamano="lg" />
-        <div className="flex-1 space-y-3">
-          <div>
-            <h1 id="nombre-mascota" className="text-2xl font-bold text-slate-900">
+        <div className="flex flex-col items-center gap-2 sm:items-start">
+          <AvatarMascota
+            url={fotoUrl}
+            nombre={mascota.nombre}
+            especie={mascota.especie}
+            avatar={mascota.avatar}
+            tamano="lg"
+          />
+          {!fotoUrl && (
+            <Link
+              href={`/mascotas/${mascota.id}/editar#avatar`}
+              className="inline-flex items-center gap-1 rounded px-1 text-sm font-medium text-emerald-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-emerald-600"
+            >
+              <Icono nombre="editar" className="size-4" />
+              Cambiar avatar
+            </Link>
+          )}
+        </div>
+        <div className="min-w-0 flex-1 space-y-3">
+          <div className="text-center sm:text-left">
+            <h1 id="nombre-mascota" className="text-2xl font-bold break-words text-slate-900">
               {mascota.nombre}
             </h1>
             <p className="text-slate-600">
@@ -97,9 +116,13 @@ async function FichaMascota({ params }: { params: Params }) {
         </div>
       </section>
 
-      <nav aria-label="Acciones de la mascota" className="flex flex-wrap gap-2">
-        <BotonEnlace href={`/mascotas/${mascota.id}/vacunas/nueva`}>+ Registrar vacuna</BotonEnlace>
+      <nav aria-label="Acciones de la mascota" className="grid gap-2 sm:flex sm:flex-wrap">
+        <BotonEnlace href={`/mascotas/${mascota.id}/vacunas/nueva`}>
+          <Icono nombre="mas" className="size-4" />
+          Registrar vacuna
+        </BotonEnlace>
         <BotonEnlace href={`/mascotas/${mascota.id}/esquema`} variante="secundario">
+          <Icono nombre="escudo" className="size-4" />
           Esquema recomendado
         </BotonEnlace>
         <a
@@ -108,9 +131,11 @@ async function FichaMascota({ params }: { params: Params }) {
           rel="noopener"
           className={clasesBoton("secundario")}
         >
+          <Icono nombre="descargar" className="size-4" />
           Descargar carnet PDF<span className="sr-only"> (se abre en una pestaña nueva)</span>
         </a>
         <BotonEnlace href={`/mascotas/${mascota.id}/editar`} variante="secundario">
+          <Icono nombre="editar" className="size-4" />
           Editar
         </BotonEnlace>
         <ConfirmarEliminacion
@@ -127,9 +152,15 @@ async function FichaMascota({ params }: { params: Params }) {
         </h2>
         {aplicaciones.length === 0 ? (
           <EstadoVacio
+            icono="vacuna"
             titulo="Sin vacunas registradas"
             descripcion="Registra la primera vacuna o revisa el esquema recomendado para su especie y edad."
-            accion={<BotonEnlace href={`/mascotas/${mascota.id}/vacunas/nueva`}>Registrar vacuna</BotonEnlace>}
+            accion={
+              <BotonEnlace href={`/mascotas/${mascota.id}/vacunas/nueva`}>
+                <Icono nombre="mas" className="size-4" />
+                Registrar vacuna
+              </BotonEnlace>
+            }
           />
         ) : (
           <HistorialVacunas aplicaciones={aplicaciones} hoy={hoy} />

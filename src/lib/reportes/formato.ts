@@ -3,9 +3,7 @@
  * Fecha y moneda se toman del kit de UI para que todo luzca igual.
  */
 import { ESTILO_ESTADO, formatoFecha, formatoMoneda } from "@/components/ui";
-import type { EstadoVacuna, FechaISO, FiltrosReporte, ItemEsquema } from "@/types/dominio";
-import { metaInforme } from "./parametros";
-import type { DatosInforme, DiasProximas, TipoInforme } from "./tipos";
+import type { EstadoVacuna, FechaISO, ItemEsquema } from "@/types/dominio";
 
 export { formatoFecha, formatoMoneda };
 
@@ -48,30 +46,25 @@ export function porcentaje(valor: number): string {
   return `${valor} %`;
 }
 
-/** Descripción en una línea de los filtros aplicados al informe (para el PDF y la página). */
-export function describirFiltros(
-  tab: TipoInforme,
-  filtros: FiltrosReporte,
-  dias: DiasProximas,
-  datos: Pick<DatosInforme, "mascotas" | "catalogo">,
-): string {
-  const aplica = metaInforme(tab).filtros;
-  const partes: string[] = [];
-  if (aplica.mascota) {
-    const m = datos.mascotas.find((x) => x.id === filtros.mascotaId);
-    partes.push(`Mascota: ${m?.nombre ?? "todas"}`);
-  }
-  if (aplica.vacuna) {
-    const v = datos.catalogo.find((x) => x.id === filtros.vacunaId);
-    partes.push(`Vacuna: ${v ? v.nombre : "todas"}`);
-  }
-  if (aplica.fechas && (filtros.desde || filtros.hasta)) {
-    const desde = filtros.desde ? formatoFecha(filtros.desde) : "el inicio";
-    const hasta = filtros.hasta ? formatoFecha(filtros.hasta) : "hoy";
-    partes.push(`Aplicadas desde ${desde} hasta ${hasta}`);
-  }
-  if (aplica.dias) partes.push(`Próximos ${dias} días`);
-  return partes.join(" · ");
+/** "1 vacuna" / "3 vacunas". `plural` por defecto agrega "s". */
+export function cantidad(n: number, singular: string, plural = `${singular}s`): string {
+  return `${n} ${n === 1 ? singular : plural}`;
+}
+
+/** "hace 1 día" / "hace 12 días" (para atrasos, n > 0). */
+export function haceDias(n: number): string {
+  return `hace ${cantidad(n, "día")}`;
+}
+
+/** Une con comas y "y": ["a", "b", "c"] → "a, b y c". */
+export function unirConY(partes: string[]): string {
+  if (partes.length <= 1) return partes.join("");
+  return `${partes.slice(0, -1).join(", ")} y ${partes[partes.length - 1]}`;
+}
+
+/** Línea que describe qué incluye el reporte: "Todas las mascotas · Todo el historial". */
+export function describirReporte(nombreMascota: string | undefined, etiquetaPeriodo: string): string {
+  return `${nombreMascota ? `Solo ${nombreMascota}` : "Todas las mascotas"} · ${etiquetaPeriodo}`;
 }
 
 /**

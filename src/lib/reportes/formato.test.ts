@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { ItemEsquema } from "@/types/dominio";
-import { crearDatos, DHPP } from "./__fixtures__";
+import { DHPP } from "./__fixtures__";
 import {
-  describirFiltros,
+  cantidad,
+  describirReporte,
+  haceDias,
+  unirConY,
   encabezadosPdf,
   nombreArchivoPdf,
   porcentaje,
@@ -58,23 +61,21 @@ describe("textos", () => {
   });
 });
 
-describe("describirFiltros", () => {
-  const datos = crearDatos();
-  it("muestra 'todas' cuando no hay filtros", () => {
-    expect(describirFiltros("historial", {}, 30, datos)).toBe("Mascota: todas · Vacuna: todas");
+describe("textos de cantidad", () => {
+  it("cantidad, haceDias y unirConY", () => {
+    expect(cantidad(1, "vacuna")).toBe("1 vacuna");
+    expect(cantidad(2, "vacuna")).toBe("2 vacunas");
+    expect(cantidad(2, "que toca", "que tocan")).toBe("2 que tocan");
+    expect(haceDias(1)).toBe("hace 1 día");
+    expect(haceDias(12)).toBe("hace 12 días");
+    expect(unirConY([])).toBe("");
+    expect(unirConY(["a"])).toBe("a");
+    expect(unirConY(["a", "b", "c"])).toBe("a, b y c");
   });
 
-  it("incluye nombres, fechas y días según el informe", () => {
-    expect(
-      describirFiltros("historial", { mascotaId: "m1", vacunaId: "v-dhpp", desde: "2024-01-01" }, 30, datos),
-    ).toBe("Mascota: Firulais · Vacuna: Polivalente DHPP · Aplicadas desde 01/01/2024 hasta hoy");
-    expect(describirFiltros("vencidas", { hasta: "2025-12-31" }, 30, datos)).toContain(
-      "desde el inicio hasta 31/12/2025",
-    );
-    expect(describirFiltros("proximas", { desde: "2024-01-01" }, 60, datos)).toBe(
-      "Mascota: todas · Vacuna: todas · Próximos 60 días",
-    );
-    expect(describirFiltros("cumplimiento", { vacunaId: "v-dhpp" }, 30, datos)).toBe("Mascota: todas");
+  it("describirReporte", () => {
+    expect(describirReporte(undefined, "Todo el historial")).toBe("Todas las mascotas · Todo el historial");
+    expect(describirReporte("Luna", "Año 2026")).toBe("Solo Luna · Año 2026");
   });
 });
 

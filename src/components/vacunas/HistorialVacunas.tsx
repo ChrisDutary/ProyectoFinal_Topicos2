@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { eliminarVacuna } from "@/acciones/vacunas";
 import { ConfirmarEliminacion } from "@/components/layout/ConfirmarEliminacion";
+import { Icono } from "@/components/marca";
 import { BadgeReemplazada, EstadoBadge, formatoFecha, formatoMoneda } from "@/components/ui";
 import { prepararHistorial, textoDias } from "@/lib/ui/vacunas";
 import { diferenciaEnDias } from "@/lib/dominio/fechas";
@@ -33,11 +34,12 @@ export function HistorialVacunas({
     );
 
   const acciones = (f: (typeof filas)[number]) => (
-    <div className="flex items-center gap-3">
+    <div className="flex flex-wrap items-center gap-3">
       <Link
         href={`/mascotas/${f.mascota_id}/vacunas/${f.id}/editar`}
-        className="rounded px-1 text-sm font-medium text-emerald-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-emerald-600"
+        className="inline-flex items-center gap-1 rounded px-1 text-sm font-medium text-emerald-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-emerald-600"
       >
+        <Icono nombre="editar" className="size-4" />
         Editar<span className="sr-only"> {f.vacuna_nombre} del {formatoFecha(f.fecha_aplicacion)}</span>
       </Link>
       <ConfirmarEliminacion
@@ -96,7 +98,7 @@ export function HistorialVacunas({
         {filas.map((f) => (
           <li key={f.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
             <div className="flex items-start justify-between gap-2">
-              <div>
+              <div className="min-w-0">
                 <p className={`font-medium ${f.esUltima ? "text-slate-900" : "text-slate-500"}`}>
                   {f.vacuna_nombre} <span className="text-xs font-normal text-slate-500">· dosis {f.numeroDosis}</span>
                 </p>

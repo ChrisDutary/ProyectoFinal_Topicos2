@@ -27,7 +27,9 @@ export function ListaDosis({ dosis, vacio }: { dosis: VacunaConEstado[]; vacio: 
                 {formatoFecha(d.proxima_fecha)} · {d.estado === "al_dia" ? `en ${d.diasRestantes} días` : textoDias(d.diasRestantes)}
               </p>
             </div>
-            <EstadoBadge estado={d.estado} />
+            <span className="shrink-0">
+              <EstadoBadge estado={d.estado} />
+            </span>
           </Link>
         </li>
       ))}

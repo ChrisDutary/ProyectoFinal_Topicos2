@@ -1,67 +1,24 @@
 /**
  * Lectura y escritura de los parámetros de reportes en la URL.
- * Query: ?tab=&mascota=&vacuna=&desde=&hasta=&dias=30|60|90
- * La validación de filtros se delega al esquema de A1 (`parsearFiltrosReporte`).
+ * Query: ?mascota=<uuid>&periodo=todo|12m|anio|anio-anterior
+ * La validación del id de mascota se delega al esquema de A1 (`parsearFiltrosReporte`).
  */
+import { sumarMeses } from "@/lib/dominio/fechas";
 import { parsearFiltrosReporte } from "@/lib/validacion/reportes";
-import type { FiltrosReporte } from "@/types/dominio";
-import type { DiasProximas, MetaInforme, ParametrosReporte, TipoInforme } from "./tipos";
+import type { FechaISO } from "@/types/dominio";
+import type { ParametrosReporte, Periodo, Rango } from "./tipos";
 
-export const INFORMES: MetaInforme[] = [
-  {
-    id: "historial",
-    titulo: "Historial",
-    descripcion: "Todas las vacunas aplicadas por mascota, con veterinario, próxima dosis y estado.",
-    filtros: { mascota: true, vacuna: true, fechas: true, dias: false },
-  },
-  {
-    id: "faltantes",
-    titulo: "Faltantes",
-    descripcion: "Vacunas obligatorias que le faltan a cada mascota según su especie y edad.",
-    filtros: { mascota: true, vacuna: true, fechas: false, dias: false },
-  },
-  {
-    id: "proximas",
-    titulo: "Próximas",
-    descripcion: "Dosis que tocan en los próximos 30, 60 o 90 días, de todas tus mascotas.",
-    filtros: { mascota: true, vacuna: true, fechas: false, dias: true },
-  },
-  {
-    id: "vencidas",
-    titulo: "Vencidas",
-    descripcion: "Vacunas atrasadas con sus días de atraso, las más atrasadas primero.",
-    filtros: { mascota: true, vacuna: true, fechas: true, dias: false },
-  },
-  {
-    id: "cumplimiento",
-    titulo: "Cumplimiento",
-    descripcion: "Porcentaje del esquema obligatorio que cada mascota tiene al día.",
-    filtros: { mascota: true, vacuna: false, fechas: false, dias: false },
-  },
-  {
-    id: "gastos",
-    titulo: "Gastos",
-    descripcion: "Total gastado en vacunas por mascota, por mes y por año.",
-    filtros: { mascota: true, vacuna: true, fechas: true, dias: false },
-  },
-  {
-    id: "veterinarias",
-    titulo: "Veterinarias",
-    descripcion: "Cantidad de vacunas aplicadas en cada veterinaria o clínica.",
-    filtros: { mascota: true, vacuna: true, fechas: true, dias: false },
-  },
+export const PERIODOS: { id: Periodo; etiqueta: string }[] = [
+  { id: "todo", etiqueta: "Todo" },
+  { id: "12m", etiqueta: "Últimos 12 meses" },
+  { id: "anio", etiqueta: "Este año" },
+  { id: "anio-anterior", etiqueta: "Año pasado" },
 ];
 
-export const TAB_POR_DEFECTO: TipoInforme = "historial";
-export const DIAS_POR_DEFECTO: DiasProximas = 30;
-export const OPCIONES_DIAS: DiasProximas[] = [30, 60, 90];
+export const PERIODO_POR_DEFECTO: Periodo = "todo";
 
-export function esTipoInforme(valor: unknown): valor is TipoInforme {
-  return typeof valor === "string" && INFORMES.some((i) => i.id === valor);
-}
-
-export function metaInforme(tab: TipoInforme): MetaInforme {
-  return INFORMES.find((i) => i.id === tab)!;
+export function esPeriodo(valor: unknown): valor is Periodo {
+  return typeof valor === "string" && PERIODOS.some((p) => p.id === valor);
 }
 
 export type EntradaParametros =
@@ -75,44 +32,53 @@ function leer(entrada: EntradaParametros, clave: string): string | undefined {
 }
 
 /**
- * Convierte los parámetros de la URL en pestaña + filtros validados.
- * Tolerante: valores inválidos se descartan (pestaña → historial, días → 30)
- * y los errores de filtros se devuelven como mensajes para mostrarlos.
+ * Convierte los parámetros de la URL en filtros validados. Tolerante: un período
+ * desconocido vuelve a "todo" y una mascota inválida se descarta con un mensaje.
  */
 export function parsearParametrosReporte(entrada: EntradaParametros): ParametrosReporte {
-  const tabCrudo = leer(entrada, "tab");
-  const tab = esTipoInforme(tabCrudo) ? tabCrudo : TAB_POR_DEFECTO;
-
-  const diasNum = Number(leer(entrada, "dias"));
-  const dias = (OPCIONES_DIAS as number[]).includes(diasNum)
-    ? (diasNum as DiasProximas)
-    : DIAS_POR_DEFECTO;
-
-  const { filtros, errores } = parsearFiltrosReporte({
-    mascotaId: leer(entrada, "mascota"),
-    vacunaId: leer(entrada, "vacuna"),
-    desde: leer(entrada, "desde"),
-    hasta: leer(entrada, "hasta"),
-  });
-
-  return { tab, filtros, dias, errores: Object.values(errores ?? {}).flat() };
+  const crudo = leer(entrada, "periodo");
+  const periodo = esPeriodo(crudo) ? crudo : PERIODO_POR_DEFECTO;
+  const { filtros, errores } = parsearFiltrosReporte({ mascotaId: leer(entrada, "mascota") });
+  const salida: ParametrosReporte = { periodo, errores: Object.values(errores ?? {}).flat() };
+  if (filtros.mascotaId) salida.mascotaId = filtros.mascotaId;
+  return salida;
 }
 
-/**
- * Arma el query string (sin "?") para los parámetros dados. Omite valores vacíos
- * y `dias` cuando es el valor por defecto, para URLs cortas y legibles.
- */
-export function construirQuery(p: {
-  tab: TipoInforme;
-  filtros: FiltrosReporte;
-  dias?: DiasProximas;
-}): string {
+/** Query string (sin "?"); omite los valores por defecto para URLs cortas. */
+export function construirQuery(p: { mascotaId?: string; periodo?: Periodo }): string {
   const q = new URLSearchParams();
-  q.set("tab", p.tab);
-  if (p.filtros.mascotaId) q.set("mascota", p.filtros.mascotaId);
-  if (p.filtros.vacunaId) q.set("vacuna", p.filtros.vacunaId);
-  if (p.filtros.desde) q.set("desde", p.filtros.desde);
-  if (p.filtros.hasta) q.set("hasta", p.filtros.hasta);
-  if (p.dias && p.dias !== DIAS_POR_DEFECTO) q.set("dias", String(p.dias));
+  if (p.mascotaId) q.set("mascota", p.mascotaId);
+  if (p.periodo && p.periodo !== PERIODO_POR_DEFECTO) q.set("periodo", p.periodo);
   return q.toString();
+}
+
+/** Rango de fechas de aplicación que cubre el período, respecto de `hoy`. */
+export function rangoDePeriodo(periodo: Periodo, hoy: FechaISO): Rango {
+  const anio = Number(hoy.slice(0, 4));
+  switch (periodo) {
+    case "todo":
+      return {};
+    case "12m":
+      // Del primer día de hace 11 meses hasta hoy: 12 meses calendario completos.
+      return { desde: sumarMeses(`${hoy.slice(0, 7)}-01`, -11), hasta: hoy };
+    case "anio":
+      return { desde: `${anio}-01-01`, hasta: `${anio}-12-31` };
+    case "anio-anterior":
+      return { desde: `${anio - 1}-01-01`, hasta: `${anio - 1}-12-31` };
+  }
+}
+
+/** Etiqueta legible del período: "Todo el historial", "Año 2026"... */
+export function etiquetaPeriodo(periodo: Periodo, hoy: FechaISO): string {
+  const anio = Number(hoy.slice(0, 4));
+  switch (periodo) {
+    case "todo":
+      return "Todo el historial";
+    case "12m":
+      return "Últimos 12 meses";
+    case "anio":
+      return `Año ${anio}`;
+    case "anio-anterior":
+      return `Año ${anio - 1}`;
+  }
 }

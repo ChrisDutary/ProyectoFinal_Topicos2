@@ -112,3 +112,83 @@ Los componentes cliente nunca llaman `new Date()`: reciben `hoy` desde el servid
 4. Opcional (servicios, A1): `obtenerMascotaConFoto(id)` para evitar dos viajes en la ficha; y que
    `listarVacunasUsuario` pudiera filtrar por rango de `proxima_fecha` para el calendario si crecen los datos.
 5. Prueba manual pendiente con `.env.local`: subir/quitar foto, eliminar mascota/dosis y ver que el banner se actualiza tras registrar una dosis.
+
+---
+
+# Fase 5 · Sin emojis, avatar seleccionable, alerta de foto y revisión móvil
+
+## Qué se hizo
+1. **Sin emojis:** se reemplazaron todos los emojis de las pantallas de A3 por `<Logo/>` e `<Icono/>` de
+   `src/components/marca` (contrato de A6; se usan solo las firmas, sin tocar los dibujos).
+   - Encabezado de la app: `<Logo/>` (enlace con `aria-label="VacuPet, ir al panel"`).
+   - Landing: logo grande en el héroe e íconos en las 6 tarjetas de funciones (`mascotas`, `vacuna`, `reloj`,
+     `escudo`, `calendario`, `documento`).
+   - Navegación de escritorio y barra inferior móvil: `panel`, `mascotas`, `calendario`, `reportes`
+     (`SECCIONES` ahora tipa `icono: NombreIcono`). En móvil el ícono activo lleva una "píldora" verde.
+   - Banner de alertas y sección Alertas del calendario: `check` (todo al día), `alerta` (vencidas), `reloj`
+     (próximas), `flecha-derecha` en "Ver alertas en el calendario".
+   - `AvisoReferencial` → ícono `info`; `MensajeError` → ícono `alerta`; `ErrorCarga` → ícono `alerta`.
+   - `EstadoVacio` acepta `icono?: NombreIcono` (lista de mascotas: `mascotas`; historial vacío: `vacuna`).
+   - Botones: `mas` (Nueva mascota / Registrar vacuna), `editar`, `eliminar` (también en `ConfirmarEliminacion`),
+     `descargar` (carnet PDF), `escudo` (esquema), `vacuna` (Registrar desde el esquema). El texto siempre se mantiene.
+   - Flechas "←/→" de los enlaces "volver" y de la navegación de meses → `flecha-izquierda` / `flecha-derecha`.
+   - Formulario de mascota: `EMOJI_ESPECIE` eliminado; las opciones de especie usan los íconos `perro` / `gato`.
+2. **Avatar seleccionable** (crear y editar): grilla de radios `name="avatar"` con `AvatarIlustrado` + nombre de raza,
+   solo de la especie elegida. Al cambiar la especie, si el avatar no corresponde se marca `AVATAR_POR_DEFECTO`
+   (`avatarParaEspecie`). Preseleccionado: el guardado (edición) o el de por defecto. Texto: "Si no subes foto,
+   usaremos este avatar." (o, si hay foto, que se verá la foto y el avatar queda guardado para cuando se quite).
+   La vista previa del campo Foto muestra el avatar elegido cuando no hay foto. El fieldset tiene `id="avatar"`
+   (`scroll-mt-24`) y la ficha ofrece **"Cambiar avatar"** (`/mascotas/{id}/editar#avatar`) cuando no hay foto.
+   El avatar se muestra con `AvatarMascota avatar={mascota.avatar}` en la lista, la ficha y ahora también en el
+   encabezado del esquema recomendado.
+3. **Alerta inmediata de foto inválida:** al elegir archivo se valida en el navegador con `errorFotoCliente`
+   (mismas constantes `TIPOS_FOTO` / `MAX_BYTES_FOTO` de `src/lib/validacion/foto.ts`). Si falla: alerta roja
+   `role="alert"` con ícono `alerta` ("La foto pesa 3,4 MB. El máximo es 2 MB." / "Formato no permitido (.gif).
+   Usa JPG, PNG o WEBP."), se limpia el input, no hay vista previa y el input queda `aria-invalid` y descrito por la
+   alerta. El servidor sigue validando igual.
+4. **Revisión móvil (360–390 px)** — causas probables del "descuadre" y correcciones:
+   - **Zoom de iOS al enfocar inputs** con fuente < 16 px (la página queda ampliada y se desplaza en horizontal):
+     `clasesInput` ahora usa `text-base sm:text-sm`.
+   - **Inputs de fecha / archivo con ancho mínimo intrínseco** que empujaban el contenedor: `min-w-0 max-w-full`
+     en `clasesInput` y en el input de foto; la fila foto + input se apila por debajo de 420 px; grillas del
+     formulario con `grid-cols-1` explícito (minmax(0,1fr)).
+   - **Red de seguridad:** el layout de la app y la landing usan `overflow-x-clip` (no rompe el `sticky` como
+     `overflow-hidden`) y `break-words` en `<main>` para nombres largos sin espacios; `min-w-0` en encabezados,
+     celdas del calendario, tarjetas del historial y ficha.
+   - Acciones de la ficha: en móvil se apilan a lo ancho (`grid`), en escritorio fila con `flex-wrap`.
+   - Navegación de meses con `min-h-9`, leyenda con `gap-y`, insignia de estado de `ListaDosis` con `shrink-0`,
+     esqueleto de botones de la landing con `flex-wrap`.
+
+## Archivos
+- Nuevos: `src/lib/ui/foto.ts` (+ `foto.test.ts`): `errorFotoCliente`, `megabytesLegibles`, `extensionDe`,
+  `MAX_MB_FOTO`. `src/lib/ui/avatar.ts` (+ `avatar.test.ts`): `avatarParaEspecie`, `especieValida`.
+- Cambiados: `src/app/(app)/layout.tsx`, `src/app/page.tsx`, `src/app/(app)/calendario/page.tsx`,
+  `src/app/(app)/mascotas/page.tsx`, `src/app/(app)/mascotas/[id]/page.tsx`,
+  `src/app/(app)/mascotas/[id]/esquema/page.tsx`, `src/components/layout/{EnlacesNav,BannerAlertas,ErrorCarga,ConfirmarEliminacion}.tsx`,
+  `src/components/mascotas/FormMascota.tsx` (reescrito: componente interno con `key={intento}` como `FormVacuna`,
+  `SelectorAvatar`, `CampoFoto` con validación inmediata), `src/components/calendario/{CalendarioMes,ListaDosis}.tsx`,
+  `src/components/vacunas/HistorialVacunas.tsx`, `src/components/ui/index.tsx` (`AvisoReferencial`, `MensajeError`,
+  `EstadoVacio.icono`, `clasesInput`, `EncabezadoPagina`).
+- `AvatarMascota` conserva su firma (solo se usa).
+
+## Decisiones
+- Radios del avatar ocultos con `sr-only` (siguen siendo navegables con flechas); el foco y la selección se ven en
+  la tarjeta (`has-focus-visible`, `has-checked`) y un `check` en la esquina.
+- Los MB se redondean hacia arriba a 1 decimal para no mostrar "2,0 MB" en un archivo apenas mayor al límite.
+- Se revisa el formato antes que el peso (un .gif enorme recibe el mensaje de formato).
+
+## Verificación
+- `npm run typecheck`: 0 errores en archivos de A3; los errores restantes son de `src/lib/reportes/**` (A4 en curso).
+- `npm run lint`: sin problemas.
+- `npm test`: `src/lib/ui` 6 archivos / 47 pruebas OK; fallan solo `src/lib/reportes/tablas.test.ts` y
+  `src/components/pdf/documentos.test.ts` (A4 en curso).
+- Navegador de Orca (iPhone 12, 390 px) contra el `next dev` ya abierto en :3000: la landing midió
+  `scrollWidth = 390` (sin scroll horizontal), pero el overlay de Next mostró un error de compilación de A4
+  (`@/components/reportes/FormularioFiltros` no existe) y las rutas protegidas requieren sesión de Clerk:
+  **la verificación visual completa queda para el orquestador.**
+
+## Pendientes
+- El calendario (`ListaDosis`) y el banner no muestran avatar porque `VacunaConEstado` no trae `especie`,
+  `avatar` ni foto; si se quiere, A1 podría añadir `mascota_especie` y `mascota_avatar` al JOIN de
+  `listarVacunasUsuario`.
+- El dashboard aún tiene un emoji en el saludo (`src/app/(app)/dashboard/page.tsx`, de A4).
