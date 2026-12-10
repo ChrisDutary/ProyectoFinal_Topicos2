@@ -158,3 +158,24 @@ el orquestador validó el despliegue.
 - Se usa la instancia de **desarrollo** de Clerk (Clerk no admite `*.vercel.app` como dominio de producción); aceptable para el proyecto académico.
 - README actualizado con la URL y capturas reales de las pruebas.
 - Despliegue continuo: cada push a `main` vuelve a desplegar automáticamente.
+
+---
+
+## Fase 3c · SonarCloud · 2026-12-09
+
+**Quién:** el estudiante importó el repo en SonarCloud (organización `chrisdutary`, proyecto `ChrisDutary_ProyectoFinal_Topicos2`,
+análisis automático). El orquestador leyó los hallazgos con la API pública de SonarCloud y los corrigió.
+
+**Primer análisis (commit `f323c2d`):** 5 problemas, 0 *security hotspots*, duplicación 0,2 %. Seguridad **C**.
+
+| Regla | Dónde | Corrección |
+|---|---|---|
+| S7637 (seguridad, alta) | `ci.yml`: acción referenciada por etiqueta | Las 3 GitHub Actions fijadas a SHA completo del commit |
+| S6505 (seguridad, media) | `ci.yml`: `npm ci` ejecuta scripts de instalación | `npm ci --ignore-scripts` (CI sigue verde) |
+| S8786 (fiabilidad) | `formato.ts`: regex con backtracking super-lineal | `/^-|-$/g` tras colapsar guiones (lineal) |
+| S9379 ×2 (fiabilidad/accesibilidad) | `autoFocus` en formularios de mascota y vacuna | Atributo eliminado |
+
+**Segundo análisis (commit `c951c9e`):** **0 problemas** · Seguridad **A** · Fiabilidad **A** · Mantenibilidad **A** · Duplicación 0,2 %.
+
+**Pendiente:** la cobertura (99,7 % en Vitest) no aparece en SonarCloud porque el análisis automático no ejecuta pruebas.
+Para verla: desactivar *Automatic Analysis* y configurar el secret `SONAR_TOKEN` en GitHub (el CI ya tiene el paso listo).
