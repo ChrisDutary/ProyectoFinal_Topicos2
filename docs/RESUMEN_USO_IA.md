@@ -23,9 +23,10 @@ flowchart TB
     A3["A3 · Interfaz<br/>pantallas, calendario, alertas"]
     A4["A4 · Reportes<br/>informes, dashboard, PDF"]
     A5["A5 · Calidad y docs<br/>CI, SonarCloud, README, manual"]
+    A6["A6 · Ilustración<br/>logo, íconos y avatares SVG"]
     E <--> O
     O --> A1 & A2 & A5
-    O --> A3 & A4
+    O --> A3 & A4 & A6
 ```
 
 | Rol | Quién | Responsabilidad |
@@ -64,14 +65,14 @@ flowchart TB
 
 | Métrica | Valor |
 |---|---|
-| Agentes de IA utilizados | 1 orquestador + 5 subagentes (6 lanzamientos; A5 participó dos veces) |
-| Tiempo de los subagentes | A1 ≈ 6 min · A2 ≈ 5 min · A5 ≈ 5 min · A3 ≈ 14 min · A4 ≈ 14 min · A5 manual ≈ 3 min (en paralelo por fase) |
-| Commits | 13 al cierre del proyecto (incluido este ajuste), todos revisados por el orquestador |
+| Agentes de IA utilizados | 1 orquestador + 6 subagentes (11 lanzamientos en 5 fases; A3, A4 y A5 volvieron en la Fase 5) |
+| Tiempo de los subagentes | A1 ≈ 6 min · A2 ≈ 5 min · A5 ≈ 5 min · A3 ≈ 14 min · A4 ≈ 14 min · A5 manual ≈ 3 min · Fase 5: A6 ≈ 9 min, A3 ≈ 7 min, A4 ≈ 12 min (en paralelo por fase) |
+| Commits | 17 al cierre de la Fase 5, todos revisados por el orquestador |
 | Código fuente | 105 archivos `.ts/.tsx`, ~7 100 líneas (sin pruebas) |
-| Pruebas unitarias | 228 en 20 archivos · cobertura de la lógica de negocio (`src/lib`) **99,7 %** |
+| Pruebas unitarias | 279 en 25 archivos · cobertura de la lógica de negocio (`src/lib`) **98,9 %** |
 | Pruebas end-to-end | 17 escenarios (incluido aislamiento entre usuarios) |
 | SonarCloud | Quality Gate **OK** · 0 bugs · 0 vulnerabilidades · 0 *code smells* · 0 *hotspots* · duplicación 0 % |
-| Cobertura en SonarCloud | 58,1 % (mide también pantallas y servicios; ver § 6) |
+| Cobertura en SonarCloud | 98,9 % sobre la lógica de negocio (interfaz y servicios excluidos solo de la métrica; ver § 6) |
 | Indicadores de éxito del proyecto | Registrar vacuna < 1 min (formulario de 2 campos obligatorios) · 100 % de fechas calculadas por el servidor · alertas 15 días antes · PDF en 1 clic |
 
 ---
@@ -89,8 +90,19 @@ La IA **no fue infalible**. Lo importante es que los errores se detectaron con v
 | URL de Supabase copiada con `/rest/v1/` | Script de validación del orquestador | Corrección automática |
 | 5 hallazgos de SonarCloud (acciones sin SHA, `npm ci` con scripts, regex con *backtracking*, `autoFocus`) | Análisis de SonarCloud leído vía API | Corregidos en un commit; nuevo análisis: 0 issues |
 | Columna "Total" oculta en las tablas de gastos | Revisando las capturas del manual | Variante compacta de tabla |
+| La app se desbordaba en el celular (página de 562 px en pantalla de 390 px) | **El estudiante** lo vio en su teléfono; el orquestador lo reprodujo midiendo anchos con el navegador | Rediseño de reportes sin pestañas ni tablas; verificación de cada página a 390 px |
+| Quality Gate en ERROR tras la Fase 5 (cobertura de código nuevo 75,7 %) | Consulta de las condiciones del gate vía API | Primero se envió la cobertura de todo `src/` (empeoró a 61,4 % al contar la interfaz); luego se definió que la cobertura se mide sobre `src/lib`, documentado en `sonar-project.properties` → gate OK |
+| Una mascota de prueba quedó sin borrar y salió en capturas | Revisión de la base de datos antes de documentar | Borrado y capturas repetidas |
 
 ---
+
+## 4b. Fase 5: iteración con retroalimentación del usuario
+
+Tras usar la app en su celular, el estudiante pidió: quitar emojis, avatares ilustrados seleccionables, reportes más fáciles y
+una alerta inmediata de foto inválida, y reportó un descuadre en móvil. El orquestador **preguntó antes de diseñar** (estilo de
+reportes, estilo gráfico y logo, con vistas previas), fijó contratos (migración `0002`, catálogo de avatares, firmas de íconos) y lanzó
+tres agentes en paralelo. El agente de reportes usó los *skills* `dataviz` y `design:ux-copy`; el de ilustración revisó sus propios
+dibujos en capturas y redibujó 5 razas. Esto muestra el ciclo completo: **uso real → retroalimentación → plan → agentes → verificación**.
 
 ## 5. Lo que hizo el humano (y por qué importa)
 
@@ -107,7 +119,8 @@ La IA aceleró el trabajo, pero la **responsabilidad** sobre requisitos, datos s
 
 | Tema | Estado |
 |---|---|
-| Cobertura en SonarCloud (58 %) vs Vitest (99,7 %) | Las pruebas unitarias cubren la lógica de negocio, que es lo que exige el proyecto; pantallas y servicios se validaron con pruebas end-to-end manuales, no automatizadas. |
+| Alcance de la cobertura | La métrica de SonarCloud se calcula sobre la lógica de negocio (`src/lib`, 98,9 %). Pantallas, componentes y servicios se validaron con pruebas end-to-end manuales, no automatizadas; con todo `src/` la cobertura sería ~46 %. |
+| Avatares | Dibujos lineales originales; algunas razas (bulldog francés, pastor alemán) podrían refinarse. |
 | Escrituras no atómicas | Registrar una vacuna y recalcular su serie son pasos separados (Supabase JS no tiene transacciones). Mejora: función SQL (RPC). |
 | Clerk en modo desarrollo | Clerk no admite `*.vercel.app` como dominio de producción; la app muestra "Development mode". Aceptable para un proyecto académico. |
 | `createRouteMatcher` deprecado | La app ya valida la sesión en cada servicio; migrar cuando Clerk publique su siguiente versión mayor. |

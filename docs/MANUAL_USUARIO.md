@@ -1,6 +1,6 @@
 # Manual de usuario · VacuPet
 
-> ⚕️ **Información referencial. Consulte a su médico veterinario.**
+> **Información referencial. Consulte a su médico veterinario.**
 > VacuPet te ayuda a organizarte, pero no reemplaza la opinión de un profesional. El catálogo de vacunas
 > y sus intervalos se basan en esquemas generales; tu veterinario puede indicar algo distinto para tu mascota.
 
@@ -42,13 +42,15 @@ No hay que instalar nada. Funciona en computadora, tableta y **celular** (ver
 1. [Crear cuenta e iniciar sesión](#1-crear-cuenta-e-iniciar-sesión)
 2. [El panel (dashboard)](#2-el-panel-dashboard)
 3. [Registrar y editar una mascota](#3-registrar-y-editar-una-mascota)
+   - [El avatar de tu mascota](#el-avatar-de-tu-mascota)
+   - [Si la foto no se puede usar](#si-la-foto-no-se-puede-usar)
 4. [Ficha de la mascota e historial](#4-ficha-de-la-mascota-e-historial)
 5. [Registrar una vacuna](#5-registrar-una-vacuna)
 6. [Qué significan los colores (estados)](#6-qué-significan-los-colores-estados)
 7. [El aviso de alertas (banner)](#7-el-aviso-de-alertas-banner)
 8. [Esquema recomendado](#8-esquema-recomendado)
 9. [Calendario](#9-calendario)
-10. [Reportes](#10-reportes)
+10. [Reportes](#10-reportes) (resumen, una tarjeta por mascota y PDF)
 11. [Carnet PDF de la mascota](#11-carnet-pdf-de-la-mascota)
 12. [Eliminar registros](#12-eliminar-registros)
 13. [Uso en el celular](#13-uso-en-el-celular)
@@ -84,7 +86,7 @@ Si tu correo ya está registrado, la app te invitará a iniciar sesión en lugar
 2. Usa el mismo método con el que te registraste (botón social o tu correo).
 3. Pulsa **Continuar** y sigue los pasos (contraseña o código).
 
-> ℹ️ **¿Qué es "Development mode"?** Al pie de la ventana de inicio verás la etiqueta naranja
+> **¿Qué es "Development mode"?** Al pie de la ventana de inicio verás la etiqueta naranja
 > *Development mode* y el texto *Secured by Clerk*. Clerk es el servicio que protege tu cuenta y tu
 > contraseña. La etiqueta solo indica que el proyecto usa la versión de pruebas de Clerk (es un proyecto
 > académico); **puedes usar la app con normalidad**.
@@ -94,7 +96,7 @@ Si tu correo ya está registrado, la app te invitará a iniciar sesión en lugar
 Pulsa el **círculo de tu usuario** (arriba a la derecha) y elige **Cerrar sesión**. Desde ese mismo menú
 puedes administrar tu cuenta.
 
-> 🔒 **Tu información es privada.** Solo tú ves tus mascotas y sus vacunas. Si alguien intenta abrir una
+> **Tu información es privada.** Solo tú ves tus mascotas y sus vacunas. Si alguien intenta abrir una
 > página interna sin haber iniciado sesión, la app lo envía a la pantalla de inicio de sesión.
 
 ---
@@ -112,9 +114,9 @@ Es lo primero que ves al entrar. Resume la situación de **todas** tus mascotas.
 |---|---|
 | **Mascotas** | Cuántas mascotas tienes registradas. |
 | **Vacunas aplicadas** | Total de dosis registradas (todas, incluidas las antiguas). |
-| **Al día** 🟢 | Vacunas cuya próxima dosis está a más de 15 días. |
-| **Próximas (15 días)** 🟡 | Vacunas que tocan en los próximos 15 días o hoy. |
-| **Vencidas** 🔴 | Vacunas cuya próxima dosis ya pasó. |
+| **Al día** (verde) | Vacunas cuya próxima dosis está a más de 15 días. |
+| **Próximas (15 días)** (ámbar) | Vacunas que tocan en los próximos 15 días o hoy. |
+| **Vencidas** (rojo) | Vacunas cuya próxima dosis ya pasó. |
 | **Gasto total** | Suma de los costos que registraste (en balboas, B/.). |
 
 Los indicadores Al día / Próximas / Vencidas cuentan solo la **última dosis de cada vacuna** de cada
@@ -122,7 +124,7 @@ mascota; las dosis anteriores ya fueron "reemplazadas" por la más reciente.
 
 ### Gráficos y listas
 
-- **Estado de las vacunas:** una dona con los colores verde (al día), amarillo (próximas) y rojo
+- **Estado de las vacunas:** una dona con los colores verde (al día), ámbar (próximas) y rojo
   (vencidas). En el centro aparece el total de vacunas consideradas.
 - **Próximas dosis (30 días):** las vacunas que tocan en el próximo mes, con la fecha, cuántos días faltan
   y su estado. **Toca el nombre de la mascota** para abrir su ficha.
@@ -140,26 +142,28 @@ Si aún no tienes mascotas, el panel muestra los indicadores en cero y un botón
 
 ### Ver tus mascotas
 
-Pulsa **Mascotas** en el menú. Verás una tarjeta por mascota con su foto (o un ícono 🐶/🐱), nombre,
-especie, raza, edad y, si aplica, una etiqueta con sus vacunas **próximas** o **vencidas**.
+Pulsa **Mascotas** en el menú. Verás una tarjeta por mascota con su foto (o, si no tiene, su
+[avatar](#el-avatar-de-tu-mascota)), nombre, especie, raza, edad y, si aplica, una etiqueta con sus vacunas
+**próximas** (ámbar) o **vencidas** (rojo).
 
-![Pantalla "Mis mascotas" con dos tarjetas: Michi (gato siamés, 3 años 8 meses, etiqueta amarilla "1 próxima") y Nono (perro mestizo, 6 meses, etiqueta roja "1 vencida"), y el botón verde "+ Nueva mascota"](img/captura-mascotas.png)
+![Pantalla "Mis mascotas" con dos tarjetas: Michi (avatar de gato siamés, 3 años 8 meses, etiqueta ámbar "1 próxima") y Nono (avatar de perro mestizo, 6 meses, etiqueta roja "1 vencida"), y el botón verde "Nueva mascota"](img/captura-mascotas.png)
 
 ### Registrar una mascota nueva
 
-1. En **Mascotas**, pulsa **+ Nueva mascota**.
+1. En **Mascotas**, pulsa **Nueva mascota**.
 2. Completa el formulario:
 
-![Formulario "Nueva mascota" con los campos Nombre, Especie (Perro o Gato), Fecha de nacimiento, Raza (opcional), Peso en kg (opcional, ejemplo 4,5) y Foto (opcional, JPG, PNG o WEBP de hasta 2 MB)](img/manual-nueva-mascota.png)
+![Formulario "Nueva mascota": Nombre, Especie (Perro marcado, o Gato), la grilla "Avatar" con diez caras de perro (Mestizo seleccionado, Labrador, Beagle, Chihuahua, Pastor alemán, Husky, Poodle, Bulldog francés, Dálmata y Salchicha), Fecha de nacimiento, Raza (opcional), Peso en kg (opcional, ejemplo 4,5) y Foto (opcional, JPG, PNG o WEBP de hasta 2 MB) con la vista previa del avatar elegido](img/manual-nueva-mascota.png)
 
 | Campo | ¿Obligatorio? | Notas |
 |---|---|---|
 | **Nombre** | Sí | El nombre de tu mascota. |
-| **Especie** | Sí | **Perro** o **Gato**. Define qué vacunas se le pueden registrar. |
+| **Especie** | Sí | **Perro** o **Gato**. Define qué vacunas se le pueden registrar y qué avatares puedes elegir. |
+| **Avatar** | Ya viene uno marcado | Una carita ilustrada que representa a tu mascota si no subes foto (ver [El avatar de tu mascota](#el-avatar-de-tu-mascota)). |
 | **Fecha de nacimiento** | Sí | No puede ser una fecha futura. Si no la sabes exacta, pon una aproximada: se usa para calcular la edad y el esquema de vacunas. |
 | **Raza** | No | Por ejemplo "Mestizo" o "Siamés". |
 | **Peso (kg)** | No | Puedes escribirlo con **coma o punto** (`4,5` o `4.5`). Debe estar entre 0 y 200 kg. |
-| **Foto** | No | Formatos **JPG, PNG o WEBP** de **hasta 2 MB**. Verás una vista previa antes de guardar. |
+| **Foto** | No | Formatos **JPG, PNG o WEBP** de **hasta 2 MB**. Verás una vista previa antes de guardar. Si eliges un archivo que no sirve, te avisa al instante (ver [Si la foto no se puede usar](#si-la-foto-no-se-puede-usar)). |
 
 3. Pulsa **Registrar mascota**. Se abrirá su ficha.
 
@@ -167,11 +171,53 @@ Si algo no es válido (nombre vacío, fecha futura, peso fuera de rango, foto mu
 verás un mensaje en rojo junto al campo y no se guardará nada. Lo que ya escribiste se conserva; solo la
 foto habrá que volver a elegirla.
 
+### El avatar de tu mascota
+
+Si no quieres (o no puedes) subir una foto, VacuPet muestra un **avatar**: una carita dibujada con líneas
+que representa a tu mascota en la lista, en su ficha, en el esquema y en los reportes.
+
+- Hay **16 avatares por raza**: **10 de perro** (Mestizo, Labrador, Beagle, Chihuahua, Pastor alemán,
+  Husky, Poodle, Bulldog francés, Dálmata y Salchicha) y **6 de gato** (Común, Siamés, Persa, Atigrado,
+  Negro y Azul ruso).
+- En el formulario solo aparecen los de la **especie elegida**. Si cambias de Perro a Gato (o al revés),
+  la grilla cambia y se marca el avatar por defecto de esa especie (Mestizo para perros, Común para gatos).
+- Elige uno tocándolo: queda con borde verde y una marca en la esquina. No tiene que coincidir con la raza
+  real; escoge el que más se parezca a tu mascota.
+- **La foto tiene prioridad.** Si subes una foto, en la app se verá la foto, y el avatar queda guardado
+  para cuando la quites. El formulario te lo recuerda: *"Si no subes foto, usaremos este avatar."*
+
+![En el celular: formulario "Nueva mascota" con la especie Perro marcada y la grilla "Avatar" en tres columnas, con Mestizo seleccionado](img/manual-movil-nueva-mascota.png)
+
+**Cambiar el avatar después:** abre la ficha de la mascota y pulsa **Cambiar avatar**, debajo de su imagen
+(este enlace aparece cuando la mascota no tiene foto). Se abrirá el formulario de edición directamente en
+la parte del avatar; elige otro y pulsa **Guardar cambios**. También puedes hacerlo desde **Editar**.
+
+### Si la foto no se puede usar
+
+Apenas eliges el archivo, la app revisa que sea una foto válida, **antes de guardar**:
+
+- Formato permitido: **JPG, PNG o WEBP**.
+- Peso máximo: **2 MB**.
+
+Si el archivo no cumple, aparece una **alerta roja** debajo del campo Foto, el archivo se descarta y no se
+muestra la vista previa. Ejemplos de mensajes:
+
+- *"La foto pesa 3,3 MB. El máximo es 2 MB."*
+- *"Formato no permitido (.gif). Usa JPG, PNG o WEBP."*
+
+![Formulario de mascota con la alerta roja "La foto pesa 3,3 MB. El máximo es 2 MB." debajo del campo Foto; la vista previa sigue mostrando el avatar elegido](img/manual-alerta-foto.png)
+
+Para solucionarlo, elige otra foto o reduce la que tienes (por ejemplo, haz una captura de pantalla de la
+foto o compártela por una app de mensajería, que suele achicarla) y vuelve a seleccionarla. Si prefieres,
+deja el campo vacío: tu mascota usará su avatar.
+
 ### Editar una mascota
 
 1. Abre la ficha de la mascota y pulsa **Editar**.
 2. Cambia lo que necesites y pulsa **Guardar cambios**.
-   - Para cambiar la foto, elige otra; para quitarla, marca **Quitar la foto actual**.
+   - Para cambiar el avatar, elige otro en la grilla **Avatar**.
+   - Para cambiar la foto, elige otra; para quitarla, marca **Quitar la foto actual (se usará el
+     avatar)**.
    - Si corriges la **fecha de nacimiento**, el esquema recomendado se recalcula con la nueva edad.
    - La **especie no se puede cambiar** si la mascota ya tiene vacunas registradas (para no mezclar
      vacunas de perro y de gato).
@@ -182,18 +228,20 @@ foto habrá que volver a elegirla.
 
 Toca una mascota en **Mascotas** para abrir su ficha.
 
-![Ficha de Nono: foto, especie perro mestizo, edad 6 meses, nacimiento 01/06/2026, peso 8.5 kg, aviso "1 vacuna vencida", botones de acción y la tabla "Historial de vacunas" con cinco registros](img/manual-ficha-mascota.png)
+![Ficha de Michi: avatar de gato siamés con el enlace "Cambiar avatar" debajo, Gato · Siamés, edad 3 años 8 meses, nacimiento 10/03/2023, peso 4.2 kg, aviso ámbar "1 próxima", los botones Registrar vacuna, Esquema recomendado, Descargar carnet PDF, Editar y Eliminar mascota, y el historial con la Antirrábica felina (dosis 1) en estado Próxima, faltan 6 días](img/manual-ficha-mascota.png)
 
 ### Parte superior
 
-Foto, nombre, especie y raza, **edad** (calculada sola), fecha de nacimiento y peso. Si tiene vacunas
-vencidas o próximas, aparece un recuadro de aviso (rojo si hay vencidas, amarillo si solo hay próximas).
+Foto (o avatar), nombre, especie y raza, **edad** (calculada sola), fecha de nacimiento y peso. Si la
+mascota no tiene foto, debajo del avatar aparece el enlace **Cambiar avatar**
+([ver cómo](#el-avatar-de-tu-mascota)). Si tiene vacunas vencidas o próximas, aparece un recuadro de aviso
+(rojo si hay vencidas, ámbar si solo hay próximas).
 
 ### Botones de acción
 
 | Botón | Qué hace |
 |---|---|
-| **+ Registrar vacuna** | Abre el formulario para registrar una dosis ([sección 5](#5-registrar-una-vacuna)). |
+| **Registrar vacuna** | Abre el formulario para registrar una dosis ([sección 5](#5-registrar-una-vacuna)). |
 | **Esquema recomendado** | Muestra qué vacunas tiene y cuáles le faltan ([sección 8](#8-esquema-recomendado)). |
 | **Descargar carnet PDF** | Descarga su carnet de vacunación ([sección 11](#11-carnet-pdf-de-la-mascota)). |
 | **Editar** | Modifica los datos de la mascota. |
@@ -208,13 +256,14 @@ Lista todas las dosis de la **más reciente a la más antigua**. Cada fila muest
   según el orden de las fechas.
 - **Veterinario, lote y costo** (si los registraste; si no, aparece "—").
 - **Próxima:** la fecha calculada para la siguiente dosis.
-- **Estado:** 🟢 *Al día*, 🟡 *Próxima* (con los días que faltan) o 🔴 *Vencida* (con los días de atraso).
+- **Estado:** *Al día* en verde, *Próxima* en ámbar (con los días que faltan) o *Vencida* en rojo (con los
+  días de atraso).
 - **Editar** / **Eliminar** de cada registro.
 
 **¿Qué es "Reemplazada"?** Cuando una vacuna tiene varias dosis, solo la **última** cuenta para el estado
 y las alertas. Las anteriores aparecen en gris con la etiqueta **Reemplazada**: siguen en el historial,
-pero ya no generan avisos. En la captura, las dosis 1 y 2 de *Polivalente DHPP* están reemplazadas por la
-dosis 3.
+pero ya no generan avisos. Por ejemplo, en la ficha de Nono las dosis 1 y 2 de *Polivalente DHPP* están
+reemplazadas por la dosis 3.
 
 ---
 
@@ -222,7 +271,7 @@ dosis 3.
 
 Es la tarea más frecuente y está pensada para hacerse en **menos de 1 minuto**.
 
-1. Abre la ficha de la mascota y pulsa **+ Registrar vacuna**.
+1. Abre la ficha de la mascota y pulsa **Registrar vacuna**.
 2. En **Vacuna**, elige una de la lista. Solo aparecen las vacunas de **su especie** (de perro o de
    gato), agrupadas en **Esenciales** y **Opcionales**.
 3. En **Fecha de aplicación**, ya viene puesta la fecha de **hoy**. Cámbiala si la vacuna se aplicó otro
@@ -245,7 +294,7 @@ Pulsa **Datos opcionales** para desplegar:
 
 No son necesarios, pero te ayudan en los reportes y en el carnet PDF.
 
-> 💡 **Atajo:** desde el [Esquema recomendado](#8-esquema-recomendado), el botón **Registrar** de cada
+> **Atajo:** desde el [Esquema recomendado](#8-esquema-recomendado), el botón **Registrar** de cada
 > vacuna abre este formulario con la vacuna **ya elegida**: solo confirmas la fecha y guardas.
 
 ### La próxima fecha se calcula sola
@@ -283,9 +332,9 @@ Cada vacuna (su última dosis) tiene uno de estos estados:
 
 | Estado | Color | Cuándo aparece | Qué hacer |
 |---|---|---|---|
-| **Al día** | 🟢 Verde | Faltan **más de 15 días** para la próxima dosis. | Nada por ahora. |
-| **Próxima** | 🟡 Amarillo | Faltan **15 días o menos** (incluido hoy). Se muestra "Faltan *n* días". | Agenda la cita con tu veterinario. |
-| **Vencida** | 🔴 Rojo | La próxima fecha **ya pasó**. Se muestra "*n* días de atraso". | Consulta a tu veterinario lo antes posible. |
+| **Al día** | Verde | Faltan **más de 15 días** para la próxima dosis. | Nada por ahora. |
+| **Próxima** | Ámbar | Faltan **15 días o menos** (incluido hoy). Se muestra "Faltan *n* días". | Agenda la cita con tu veterinario. |
+| **Vencida** | Rojo | La próxima fecha **ya pasó**. Se muestra "*n* días de atraso". | Consulta a tu veterinario lo antes posible. |
 | **Reemplazada** | Gris | Es una dosis antigua; ya hay una más reciente de la misma vacuna. | Nada: solo queda como historial. |
 
 ---
@@ -294,12 +343,13 @@ Cada vacuna (su última dosis) tiene uno de estos estados:
 
 En la parte superior de **todas** las pantallas aparece una franja con el resumen de alertas:
 
-- 🔴 **Franja roja:** hay al menos una vacuna vencida, por ejemplo *"⚠️ 1 vacuna vencida y 1 próxima (en
-  15 días o menos)."*
-- 🟡 **Franja amarilla:** no hay vencidas, pero sí vacunas que tocan en 15 días o menos.
-- 🟢 **Franja verde:** *"✅ Todo al día: no hay vacunas vencidas ni próximas en los siguientes 15 días."*
+- **Franja roja** (con un triángulo de alerta): hay al menos una vacuna vencida, por ejemplo *"1 vacuna
+  vencida y 1 próxima (en 15 días o menos)."*
+- **Franja ámbar** (con un reloj): no hay vencidas, pero sí vacunas que tocan en 15 días o menos.
+- **Franja verde** (con una marca de visto): *"Todo al día: no hay vacunas vencidas ni próximas en los
+  siguientes 15 días."*
 
-Pulsa **Ver alertas en el calendario →** para ver el detalle de cada alerta. Cuando registras la nueva
+Pulsa **Ver alertas en el calendario** para ver el detalle de cada alerta. Cuando registras la nueva
 dosis de una vacuna, su alerta desaparece sola.
 
 (Si todavía no has registrado ninguna vacuna, la franja no aparece.)
@@ -342,7 +392,7 @@ intervalos.
 
 Pulsa **Calendario** en el menú para ver las próximas dosis de **todas** tus mascotas mes a mes.
 
-![Calendario de diciembre de 2026 con el día 9 marcado como hoy, una dosis "Michi · Antirrábica felina" en amarillo el día 15, leyenda de colores, la lista "Dosis de diciembre 2026" y la sección Alertas con una vencida y una próxima](img/captura-calendario.png)
+![Calendario de diciembre de 2026 con el día 9 marcado como hoy, una dosis "Michi · Antirrábica felina" en ámbar el día 15, leyenda de colores, la lista "Dosis de diciembre 2026" y la sección Alertas con una vencida y una próxima](img/captura-calendario.png)
 
 - Cada dosis aparece en su fecha con el nombre de la mascota y la vacuna, del **color de su estado**.
   Pulsa sobre ella para abrir la ficha de la mascota.
@@ -356,45 +406,77 @@ Pulsa **Calendario** en el menú para ver las próximas dosis de **todas** tus m
 
 ## 10. Reportes
 
-Pulsa **Reportes** en el menú. Hay **7 pestañas**; cada una tiene sus filtros y un botón **Descargar PDF**.
+Pulsa **Reportes** en el menú. Esta pantalla responde dos preguntas: **¿cómo van las vacunas de mis
+mascotas?** y **¿qué tengo que hacer ahora?** Todo se lee de arriba abajo, en una sola página, sin pestañas
+ni tablas.
 
-![Reportes, pestaña Historial: filtros Mascota, Vacuna, Aplicada desde y Hasta con botones Aplicar y Limpiar, botón verde "Descargar PDF" y tablas de vacunas agrupadas por mascota](img/manual-reportes-historial.png)
+![Reportes en la computadora: filtros "Ver mascota" (Todas, Michi, Nono) y "Historial y gastos de" (Todo, Últimos 12 meses, Este año, Año pasado), botón "Descargar PDF", resumen "Tienes 2 mascotas. 1 vacuna vencida, 1 vacuna esencial sin aplicar y 1 que toca en los próximos 15 días." con los indicadores Vencidas 1, Sin aplicar 1, En 15 días 1 y Gasto B/. 108.50; tarjetas de Michi (protección 50 %, Triple felina FVRCP sin aplicar con botón Registrar, Antirrábica felina en 6 días) y de Nono (protección 100 %, Leptospirosis vencida con botón Registrar, próximas dosis y gasto B/. 108.50); y la sección "Todas tus mascotas" con el gráfico de gasto por mes y la lista "Dónde se vacunaron"](img/manual-reportes.png)
 
-### Las pestañas
+### Resumen e indicadores
 
-| Pestaña | Qué muestra | Filtros disponibles |
-|---|---|---|
-| **Historial** | Todas las vacunas aplicadas, agrupadas por mascota, con veterinario, lote, costo, próxima dosis y estado. | Mascota, vacuna, fechas |
-| **Faltantes** | Vacunas esenciales que le faltan a cada mascota según su especie y edad, con el motivo, y las pendientes por edad. | Mascota, vacuna |
-| **Próximas** | Dosis que tocan en los próximos **30, 60 o 90 días**, de todas tus mascotas, ordenadas por fecha. | Mascota, vacuna, periodo |
-| **Vencidas** | Vacunas atrasadas con la fecha en que debían aplicarse y los **días de atraso**, las más atrasadas primero. | Mascota, vacuna, fechas |
-| **Cumplimiento** | Porcentaje del esquema esencial al día por mascota, con gráfico, promedio y tabla (al día / aplicables / faltantes). | Mascota |
-| **Gastos** | Total gastado en vacunas por mascota, por mes y por año, con gráficos. | Mascota, vacuna, fechas |
-| **Veterinarias** | Cuántas vacunas se aplicaron en cada veterinaria o clínica y qué mascotas atendió. Las que no tienen veterinario aparecen como *"Sin especificar"*. | Mascota, vacuna, fechas |
+Arriba verás una **frase que resume la situación**, por ejemplo: *"Tienes 2 mascotas. 1 vacuna vencida,
+1 vacuna esencial sin aplicar y 1 que toca en los próximos 15 días."* Debajo, cuatro números:
 
-![Reportes, pestaña Próximas: filtro de periodo "Próximos 90 días" y tabla con la Antirrábica felina de Michi el 15/12/2026, en 6 días, estado Próxima](img/manual-reportes-proximas.png)
+| Indicador | Qué cuenta |
+|---|---|
+| **Vencidas** | Vacunas cuya próxima dosis ya pasó. |
+| **Sin aplicar** | Vacunas esenciales que tu mascota ya debería tener y nunca se registraron. |
+| **En 15 días** | Vacunas que tocan en los próximos 15 días. |
+| **Gasto** | Lo que gastaste en vacunas en el período elegido (debajo dice cuál, p. ej. *Todo el historial*). |
 
-![Reportes, pestaña Cumplimiento: gráfico de barras con Michi al 50 % y Nono al 100 % (promedio 75 %) y tabla con columnas Al día, Aplicables y Faltantes](img/manual-reportes-cumplimiento.png)
+### Filtros
 
-![Reportes, pestaña Gastos: total gastado B/. 108.50 con la nota "1 aplicación sin costo registrado no se suman", gráficos de gasto por mes y por mascota y tablas por mascota, mes y año](img/manual-reportes-gastos.png)
+Los filtros son botones redondeados (chips). El que está activo se ve en verde. Al tocar uno, la página se
+actualiza sola; no hay que pulsar "Aplicar".
 
-### Cómo usar los filtros
+- **Ver mascota:** *Todas* o una mascota en particular (aparece solo si tienes más de una mascota).
+- **Historial y gastos de:** *Todo*, *Últimos 12 meses*, *Este año* o *Año pasado*. Este filtro cambia
+  **solo el historial y los gastos**. La protección, lo que hay que hacer y las próximas dosis siempre
+  muestran la situación de **hoy**.
 
-1. Elige la **mascota** y/o la **vacuna** (o deja *Todas*).
-2. Si la pestaña lo permite, indica **Aplicada desde** y **Hasta** (ambas fechas se incluyen), o el
-   **periodo** de 30/60/90 días en *Próximas*.
-3. Pulsa **Aplicar**. Debajo de los filtros verás un resumen de lo que está filtrado.
-4. Pulsa **Limpiar** para quitar los filtros.
+### Una tarjeta por mascota
 
-Si ningún registro cumple los filtros, verás el mensaje **"Sin resultados"**.
+Cada mascota tiene su propia tarjeta con su foto o avatar, nombre (tócalo para abrir su ficha), especie y
+edad. De arriba abajo:
+
+1. **Carnet PDF:** botón en la esquina para descargar su carnet de vacunación
+   ([sección 11](#11-carnet-pdf-de-la-mascota)).
+2. **Protección:** el porcentaje de sus vacunas **esenciales** al día, con una barra (verde al 100 %, ámbar
+   o roja si falta) y una frase como *"Le falta 1 vacuna esencial."* y *"1 de 2 vacunas esenciales al
+   día"*. Si la mascota es tan joven que aún no le toca ninguna vacuna esencial, se dice con una frase en
+   lugar del porcentaje.
+3. **Qué hacer ahora:** las vacunas que necesitan atención, con una etiqueta (*Vencida* en rojo o *Sin
+   aplicar*), el motivo en palabras simples (*"Aún no tiene esta vacuna."*, *"Venció hace 78 días."*), la
+   enfermedad que previene y un botón **Registrar** que abre el formulario con esa vacuna ya elegida. Si
+   una vacuna vencida es opcional, se indica *"Es opcional: pregunta a tu veterinario si la necesita."*
+   Si no hay nada urgente verás *"Nada pendiente por ahora."*; las vacunas que todavía no le tocan por edad
+   aparecen como *"Cuando tenga la edad: …"*.
+4. **Próximas dosis:** cuándo toca cada vacuna (*"En 6 días"* y la fecha), si es *Refuerzo* o qué dosis de
+   la serie es (*"Dosis 2 de 3"*). Las que tocan en 15 días o menos llevan la etiqueta *Próxima* en ámbar.
+5. **Gasto en vacunas:** el total del período elegido y cuántas vacunas no tienen costo registrado.
+6. **Ver historial (*n* vacunas):** tócalo para desplegar la lista de vacunas aplicadas en el período
+   (fecha, vacuna, veterinaria y costo). Tócalo otra vez para plegarla.
+
+### Todas tus mascotas
+
+Al final hay dos recuadros con datos de todas tus mascotas juntas (si filtraste una mascota, solo de ella):
+
+- **Gasto por mes:** un gráfico de barras con lo gastado cada mes (hasta 12 meses). Si solo hubo gasto en
+  un mes, se muestra una frase en lugar del gráfico.
+- **Dónde se vacunaron:** cada veterinaria o clínica con cuántas vacunas aplicó y a qué mascotas. Las vacunas
+  sin veterinario aparecen como *"Sin especificar"*.
 
 ### Descargar el informe en PDF
 
-1. Entra a **Reportes** y abre la pestaña que quieres (aplica filtros si lo deseas).
-2. Pulsa **Descargar PDF**.
+1. Entra a **Reportes** y, si quieres, elige los filtros.
+2. Pulsa **Descargar PDF** (arriba a la derecha; en el celular, debajo del título).
 
-El PDF contiene exactamente el informe que estás viendo, **con los mismos filtros**. Son solo **2 clics**
-desde cualquier pantalla (Reportes → Descargar PDF).
+El PDF trae el mismo contenido que ves en pantalla (resumen, una sección por mascota y "Todas tus
+mascotas") **con los mismos filtros**. Se llama `reporte-vacunas-<fecha>.pdf`, o
+`reporte-<mascota>-<fecha>.pdf` si elegiste una sola mascota. Son solo **2 clics** desde cualquier
+pantalla (Reportes → Descargar PDF).
+
+![Reportes en el celular: botón "Descargar PDF" a lo ancho bajo el título, los chips de filtros que pasan a la línea siguiente, la frase de resumen y los cuatro indicadores en dos columnas, y la barra inferior con Reportes resaltado](img/manual-movil-reportes.png)
 
 ---
 
@@ -405,8 +487,10 @@ Es el documento ideal para llevar a la veterinaria, a una guardería o en un via
 1. Abre la ficha de la mascota (**Mascotas** → toca la mascota).
 2. Pulsa **Descargar carnet PDF**.
 
-Con **2 clics** desde la lista de mascotas se descarga un archivo llamado `carnet-<nombre>-<fecha>.pdf`
-que incluye:
+Con **2 clics** desde la lista de mascotas se descarga un archivo llamado `carnet-<nombre>-<fecha>.pdf`.
+
+También puedes descargarlo desde **Reportes**, con el botón **Carnet PDF** de la tarjeta de cada mascota.
+El archivo incluye:
 
 - datos de la mascota (especie, raza, edad, nacimiento, peso),
 - el historial completo de vacunas (vacuna, fecha, veterinario, lote, próxima fecha y estado),
@@ -441,7 +525,11 @@ tu teléfono.
 
 | Panel | Mascotas | Calendario |
 |---|---|---|
-| ![Panel en el celular con el banner de alertas, los indicadores en dos columnas y la barra inferior de navegación](img/manual-movil-dashboard.png) | ![Lista de mascotas en el celular con las tarjetas de Michi y Nono una debajo de otra](img/manual-movil-mascotas.png) | ![Calendario en el celular con un punto amarillo el día 15 y la lista de dosis del mes debajo](img/manual-movil-calendario.png) |
+| ![Panel en el celular: logo VacuPet, franja roja de alertas, saludo, botón Ver reportes, los seis indicadores en dos columnas y la barra inferior con Panel resaltado](img/manual-movil-dashboard.png) | ![Lista de mascotas en el celular con las tarjetas de Michi y Nono, cada una con su avatar, una debajo de otra](img/manual-movil-mascotas.png) | ![Calendario de diciembre de 2026 en el celular con un punto ámbar el día 15, flechas para cambiar de mes y la lista de dosis del mes debajo](img/manual-movil-calendario.png) |
+
+| Nueva mascota | Reportes |
+|---|---|
+| ![Formulario Nueva mascota en el celular con la grilla de avatares en tres columnas](img/manual-movil-nueva-mascota.png) | ![Reportes en el celular con el botón Descargar PDF, los chips de filtros y el resumen con cuatro indicadores](img/manual-movil-reportes.png) |
 
 Diferencias con la computadora:
 
@@ -450,7 +538,12 @@ Diferencias con la computadora:
 - El **historial de vacunas** se muestra en tarjetas en lugar de tabla.
 - En el **calendario**, cada dosis se marca con un **punto de color**; el detalle aparece debajo, en
   *Dosis de <mes>*.
-- Las tablas de reportes se pueden **deslizar hacia los lados** si no caben en la pantalla.
+- En **Nueva mascota** y **Editar**, los avatares se muestran en una grilla de tres columnas; desliza hacia
+  abajo para ver todos.
+- En **Reportes**, el botón **Descargar PDF** queda debajo del título, los chips de filtros pasan a la
+  línea siguiente si no caben, los indicadores se ordenan en dos columnas y las tarjetas de las mascotas
+  van una debajo de otra. Todo cabe en el ancho de la pantalla: no hace falta deslizar hacia los lados.
+- Los íconos de la barra inferior y de los botones siempre van acompañados de su texto.
 
 ---
 
@@ -477,8 +570,23 @@ el panel, alertas, calendario y reportes. La app te pide confirmación antes.
 
 **¿Por qué el gasto no incluye algunas vacunas?**
 Porque solo se suman las vacunas que tienen un **costo registrado**. Las que no lo tienen se ignoran, y la
-pestaña *Gastos* te indica cuántas son (por ejemplo, "1 aplicación(es) sin costo registrado no se suman").
-Para incluirlas, edita la vacuna y escribe su costo en *Datos opcionales*.
+parte *Gasto en vacunas* de cada mascota en **Reportes** te indica cuántas son (por ejemplo, "1 vacuna sin
+costo registrado."). Revisa también el filtro *Historial y gastos de*: si elegiste *Este año*, no se suman
+las vacunas de años anteriores. Para incluir una vacuna sin costo, edítala y escribe su costo en *Datos
+opcionales*.
+
+**¿Cómo cambio el avatar de mi mascota?**
+Abre su ficha y pulsa **Cambiar avatar** (debajo de su imagen), o pulsa **Editar**. Elige otra carita en la
+grilla **Avatar** y pulsa **Guardar cambios**. Solo verás los avatares de su especie. Si tu mascota tiene
+foto, en la app se sigue viendo la foto: el avatar se usa cuando no hay foto (para volver al avatar, marca
+**Quitar la foto actual** al editar).
+
+**¿Por qué no se sube mi foto?**
+La foto debe ser **JPG, PNG o WEBP** y pesar **2 MB o menos**. Si no cumple, al elegirla verás una alerta
+roja, por ejemplo *"La foto pesa 3,3 MB. El máximo es 2 MB."* o *"Formato no permitido (.gif). Usa JPG,
+PNG o WEBP."*, y el archivo se descarta. Elige otra foto o reduce su tamaño y vuelve a intentarlo
+(ver [Si la foto no se puede usar](#si-la-foto-no-se-puede-usar)). Si el formulario muestra otro error
+(por ejemplo, falta el nombre), la foto también hay que volver a elegirla.
 
 **¿Puedo escribir yo la fecha de la próxima dosis?**
 No. La calcula siempre la app según el tipo de vacuna y el número de dosis, para evitar errores. Si tu
@@ -500,6 +608,6 @@ Aparece en cuanto registras la primera vacuna. Si está verde, significa que tod
 
 ---
 
-> ⚕️ **Información referencial. Consulte a su médico veterinario.**
+> **Información referencial. Consulte a su médico veterinario.**
 
 *VacuPet · Proyecto final de Tópicos Especiales II · Universidad Tecnológica de Panamá · Christian Dutary.*

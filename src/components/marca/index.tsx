@@ -1,15 +1,16 @@
 /**
  * CONTRATO · Identidad visual (logo, íconos y avatares).
- * Estilo: minimalista LINEAL — trazo de un color (`currentColor`), sin rellenos
- * (salvo pequeños puntos: ojos, nariz, huella del logo), stroke-width uniforme y
- * extremos redondeados. Todos son SVG inline, sin emojis, componentes de servidor puros.
+ * - Íconos y logo: minimalista LINEAL — trazo `currentColor`, sin rellenos (salvo la
+ *   huella del logo), stroke-width uniforme y extremos redondeados.
+ * - Avatares (Fase 5b): A COLOR, estilo flat — rellenos planos por raza y contorno oscuro.
+ * Todos son SVG inline, sin emojis, componentes de servidor puros.
  *
  * Los dibujos viven en `dibujos-iconos.tsx` y `dibujos-avatares.tsx` (un `Record`
  * por nombre/id, así TypeScript obliga a cubrir todos).
  */
 import type { ReactNode, SVGProps } from "react";
 import { AVATARES, type AvatarId } from "@/lib/marca/avatares";
-import { DIBUJOS_AVATAR } from "./dibujos-avatares";
+import { CONTORNO, DIBUJOS_AVATAR } from "./dibujos-avatares";
 import { DIBUJOS_ICONO } from "./dibujos-iconos";
 import type { NombreIcono } from "./nombres";
 
@@ -77,7 +78,10 @@ export function Logo({ conTexto = true, className = "" }: { conTexto?: boolean; 
   );
 }
 
-/** Avatar ilustrado de una raza (viewBox 64×64, lineal). Va dentro de un círculo del contenedor. */
+/**
+ * Avatar ilustrado de una raza (viewBox 64×64, A COLOR: rellenos planos + contorno oscuro).
+ * Cada forma define su relleno; el <svg> solo fija el contorno común. Va dentro de un círculo del contenedor.
+ */
 export function AvatarIlustrado({
   avatarId,
   titulo,
@@ -88,7 +92,7 @@ export function AvatarIlustrado({
     <svg
       viewBox="0 0 64 64"
       fill="none"
-      stroke="currentColor"
+      stroke={CONTORNO}
       strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"

@@ -39,7 +39,7 @@ export function AvatarMascota({
   }
   const ilustracion = avatarDe({ avatar, especie });
   return (
-    <span className={`${clases} flex items-center justify-center bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100`}>
+    <span className={`${clases} flex items-center justify-center bg-stone-100 ring-1 ring-stone-200`}>
       <AvatarIlustrado
         avatarId={ilustracion.id}
         titulo={`${nombre} (avatar ${ilustracion.nombre})`}

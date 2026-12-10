@@ -242,7 +242,7 @@ function SelectorAvatar({
               onChange={() => onCambiar(a.id)}
               className="sr-only"
             />
-            <span className="flex size-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 group-has-checked:bg-white">
+            <span className="flex size-14 items-center justify-center rounded-full bg-stone-100 ring-1 ring-stone-200 group-has-checked:bg-emerald-50 group-has-checked:ring-emerald-200">
               <AvatarIlustrado avatarId={a.id} aria-hidden className="size-[80%]" />
             </span>
             <span className="w-full text-xs leading-tight text-slate-700 group-has-checked:font-medium group-has-checked:text-emerald-900">

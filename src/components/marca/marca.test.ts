@@ -30,17 +30,29 @@ function colores(svg: string): string[] {
   return [...svg.matchAll(/\b(fill|stroke)="([^"]*)"/g)].map((m) => m[2]);
 }
 
+/** Colores de relleno (distintos de none) usados en el SVG. */
+function rellenos(svg: string): Set<string> {
+  return new Set([...svg.matchAll(/\bfill="([^"]*)"/g)].map((m) => m[1].toLowerCase()).filter((c) => c !== "none"));
+}
+
 const avatar = (id: (typeof AVATARES)[number]["id"]) =>
   renderToStaticMarkup(createElement(AvatarIlustrado, { avatarId: id }));
 const icono = (nombre: (typeof NOMBRES_ICONO)[number]) =>
   renderToStaticMarkup(createElement(Icono, { nombre }));
 
 describe("AvatarIlustrado", () => {
-  it.each(AVATARES.map((a) => a.id))("%s tiene dibujo propio y estilo lineal", (id) => {
+  it.each(AVATARES.map((a) => a.id))("%s tiene dibujo propio a color (≥ 3 rellenos)", (id) => {
     const svg = avatar(id);
     expect(svg).toMatch(/^<svg[^>]*viewBox="0 0 64 64"/);
+    expect(svg).not.toContain("currentColor");
     expect(new Set(elementosDeDibujo(svg)).size).toBeGreaterThanOrEqual(2);
-    for (const c of colores(svg)) expect(["none", "currentColor"]).toContain(c);
+    expect(rellenos(svg).size).toBeGreaterThanOrEqual(3);
+    for (const c of colores(svg)) expect(c).toMatch(/^(none|#[0-9a-f]{6})$/i);
+  });
+
+  it("cada raza tiene una paleta propia", () => {
+    const paletas = AVATARES.map((a) => [...rellenos(avatar(a.id))].sort().join(","));
+    expect(new Set(paletas).size).toBe(AVATARES.length);
   });
 
   it("es accesible: role img y aria-label con el nombre de la raza", () => {
@@ -110,7 +122,7 @@ h2{margin:28px 0 12px;font-size:18px}
 .grid{display:flex;flex-wrap:wrap;gap:14px}
 figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px}
 figcaption{font-size:13px;text-align:center}small{display:block;color:#64748b;font-size:11px}
-.avatar{width:110px}.circulo{width:96px;height:96px;border-radius:50%;background:#ecfdf5;color:#059669;display:grid;place-items:center}
+.avatar{width:110px}.circulo{width:96px;height:96px;border-radius:50%;background:#ecfdf5;color:#059669;display:grid;place-items:center}.neutro .circulo{background:#f5f5f4}
 .circulo svg{width:80%;height:80%}.mini{width:40px;height:40px}
 .icono{width:84px;color:#059669}.icono svg{width:32px;height:32px}
 .i16{color:#059669}.i16 svg{width:16px;height:16px;margin:4px}
@@ -119,10 +131,11 @@ figcaption{font-size:13px;text-align:center}small{display:block;color:#64748b;fo
 .grande{width:170px;height:170px}
 .f16 svg{width:16px!important;height:16px!important}.f32 svg{width:32px!important;height:32px!important}.f64 svg{width:64px!important;height:64px!important}
 </style></head><body>
-<h1>VacuPet · identidad visual (estilo lineal)</h1>
+<h1>VacuPet · identidad visual (íconos lineales · avatares a color)</h1>
 <h2>Logo</h2><div class="logo"><span>${logo}</span><span class="f16">${logoSolo}</span><span class="f32">${logoSolo}</span><span class="f64">${logoSolo}</span></div>
 <h2>Avatares (96 px)</h2><div class="grid">${avatares}</div>
 <h2>Detalle (170 px)</h2><div class="grid">${grandes}</div>
+<h2>Sobre fondo neutro (stone-100, 40 px)</h2><div class="grid neutro">${chicos}</div>
 <h2>Avatares pequeños (40 px)</h2><div class="grid">${chicos}</div>
 <h2>Íconos (32 px)</h2><div class="grid">${iconos}</div>
 <h2>Íconos a 16 px</h2><div>${iconos16}</div>

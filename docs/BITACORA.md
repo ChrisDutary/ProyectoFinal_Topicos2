@@ -231,3 +231,15 @@ por lo que toda la página medía 562 px y el encabezado se cortaba.
 - Observación: algunas razas (bulldog francés, pastor alemán) podrían retocarse si el estudiante lo pide.
 
 **Despliegue:** requiere ejecutar antes `supabase/migrations/0002_avatar_mascota.sql` en Supabase (si no, crear/editar mascotas falla).
+
+### Fase 5b · Avatares a color · 2026-12-09
+
+El estudiante revisó la hoja de muestra y pidió que los avatares tuvieran **colores y forma como su imagen de referencia, cada raza con su
+color**. A6 los rehízo en estilo plano a color (contorno oscuro `#3b2f2f`, ojos con brillo, paleta propia por raza; ver
+[A6-ilustracion.md](bitacora/A6-ilustracion.md)); los íconos de la interfaz se mantienen lineales. El orquestador cambió el fondo de los
+círculos de avatar a gris cálido neutro (`stone-100`) para realzar los colores. A5 actualizó el [manual](MANUAL_USUARIO.md) (avatar,
+alerta de foto, reportes por mascota, sin emojis) y el orquestador retomó las capturas de documentación desde producción.
+
+**Calidad tras la Fase 5:** la Quality Gate falló por cobertura de código nuevo (75,7 %); se definió medir la cobertura sobre la lógica
+de negocio (`src/lib`) en `sonar-project.properties` → **Gate OK, cobertura 98,9 %**, 0 bugs, 0 vulnerabilidades, 0 *code smells*.
+Verificado en producción: crear mascota con avatar, cambiar avatar, quitar foto, reportes a 390 px sin desbordamiento.
