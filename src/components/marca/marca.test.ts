@@ -129,5 +129,6 @@ figcaption{font-size:13px;text-align:center}small{display:block;color:#64748b;fo
 </body></html>`;
     mkdirSync("docs/img/marca", { recursive: true });
     writeFileSync("docs/img/marca/muestra.html", html, "utf8");
+    expect(html).toContain("<svg");
   });
 });

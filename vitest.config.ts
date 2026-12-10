@@ -10,8 +10,9 @@ export default defineConfig({
     include: ["src/**/*.test.ts"],
     coverage: {
       provider: "v8",
-      include: ["src/lib/**/*.ts"],
-      exclude: ["src/lib/supabase/**", "src/lib/auth.ts", "**/*.test.ts"],
+      // Se mide TODO src/ para que SonarCloud reciba la cobertura real (también de componentes probados).
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: ["**/*.test.ts", "**/__fixtures__.ts"],
       reporter: ["text", "lcov"],
     },
   },
