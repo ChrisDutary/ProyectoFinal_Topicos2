@@ -39,7 +39,7 @@ export type IlustracionId = (typeof ILUSTRACIONES)[number];
 export type ColorTarjeta = "lila" | "indigo" | "rosa" | "menta" | "durazno" | "cielo" | "limon" | "ambar";
 
 /** Colores intensos de la tarjeta destacada (texto blanco encima). */
-export type ColorDestacado = "ciruela" | "petroleo" | "teja";
+export type ColorDestacado = "celeste" | "petroleo" | "teja";
 
 type GuiaBase = {
   /** Id único y estable (se usa para favoritos en localStorage). */

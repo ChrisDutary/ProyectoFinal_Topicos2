@@ -38,7 +38,7 @@ async function Contenido() {
 
 function EsqueletoCuidado() {
   return (
-    <div className="-mx-4 -mt-6 space-y-5 bg-amber-50/80 px-4 pt-6 pb-10 sm:mx-0 sm:mt-0 sm:rounded-3xl sm:px-6" role="status" aria-label="Cargando cuidado">
+    <div className="space-y-5 pb-6" role="status" aria-label="Cargando cuidado">
       <Esqueleto className="h-10 w-40" />
       <Esqueleto className="h-11 w-full sm:w-72" />
       <Esqueleto className="h-11 w-full rounded-full sm:max-w-md" />

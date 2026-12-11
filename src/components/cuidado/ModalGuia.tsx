@@ -71,13 +71,13 @@ export function ModalGuia({
               <ChecklistSemanal especie={especie} hoy={hoy} />
             ) : (
               <>
-                <section aria-labelledby="frecuencia-guia" className="flex items-start gap-3 rounded-2xl bg-amber-50 px-4 py-3">
-                  <Icono nombre="reloj" className="mt-0.5 size-5 shrink-0 text-amber-700" />
+                <section aria-labelledby="frecuencia-guia" className="flex items-start gap-3 rounded-2xl bg-emerald-50 px-4 py-3">
+                  <Icono nombre="reloj" className="mt-0.5 size-5 shrink-0 text-emerald-700" />
                   <div>
-                    <h3 id="frecuencia-guia" className="text-sm font-semibold text-amber-900">
+                    <h3 id="frecuencia-guia" className="text-sm font-semibold text-emerald-900">
                       Frecuencia recomendada
                     </h3>
-                    <p className="text-sm text-amber-950">{elemento.frecuencia}</p>
+                    <p className="text-sm text-emerald-950">{elemento.frecuencia}</p>
                   </div>
                 </section>
 
@@ -103,7 +103,7 @@ export function ModalGuia({
                       <li key={p} className="flex items-start gap-3">
                         <span
                           aria-hidden
-                          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-purple-100 text-sm font-bold text-purple-800"
+                          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-800"
                         >
                           {i + 1}
                         </span>
