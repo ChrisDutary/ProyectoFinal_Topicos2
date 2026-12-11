@@ -67,9 +67,9 @@ flowchart TB
 |---|---|
 | Agentes de IA utilizados | 1 orquestador + 10 subagentes (15 lanzamientos en 6 fases; A3, A4 y A5 volvieron en la Fase 5; A7–A10 en la Fase 6) |
 | Tiempo de los subagentes | A1 ≈ 6 min · A2 ≈ 5 min · A5 ≈ 5 min · A3 ≈ 14 min · A4 ≈ 14 min · A5 manual ≈ 3 min · Fase 5: A6 ≈ 9 min, A3 ≈ 7 min, A4 ≈ 12 min · Fase 6: A7 ≈ 5 min, A9 ≈ 4 min, A8 ≈ 6 min, A10 ≈ 10 min (en paralelo por fase) |
-| Commits | 22 al cierre de la Fase 6, todos revisados por el orquestador; la Fase 6 se integró por **rama aparte** con merge aprobado por el estudiante |
-| Código fuente | 119 archivos `.ts/.tsx`, ~12 000 líneas (sin pruebas) |
-| Pruebas unitarias | 390 en 33 archivos · cobertura de la lógica de negocio (`src/lib`) **98,1 %** |
+| Commits | 24 al cierre de la Fase 7, todos revisados por el orquestador; las Fases 6 y 7 se integraron por **rama aparte** con merge aprobado por el estudiante |
+| Código fuente | 122 archivos `.ts/.tsx`, ~12 400 líneas (sin pruebas) |
+| Pruebas unitarias | 415 en 34 archivos · cobertura de la lógica de negocio (`src/lib`) **98,2 %** |
 | Pruebas end-to-end | 17 escenarios (incluido aislamiento entre usuarios) |
 | SonarCloud | Quality Gate **OK** · 0 bugs · 0 vulnerabilidades · 0 *code smells* · 0 *hotspots* · duplicación 0 % |
 | Cobertura en SonarCloud | 98,9 % sobre la lógica de negocio (interfaz y servicios excluidos solo de la métrica; ver § 6) |
@@ -114,7 +114,9 @@ solo después de las pruebas. El orquestador fijó contratos (migración `0003`,
 compañera) y lanzó **cuatro agentes en paralelo** (A7 Inicio, A8 Compañera, A9 Formulario, A10 Cuidado). Luego integró, compiló,
 probó en el navegador a 390 px y **detuvo el merge** al comprobar que la migración aún no estaba aplicada (habría roto el alta de
 mascotas en producción); lo hizo tras la confirmación del estudiante y una prueba de guardado real. Un ajuste posterior de colores
-(Cuidado con el verde de la app y un color por tema) siguió el mismo flujo rama → pruebas → aprobación → merge.
+(Cuidado con el verde de la app y un color por tema) siguió el mismo flujo rama → pruebas → aprobación → merge. En la Fase 7 (portada
+más amigable y compañera que se puede arrastrar) la IA volvió a **proponer opciones** y el estudiante eligió; también **descartó
+por ahora** un selector de cuatro idiomas cuando la IA le mostró el tamaño real del trabajo.
 
 ## 5. Lo que hizo el humano (y por qué importa)
 

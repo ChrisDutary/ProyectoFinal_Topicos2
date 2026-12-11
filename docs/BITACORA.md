@@ -300,3 +300,31 @@ del estudiante, que seguía dañado desde la Fase 5c y bloqueaba la carpeta `.ne
   *Cuidado*; el panel pasa a *Reportes → Panel con gráficas*; formulario con los campos opcionales; celular con 5 pestañas; nuevas
   preguntas frecuentes) con capturas nuevas tomadas en producción; README (módulos, capturas y agentes A6–A10) y
   [resumen de uso de IA](RESUMEN_USO_IA.md) (métricas y § 4c).
+
+### Fase 7 · Portada más amigable y compañera que se mueve · 2026-12-11 (rama `fase-7-portada-companera`)
+
+- **Pedido:** cambiar los textos de los botones de la portada (sin "Ir a mi panel"), actualizar la descripción, mostrar lo nuevo
+  (Cuidado y la compañera) y que la mascota compañera sea más chica, se pueda mover y diga algo al aparecer para que se sepa que
+  se puede tocar. El estudiante eligió entre opciones propuestas por el orquestador (opción A en botones y descripción, 8 tarjetas).
+- **Portada (`src/app/page.tsx`, `layout.tsx`):** sin sesión, **Crear cuenta gratis** y **Ya tengo cuenta**; con sesión,
+  **Entrar a VacuPet** y **Ver a mis mascotas**. Descripción nueva (*"Vacunas, cuidados y recordatorios de tus mascotas en un solo
+  lugar…"*), también en el título y la descripción para buscadores. Tarjetas nuevas **Guías de cuidado** y **Tu mascota
+  compañera** (8 en total, 4 columnas en computadora).
+- **Mascota compañera:**
+  - Botón de 64 px a **52 px** (`AvatarMascota tamano="flotante"`).
+  - **Arrastrable** con ratón o dedo (Pointer Events, `touch-action: none`, umbral de 6 px para distinguir toque de arrastre). La
+    posición se guarda en `localStorage` (`vacupet:companero:posicion`) y se limita a la ventana sin tapar la barra inferior del
+    celular. El panel y la burbuja se abren hacia el lado con espacio, con alto y ancho máximos calculados. Botón **Volver a su
+    lugar** en el panel.
+  - **Pista al aparecer:** la primera vez *"¡Woof! Tócame para cuidarme. También puedes arrastrarme."* con un halo que late hasta
+    abrir el chat; después *"¡Woof! Tócame si quieres jugar."* una vez por sesión.
+  - Lógica pura nueva en `src/lib/companero/posicion.ts` (límites, umbral, orientación, lectura segura) con pruebas.
+- **Hallazgo en las pruebas con navegador:** en el celular, con la mascota a la izquierda, el panel se salía 2 px por la derecha →
+  se agregó `anchoDisponible` a la orientación. También se notó que la herramienta de navegador hace clic en coordenadas a la mitad
+  con zoom 2x (problema de la herramienta, no de la app); se probó a 1x.
+- **Verificación:** 415 pruebas en 34 archivos (cobertura de `src/lib` 98,2 %), typecheck, lint, build y CI con SonarCloud en
+  verde. Merge aprobado por el estudiante y publicado.
+- **Pendiente para después (decisión del estudiante):** selector de idioma (español, inglés, chino y portugués). Se evaluó el
+  alcance (unos 60 componentes más las 26 guías, el catálogo de vacunas y el PDF) y se dejó para una fase futura.
+- **Documentación:** manual (sección 1 con los botones nuevos, sección 3 con la pista y *Moverla a otro lugar*, celular y
+  preguntas frecuentes) con dos capturas nuevas (`manual-inicio.png`, `manual-companera-pista.png`).

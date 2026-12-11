@@ -6,13 +6,15 @@
 
 ## ¿Qué es VacuPet?
 
-VacuPet es una aplicación web para llevar el **control de las vacunas de tus perros y gatos**. Registras
-cada dosis que le aplican a tu mascota y la app:
+VacuPet reúne en un solo lugar las **vacunas, los cuidados y los recordatorios de tus perros y gatos**.
+Registras cada dosis que le aplican a tu mascota y la app:
 
 - calcula **sola** la fecha de la próxima dosis,
 - te avisa con **15 días de anticipación** cuando se acerca una vacuna y te marca en rojo lo vencido,
 - te muestra qué vacunas esenciales le faltan según su especie y edad,
-- y te deja descargar el **carnet de vacunación en PDF** para la veterinaria, una guardería o un viaje.
+- te deja descargar el **carnet de vacunación en PDF** para la veterinaria, una guardería o un viaje,
+- te enseña paso a paso a **bañarlo, cepillarlo y cortarle las uñas** (guías de *Cuidado*),
+- y te acompaña con una **mascota compañera** que te recuerda cuándo comer, pasear o bañarse.
 
 Está pensada para **dueños de una o varias mascotas** que quieren tener todo el historial en un solo
 lugar, sin carnets de papel que se pierden.
@@ -64,9 +66,16 @@ No hay que instalar nada. Funciona en computadora, tableta y **celular** (ver
 
 ## 1. Crear cuenta e iniciar sesión
 
-![Página de inicio de VacuPet con los botones "Crear cuenta gratis" e "Iniciar sesión" y seis tarjetas que resumen las funciones](img/manual-inicio.png)
+![Página de bienvenida de VacuPet con el texto "Vacunas, cuidados y recordatorios de tus mascotas en un solo lugar", los botones "Crear cuenta gratis" y "Ya tengo cuenta" y ocho tarjetas con las funciones, entre ellas "Guías de cuidado" y "Tu mascota compañera"](img/manual-inicio.png)
 
-Al abrir **https://vacupet.vercel.app** verás la página de bienvenida con un resumen de lo que hace la app.
+Al abrir **https://vacupet.vercel.app** verás la página de bienvenida con un resumen de lo que hace la app en
+ocho tarjetas. Tiene dos botones:
+
+- **Crear cuenta gratis**, si es tu primera vez.
+- **Ya tengo cuenta**, si ya te registraste antes.
+
+Si ya habías iniciado sesión, en su lugar verás **Entrar a VacuPet** (te lleva a *Inicio*) y
+**Ver a mis mascotas**.
 
 ### Crear una cuenta
 
@@ -84,7 +93,7 @@ Si tu correo ya está registrado, la app te invitará a iniciar sesión en lugar
 
 ![Ventana "Entrar para continuar a VacuPet" con botones de Apple, Google y Microsoft, campo de correo, botón Continuar y la etiqueta naranja "Development mode" al pie](img/manual-login.png)
 
-1. Pulsa **Iniciar sesión**.
+1. Pulsa **Ya tengo cuenta**.
 2. Usa el mismo método con el que te registraste (botón social o tu correo).
 3. Pulsa **Continuar** y sigue los pasos (contraseña o código).
 
@@ -139,14 +148,28 @@ vacunas y recibe alertas y reportes, con un botón para empezar.
 En todas las pantallas verás, abajo a la derecha, un **botón redondo con la foto o el avatar de tu mascota**.
 Es tu *mascota compañera*: funciona como un pequeño chat al estilo tamagotchi.
 
+![En el celular: la mascota compañera abajo a la derecha, con el globo "¡Woof! Tócame para cuidarme. También puedes arrastrarme." y un punto rojo de aviso de vacuna](img/manual-companera-pista.png)
+
 ![En el celular: el panel de la mascota compañera abierto sobre Inicio, con Nono "Tu compañera", sus mensajes "¡Woof!", el aviso amarillo "¡Me toca la vacuna Leptospirosis! Se venció hace 79 días. Ver mi ficha" y "Todo en orden por aquí", las barras Comida, Paseo, Baño y Cariño al 80 %, los botones Dar de comer, Pasear, Bañar y Acariciar, y el enlace "Cambiar compañera"](img/manual-companera.png)
 
-- **Saludo:** al entrar, aparece un globo con **"¡Woof!"** si es perro o **"¡Miau!"** si es gato. De vez en
-  cuando dice una frase corta según lo que necesite.
+- **Saludo:** al entrar, aparece un globo con **"¡Woof!"** si es perro o **"¡Miau!"** si es gato, junto con
+  una pista para que sepas que puedes tocarla. La primera vez dice *"Tócame para cuidarme. También puedes
+  arrastrarme."* y el botón tiene un **halo verde que late** hasta que lo abres. Después solo dice *"Tócame
+  si quieres jugar."* (una vez por visita). De vez en cuando dice una frase corta según lo que necesite.
 - **Punto rojo:** si la mascota tiene una vacuna **vencida o próxima**, el botón lleva un punto rojo.
 - **Toca el botón** para abrir su panel. Ahí te habla en primera persona (*"¡Es hora de pasear!"*,
   *"Tengo hambre…"*, *"Ya me toca bañarme"*) y, si corresponde, te avisa de sus vacunas con el enlace
   **Ver mi ficha**. Para cerrarlo, pulsa la **X**, la tecla *Esc* o toca fuera del panel.
+
+### Moverla a otro lugar
+
+Si la mascota te tapa algo, **arrástrala** con el dedo o el ratón a cualquier parte de la pantalla:
+
+- Se queda donde la sueltes, aunque cambies de pantalla o vuelvas otro día (en ese mismo navegador).
+- Nunca se sale de la pantalla ni tapa la barra inferior del celular.
+- Si la dejas arriba o a la izquierda, el globo y el panel se abren hacia el lado donde hay espacio.
+- Un toque corto abre el panel; arrastrarla no lo abre.
+- Para devolverla a la esquina de siempre, abre el panel y pulsa **Volver a su lugar**.
 
 ### Sus necesidades
 
@@ -666,8 +689,8 @@ Diferencias con la computadora:
 
 - El menú está en una **barra inferior fija** con cinco botones: **Inicio**, **Mascotas**, **Calendario**,
   **Cuidado** y **Reportes**. La sección en la que estás aparece resaltada en verde.
-- La **mascota compañera** flota justo encima de la barra inferior, a la derecha. Si tapa algo, desliza la
-  página un poco.
+- La **mascota compañera** flota justo encima de la barra inferior, a la derecha. Si tapa algo,
+  **arrástrala** a otro lugar (ver [Moverla a otro lugar](#moverla-a-otro-lugar)).
 - En **Inicio**, las tarjetas de *Mis mascotas* se deslizan hacia los lados.
 - El **historial de vacunas** se muestra en tarjetas en lugar de tabla.
 - En el **calendario**, cada dosis se marca con un **punto de color**; el detalle aparece debajo, en
@@ -744,6 +767,10 @@ gráficas**. Si tenías guardada la dirección antigua (`/dashboard`), te lleva 
 **¿Cómo cambio la mascota que aparece flotando?**
 Edita la mascota que quieras y marca **Mostrar como mi mascota compañera**, luego pulsa **Guardar cambios**.
 También puedes usar **Cambiar compañera** dentro de su panel (solo en ese dispositivo).
+
+**La mascota compañera me tapa un botón.**
+Arrástrala a otro lugar de la pantalla. Para devolverla a su esquina, abre su panel y pulsa
+**Volver a su lugar**.
 
 **Las barras de mi compañera volvieron a 80, ¿por qué?**
 Se guardan en el navegador. Si borras los datos del navegador, usas modo incógnito u otro dispositivo,

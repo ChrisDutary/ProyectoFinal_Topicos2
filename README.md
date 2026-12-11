@@ -55,7 +55,7 @@ Detalle completo en [`docs/PROBLEMA_Y_OUTCOME.md`](docs/PROBLEMA_Y_OUTCOME.md).
 | **Reportes** | Historial por mascota, próximas en 30/60/90 días, vencidas con días de atraso, % de cumplimiento, gasto por mascota/mes/año y vacunas por veterinaria; filtros por mascota, vacuna y fechas; gráficos con Recharts. |
 | **Inicio** | Primera pantalla tras iniciar sesión: estado en una frase, "Lo que toca" (vencidas y próximas 7 días con "Registrar dosis"), mis mascotas y accesos rápidos. |
 | **Panel de gráficas** | Dentro de Reportes: total de mascotas, vacunas aplicadas, próximas, vencidas, gasto y gráficos. |
-| **Mascota compañera** | Botón flotante con la foto/avatar de la mascota principal: saluda ("¡Woof!"/"¡Miau!"), avisa de sus vacunas y tiene necesidades estilo tamagotchi (comida, paseo, baño, cariño). |
+| **Mascota compañera** | Botón flotante con la foto/avatar de la mascota principal: saluda ("¡Woof!"/"¡Miau!"), avisa de sus vacunas y tiene necesidades estilo tamagotchi (comida, paseo, baño, cariño). Se puede **arrastrar** a cualquier parte de la pantalla y avisa que se puede tocar al aparecer. |
 | **Cuidado** | Guías de aseo y bienestar por especie (Aseo, Salud, Rutina) en ventanas con pasos, favoritos y lista de verificación semanal. |
 | **Exportación PDF** | Carnet / informe de vacunación descargable en PDF. |
 
