@@ -259,7 +259,7 @@ Verificado en producción: crear mascota con avatar, cambiar avatar, quitar foto
 
 Pedido del estudiante: una pestaña de inicio tras iniciar sesión (el panel de gráficas pasa a Reportes), una mascota "compañera"
 flotante tipo tamagotchi, un formulario con más datos opcionales y una sección de aseo inspirada en una app de referencia.
-Se trabajó en una **rama aparte**; el merge a `main` queda pendiente de aprobación del estudiante.
+Se trabajó en una **rama aparte**; el merge a `main` se hizo tras la aprobación del estudiante (ver cierre de la fase).
 
 - **Orquestador (contratos):** migración `0003_datos_extra_mascota.sql` (sexo, esterilizado, color, microchip, alergias, notas y
   `principal` con índice único parcial: máx. una compañera por usuario), tipos en `database.ts`/`dominio.ts`, fixtures, 5 íconos
@@ -279,3 +279,24 @@ Se trabajó en una **rama aparte**; el merge a `main` queda pendiente de aprobac
 **Verificación (orquestador):** typecheck, lint, 390 pruebas y build OK. Probado en navegador a 390 px (sin scroll horizontal) y en
 escritorio: Inicio, compañera (abrir, acción "Pasear"), Cuidado (modal), formulario, Reportes → panel, redirección de `/dashboard`.
 **Requisito de despliegue:** ejecutar `0003_datos_extra_mascota.sql` en Supabase antes de crear/editar mascotas con la versión nueva.
+
+**Cierre de la Fase 6 (2026-12-10):** el estudiante aprobó el merge, pero el orquestador comprobó que la migración `0003` aún no
+estaba aplicada y **lo detuvo** (en producción habría fallado crear/editar mascotas). Tras "migración lista" se verificaron las
+columnas, se guardó una mascota real con los campos nuevos (Nono: macho, esterilizado, color, compañera) y se hizo el merge
+*fast-forward* a `main`. CI verde y producción verificada (Inicio a 390 px, compañera, `/api/salud`). Se reinició el servidor local
+del estudiante, que seguía dañado desde la Fase 5c y bloqueaba la carpeta `.next`.
+
+### Fase 6b · Colores de Cuidado y documentación · 2026-12-10 (rama `ajuste/cuidado-colores`)
+
+- **Pedido:** en Cuidado, quitar el fondo amarillo para que combine con el resto de la app, usar el verde de la app en el selector
+  Perro/Gato, que la pestaña activa tenga el color de su tema y cambiar el morado por celeste/azul.
+- **Cambios (orquestador):** sin fondo propio (usa el de la app) y bordes `slate-200`; selector de especie `emerald-600`; la pestaña
+  activa toma el color de su tarjeta destacada (Aseo `sky-700`, Salud `teal-700`, Rutina `orange-700`); el color `ciruela` pasó a
+  `celeste`; recuadro de frecuencia y números de pasos del modal en verde. 390 pruebas OK, verificado a 390 px; merge aprobado y
+  publicado.
+- **Explicación al estudiante:** cómo bajan las necesidades de la compañera (comida 6/h, paseo 5/h, cariño 4/h, baño 1,5/h; se
+  calculan con la hora de la última actualización y se guardan en el navegador).
+- **Documentación:** [manual](MANUAL_USUARIO.md) reorganizado en 16 secciones (nuevas: *Inicio*, *La mascota compañera*,
+  *Cuidado*; el panel pasa a *Reportes → Panel con gráficas*; formulario con los campos opcionales; celular con 5 pestañas; nuevas
+  preguntas frecuentes) con capturas nuevas tomadas en producción; README (módulos, capturas y agentes A6–A10) y
+  [resumen de uso de IA](RESUMEN_USO_IA.md) (métricas y § 4c).

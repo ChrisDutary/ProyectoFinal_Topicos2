@@ -65,11 +65,11 @@ flowchart TB
 
 | Métrica | Valor |
 |---|---|
-| Agentes de IA utilizados | 1 orquestador + 6 subagentes (11 lanzamientos en 5 fases; A3, A4 y A5 volvieron en la Fase 5) |
-| Tiempo de los subagentes | A1 ≈ 6 min · A2 ≈ 5 min · A5 ≈ 5 min · A3 ≈ 14 min · A4 ≈ 14 min · A5 manual ≈ 3 min · Fase 5: A6 ≈ 9 min, A3 ≈ 7 min, A4 ≈ 12 min (en paralelo por fase) |
-| Commits | 17 al cierre de la Fase 5, todos revisados por el orquestador |
-| Código fuente | 105 archivos `.ts/.tsx`, ~7 100 líneas (sin pruebas) |
-| Pruebas unitarias | 279 en 25 archivos · cobertura de la lógica de negocio (`src/lib`) **98,9 %** |
+| Agentes de IA utilizados | 1 orquestador + 10 subagentes (15 lanzamientos en 6 fases; A3, A4 y A5 volvieron en la Fase 5; A7–A10 en la Fase 6) |
+| Tiempo de los subagentes | A1 ≈ 6 min · A2 ≈ 5 min · A5 ≈ 5 min · A3 ≈ 14 min · A4 ≈ 14 min · A5 manual ≈ 3 min · Fase 5: A6 ≈ 9 min, A3 ≈ 7 min, A4 ≈ 12 min · Fase 6: A7 ≈ 5 min, A9 ≈ 4 min, A8 ≈ 6 min, A10 ≈ 10 min (en paralelo por fase) |
+| Commits | 22 al cierre de la Fase 6, todos revisados por el orquestador; la Fase 6 se integró por **rama aparte** con merge aprobado por el estudiante |
+| Código fuente | 119 archivos `.ts/.tsx`, ~12 000 líneas (sin pruebas) |
+| Pruebas unitarias | 390 en 33 archivos · cobertura de la lógica de negocio (`src/lib`) **98,1 %** |
 | Pruebas end-to-end | 17 escenarios (incluido aislamiento entre usuarios) |
 | SonarCloud | Quality Gate **OK** · 0 bugs · 0 vulnerabilidades · 0 *code smells* · 0 *hotspots* · duplicación 0 % |
 | Cobertura en SonarCloud | 98,9 % sobre la lógica de negocio (interfaz y servicios excluidos solo de la métrica; ver § 6) |
@@ -103,6 +103,18 @@ una alerta inmediata de foto inválida, y reportó un descuadre en móvil. El or
 reportes, estilo gráfico y logo, con vistas previas), fijó contratos (migración `0002`, catálogo de avatares, firmas de íconos) y lanzó
 tres agentes en paralelo. El agente de reportes usó los *skills* `dataviz` y `design:ux-copy`; el de ilustración revisó sus propios
 dibujos en capturas y redibujó 5 razas. Esto muestra el ciclo completo: **uso real → retroalimentación → plan → agentes → verificación**.
+
+## 4c. Fase 6: nuevas funciones en rama aparte
+
+El estudiante propuso una página de inicio tras iniciar sesión y mover el panel de gráficas a Reportes; pidió la **opinión de la IA
+antes de ejecutar**, que recomendó qué mostrar en Inicio (frase de estado, "Lo que toca", mascotas, accesos rápidos y bienvenida).
+Sobre esa base añadió tres ideas propias: una **mascota compañera** estilo tamagotchi, un **formulario con más datos opcionales** y
+una sección de **Cuidado** inspirada en una captura de otra app. Esta vez exigió trabajar en una **rama aparte** y aprobar el merge
+solo después de las pruebas. El orquestador fijó contratos (migración `0003`, tipos, íconos, navegación de 5 pestañas, montaje de la
+compañera) y lanzó **cuatro agentes en paralelo** (A7 Inicio, A8 Compañera, A9 Formulario, A10 Cuidado). Luego integró, compiló,
+probó en el navegador a 390 px y **detuvo el merge** al comprobar que la migración aún no estaba aplicada (habría roto el alta de
+mascotas en producción); lo hizo tras la confirmación del estudiante y una prueba de guardado real. Un ajuste posterior de colores
+(Cuidado con el verde de la app y un color por tema) siguió el mismo flujo rama → pruebas → aprobación → merge.
 
 ## 5. Lo que hizo el humano (y por qué importa)
 

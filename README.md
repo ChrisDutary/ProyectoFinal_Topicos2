@@ -47,13 +47,16 @@ Detalle completo en [`docs/PROBLEMA_Y_OUTCOME.md`](docs/PROBLEMA_Y_OUTCOME.md).
 | Módulo | Qué permite |
 |---|---|
 | **Autenticación** | Registro e inicio de sesión con Clerk; todas las páginas internas están protegidas. |
-| **Mascotas** | Crear, ver, editar y eliminar mascotas (nombre, especie, raza, fecha de nacimiento, peso y foto opcional). |
+| **Mascotas** | Crear, ver, editar y eliminar mascotas (nombre, especie, fecha de nacimiento y, opcionales, raza, sexo, color, peso, esterilización, microchip, alergias, notas, foto o avatar ilustrado). |
 | **Vacunas** | Registrar, editar y eliminar vacunas aplicadas (tipo del catálogo, fecha, veterinario/clínica, lote, costo, observaciones). |
 | **Próxima fecha y estado** | La próxima fecha se calcula sola en el servidor (serie inicial y refuerzo). Estados: al día, próxima (≤ 15 días) y vencida. |
 | **Esquema recomendado** | Compara lo aplicado con el catálogo por especie y edad: aplicadas, faltantes, opcionales y pendientes por edad, con % de cumplimiento. |
 | **Calendario y alertas** | Calendario de próximas dosis y alertas en pantalla de vacunas próximas y vencidas. |
 | **Reportes** | Historial por mascota, próximas en 30/60/90 días, vencidas con días de atraso, % de cumplimiento, gasto por mascota/mes/año y vacunas por veterinaria; filtros por mascota, vacuna y fechas; gráficos con Recharts. |
-| **Dashboard** | Resumen: total de mascotas, vacunas aplicadas, próximas, vencidas y gasto. |
+| **Inicio** | Primera pantalla tras iniciar sesión: estado en una frase, "Lo que toca" (vencidas y próximas 7 días con "Registrar dosis"), mis mascotas y accesos rápidos. |
+| **Panel de gráficas** | Dentro de Reportes: total de mascotas, vacunas aplicadas, próximas, vencidas, gasto y gráficos. |
+| **Mascota compañera** | Botón flotante con la foto/avatar de la mascota principal: saluda ("¡Woof!"/"¡Miau!"), avisa de sus vacunas y tiene necesidades estilo tamagotchi (comida, paseo, baño, cariño). |
+| **Cuidado** | Guías de aseo y bienestar por especie (Aseo, Salud, Rutina) en ventanas con pasos, favoritos y lista de verificación semanal. |
 | **Exportación PDF** | Carnet / informe de vacunación descargable en PDF. |
 
 ## Stack
@@ -86,9 +89,13 @@ Crea una cuenta gratis para probarla (Clerk en modo desarrollo: verás la etique
 
 ### Capturas
 
-| Dashboard | Mis mascotas |
+| Inicio | Mis mascotas |
 |---|---|
-| ![Dashboard](docs/img/captura-dashboard.png) | ![Mascotas](docs/img/captura-mascotas.png) |
+| ![Inicio](docs/img/manual-inicio-app.png) | ![Mascotas](docs/img/captura-mascotas.png) |
+| **Mascota compañera (celular)** | **Cuidado (celular)** |
+| ![Mascota compañera](docs/img/manual-companera.png) | ![Cuidado](docs/img/manual-cuidado.png) |
+| **Panel de gráficas** | **Reportes** |
+| ![Panel de gráficas](docs/img/captura-dashboard.png) | ![Reportes](docs/img/manual-reportes.png) |
 | **Esquema recomendado** | **Calendario y alertas** |
 | ![Esquema](docs/img/captura-esquema.png) | ![Calendario](docs/img/captura-calendario.png) |
 
@@ -164,7 +171,7 @@ ProyectoFinal_Topicos2/
 ├─ src/
 │  ├─ app/                      # rutas (App Router)
 │  │  ├─ sign-in/, sign-up/     # páginas de Clerk
-│  │  └─ (app)/                 # zona protegida: dashboard, mascotas, calendario, reportes
+│  │  └─ (app)/                 # zona protegida: inicio, mascotas, calendario, cuidado, reportes
 │  ├─ components/               # componentes de UI por módulo
 │  ├─ acciones/                 # Server Actions (validan con zod y llaman servicios)
 │  ├─ servicios/                # acceso a datos (siempre filtra por userId)
@@ -192,6 +199,11 @@ El proyecto se construyó con **Claude Code** organizado como un equipo de agent
 | **A3 · Interfaz** | Layout, mascotas, vacunas, esquema, calendario y alertas. |
 | **A4 · Reportes** | Reportes, filtros, gráficos, dashboard y PDF. |
 | **A5 · Calidad y docs** | CI, SonarCloud, README, guías y documentación técnica. |
+| **A6 · Ilustración** | Logo, íconos lineales y avatares a color por raza. |
+| **A7 · Inicio** | Página de Inicio y traslado del panel de gráficas a Reportes. |
+| **A8 · Compañera** | Mascota compañera flotante (tamagotchi). |
+| **A9 · Formulario** | Datos extra opcionales de la mascota y mascota principal. |
+| **A10 · Cuidado** | Sección de guías de aseo con ilustraciones, modales y lista semanal. |
 
 El orquestador define los contratos, cada agente trabaja solo en sus carpetas y entrega un reporte; el
 orquestador revisa, ejecuta pruebas e integra. El estudiante aprueba cada fase. Todo lo generado por la
