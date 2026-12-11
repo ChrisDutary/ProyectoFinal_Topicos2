@@ -1,16 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type PointerEvent as EventoPuntero } from "react";
 import { Icono, type NombreIcono } from "@/components/marca";
 import { AvatarMascota } from "@/components/mascotas/AvatarMascota";
 import {
   etiquetaAccion,
   etiquetaNecesidad,
   fraseOcasional,
+  mensajeBienvenida,
   mensajesAlAbrir,
   respuestaAccion,
-  saludo,
   type AvisoVacuna,
 } from "@/lib/companero/mensajes";
 import {
@@ -23,9 +23,24 @@ import {
   serializarEstado,
   type Necesidad,
 } from "@/lib/companero/necesidades";
-import { CLAVE_SALUDO, CLAVE_SELECCION, claveNecesidades, resolverCompanera } from "@/lib/companero/seleccion";
+import {
+  leerPosicion,
+  limitarPosicion,
+  orientacion,
+  serializarPosicion,
+  superaUmbral,
+  type Posicion,
+} from "@/lib/companero/posicion";
+import {
+  CLAVE_CONOCIDA,
+  CLAVE_POSICION,
+  CLAVE_SALUDO,
+  CLAVE_SELECCION,
+  claveNecesidades,
+  resolverCompanera,
+} from "@/lib/companero/seleccion";
 import type { Especie } from "@/types/dominio";
-import { escribir, leer, useAlmacenLocal } from "./almacen";
+import { borrar, escribir, leer, useAlmacenLocal, useTamanoVentana } from "./almacen";
 
 /** Datos mínimos de cada mascota que llegan desde el servidor. */
 export type MascotaCompanera = {
@@ -43,6 +58,10 @@ type MensajeChat = { id: number; autor: "mascota" | "usuario"; texto: string; en
 /** Retraso del saludo al cargar y duración de las burbujas. */
 const RETRASO_SALUDO_MS = 800;
 const DURACION_BURBUJA_MS = 4000;
+/** La burbuja de bienvenida dura más para que dé tiempo de leerla. */
+const DURACION_BIENVENIDA_MS = 7000;
+/** Tamaño del botón flotante (avatar `flotante` = size-13). */
+const BOTON = { ancho: 52, alto: 52 } as const;
 /** Cada cuánto dice algo con el chat cerrado. */
 const INTERVALO_FRASE_MS = 90_000;
 /** Refresco de las barras con el chat abierto. */
@@ -62,6 +81,9 @@ const COLOR_NIVEL = { bien: "bg-emerald-500", regular: "bg-amber-400", bajo: "bg
 function marcaDeTiempo(): number {
   return Date.now();
 }
+
+/** Gesto de arrastre en curso. */
+type Gesto = { puntero: number; x: number; y: number; inicio: Posicion; movido: boolean; ultima: Posicion | null };
 
 function leerNecesidades(mascotaId: string, ahora: number) {
   return decaer(leerEstado(leer("localStorage", claveNecesidades(mascotaId)), ahora), ahora);
@@ -86,12 +108,19 @@ export function CompaneroFlotante({
   );
   const mascota = mascotas.find((m) => m.id === actualId) ?? mascotas[0];
   const textoNecesidades = useAlmacenLocal(claveNecesidades(mascota.id));
+  const textoPosicion = useAlmacenLocal(CLAVE_POSICION);
+  const conocida = useAlmacenLocal(CLAVE_CONOCIDA) !== null;
+  const textoVentana = useTamanoVentana();
 
   const [abierto, setAbierto] = useState(false);
   const [ahora, setAhora] = useState<number | null>(null);
   const [chat, setChat] = useState<MensajeChat[]>([]);
   const [burbuja, setBurbuja] = useState<string | null>(null);
   const [selector, setSelector] = useState(false);
+  /** Posición mientras se arrastra (luego se guarda en localStorage). */
+  const [arrastre, setArrastre] = useState<Posicion | null>(null);
+  const gesto = useRef<Gesto | null>(null);
+  const ignorarClick = useRef(false);
 
   const contenedorRef = useRef<HTMLDivElement>(null);
   const botonRef = useRef<HTMLButtonElement>(null);
@@ -135,6 +164,7 @@ export function CompaneroFlotante({
   }
 
   function abrir() {
+    escribir("localStorage", CLAVE_CONOCIDA, "1");
     if (temporizadorBurbuja.current) clearTimeout(temporizadorBurbuja.current);
     setBurbuja(null);
     setSelector(false);
@@ -168,15 +198,15 @@ export function CompaneroFlotante({
     iniciarChat(m);
   }
 
-  // Saludo (Woof/Miau) una vez por sesión del navegador.
+  // Al aparecer (una vez por sesión del navegador): saludo + pista de que se puede tocar.
   const especie = mascota.especie;
   useEffect(() => {
     if (leer("sessionStorage", CLAVE_SALUDO)) return;
     const t = setTimeout(() => {
       escribir("sessionStorage", CLAVE_SALUDO, "1");
       if (temporizadorBurbuja.current) clearTimeout(temporizadorBurbuja.current);
-      setBurbuja(saludo(especie));
-      temporizadorBurbuja.current = setTimeout(() => setBurbuja(null), DURACION_BURBUJA_MS);
+      setBurbuja(mensajeBienvenida(especie, leer("localStorage", CLAVE_CONOCIDA) === null));
+      temporizadorBurbuja.current = setTimeout(() => setBurbuja(null), DURACION_BIENVENIDA_MS);
     }, RETRASO_SALUDO_MS);
     return () => clearTimeout(t);
   }, [especie]);
@@ -234,16 +264,102 @@ export function CompaneroFlotante({
 
   const otras = mascotas.filter((m) => m.id !== mascota.id);
 
+  // ---- Arrastre (ratón y dedo) -------------------------------------------
+  function tamanoVentana() {
+    return { ancho: window.innerWidth, alto: window.innerHeight };
+  }
+
+  function alBajarPuntero(e: EventoPuntero<HTMLButtonElement>) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    gesto.current = {
+      puntero: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      inicio: { derecha: window.innerWidth - r.right, abajo: window.innerHeight - r.bottom },
+      movido: false,
+      ultima: null,
+    };
+    try {
+      // Sigue recibiendo el movimiento aunque el dedo salga del botón.
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Algunos navegadores no lo permiten: el arrastre igual funciona sobre el botón.
+    }
+  }
+
+  function alMoverPuntero(e: EventoPuntero<HTMLButtonElement>) {
+    const g = gesto.current;
+    if (!g || g.puntero !== e.pointerId) return;
+    const dx = e.clientX - g.x;
+    const dy = e.clientY - g.y;
+    if (!g.movido) {
+      if (!superaUmbral(dx, dy)) return;
+      g.movido = true;
+      setBurbuja(null);
+      setAbierto(false);
+    }
+    g.ultima = limitarPosicion({ derecha: g.inicio.derecha - dx, abajo: g.inicio.abajo - dy }, tamanoVentana(), BOTON);
+    setArrastre(g.ultima);
+  }
+
+  function alSoltarPuntero(e: EventoPuntero<HTMLButtonElement>) {
+    const g = gesto.current;
+    if (!g || g.puntero !== e.pointerId) return;
+    gesto.current = null;
+    if (!g.movido) return;
+    // Fue un arrastre: se guarda dónde quedó y se ignora el click que llega después.
+    ignorarClick.current = e.type === "pointerup";
+    if (g.ultima) escribir("localStorage", CLAVE_POSICION, serializarPosicion(g.ultima));
+    setArrastre(null);
+  }
+
+  function volverASuLugar() {
+    borrar("localStorage", CLAVE_POSICION);
+  }
+
+  // ---- Dónde se dibuja -----------------------------------------------------
+  const [anchoTexto, altoTexto] = textoVentana?.split("x") ?? [];
+  const ventana = textoVentana ? { ancho: Number(anchoTexto), alto: Number(altoTexto) } : null;
+  const guardada = leerPosicion(textoPosicion);
+  const posicion = arrastre ?? (guardada && ventana ? limitarPosicion(guardada, ventana, BOTON) : null);
+  const orient = posicion && ventana ? orientacion(posicion, ventana, BOTON) : null;
+  const haciaAbajo = orient?.vertical === "abajo";
+  const aLaIzquierda = orient?.horizontal === "izquierda";
+
+  let estiloContenedor: CSSProperties | undefined;
+  if (posicion && ventana) {
+    estiloContenedor = {
+      ...(haciaAbajo
+        ? { top: ventana.alto - posicion.abajo - BOTON.alto }
+        : { bottom: posicion.abajo }),
+      ...(aLaIzquierda
+        ? { left: ventana.ancho - posicion.derecha - BOTON.ancho }
+        : { right: posicion.derecha }),
+    };
+  }
+  const clasesPosicion = posicion
+    ? `${haciaAbajo ? "flex-col-reverse" : "flex-col"} ${aLaIzquierda ? "items-start" : "items-end"}`
+    : "right-4 bottom-20 flex-col items-end sm:right-6 sm:bottom-6";
+  const estiloPanel: CSSProperties | undefined = orient
+    ? { maxHeight: `min(36rem, ${orient.altoDisponible}px)`, width: `min(20rem, ${orient.anchoDisponible}px)` }
+    : undefined;
+  const clasesBurbuja = `${haciaAbajo ? "top-full mt-3" : "bottom-full mb-3"} ${
+    aLaIzquierda ? "left-2" : "right-2"
+  } ${haciaAbajo ? (aLaIzquierda ? "rounded-tl-sm" : "rounded-tr-sm") : aLaIzquierda ? "rounded-bl-sm" : "rounded-br-sm"}`;
+
   return (
     <div
       ref={contenedorRef}
-      className="fixed right-4 bottom-20 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6 print:hidden"
+      style={estiloContenedor}
+      className={`fixed z-40 flex gap-3 print:hidden ${clasesPosicion}`}
     >
       {abierto && (
         <section
           id={idPanel}
           role="dialog"
           aria-labelledby={idTitulo}
+          style={estiloPanel}
           className="flex max-h-[min(36rem,calc(100dvh-10rem))] w-[min(20rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-emerald-100 bg-white text-slate-800 shadow-xl transition duration-200 ease-out starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none"
         >
           {/* Encabezado */}
@@ -375,6 +491,16 @@ export function CompaneroFlotante({
                 )}
               </div>
             )}
+
+            {guardada && (
+              <button
+                type="button"
+                onClick={volverASuLugar}
+                className="mt-3 block text-sm font-medium text-slate-600 underline underline-offset-2 hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+              >
+                Volver a su lugar
+              </button>
+            )}
           </div>
         </section>
       )}
@@ -387,7 +513,7 @@ export function CompaneroFlotante({
         {burbuja && !abierto && (
           <p
             aria-hidden
-            className="absolute right-2 bottom-full mb-3 w-max max-w-[min(14rem,calc(100vw-3rem))] rounded-2xl rounded-br-sm bg-white px-3 py-2 text-sm font-medium text-emerald-900 shadow-lg ring-1 ring-emerald-200 transition duration-300 ease-out starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none"
+            className={`pointer-events-none absolute ${clasesBurbuja} w-max max-w-[min(14rem,calc(100vw-3rem))] rounded-2xl bg-white px-3 py-2 text-sm font-medium text-emerald-900 shadow-lg ring-1 ring-emerald-200 transition duration-300 ease-out starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none`}
           >
             {burbuja}
           </p>
@@ -395,15 +521,36 @@ export function CompaneroFlotante({
         <button
           ref={botonRef}
           type="button"
-          onClick={() => (abierto ? cerrar() : abrir())}
+          onClick={() => {
+            if (ignorarClick.current) {
+              ignorarClick.current = false;
+              return;
+            }
+            if (abierto) cerrar();
+            else abrir();
+          }}
+          onPointerDown={alBajarPuntero}
+          onPointerMove={alMoverPuntero}
+          onPointerUp={alSoltarPuntero}
+          onPointerCancel={alSoltarPuntero}
+          title="Tócame para abrir el chat. Arrástrame para moverme."
           aria-label={abierto ? `Cerrar chat con ${mascota.nombre}` : `Abrir chat con ${mascota.nombre}`}
           aria-haspopup="dialog"
           aria-expanded={abierto}
           aria-controls={abierto ? idPanel : undefined}
-          className="block rounded-full shadow-lg ring-4 ring-emerald-500 transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 motion-reduce:transition-none motion-reduce:hover:scale-100"
+          className={`relative block touch-none rounded-full shadow-lg ring-[3px] ring-emerald-500 transition select-none hover:scale-105 ${
+            arrastre ? "scale-110 cursor-grabbing shadow-2xl" : "cursor-grab"
+          } focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 motion-reduce:transition-none motion-reduce:hover:scale-100`}
         >
-          <span aria-hidden className="pointer-events-none block">
-            <AvatarMascota url={mascota.url} nombre={mascota.nombre} especie={mascota.especie} avatar={mascota.avatar} tamano="md" />
+          {/* Halo que late hasta que el usuario abre el chat por primera vez. */}
+          {!conocida && !abierto && !arrastre && (
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-emerald-400/40 motion-reduce:hidden"
+            />
+          )}
+          <span aria-hidden className="pointer-events-none relative block">
+            <AvatarMascota url={mascota.url} nombre={mascota.nombre} especie={mascota.especie} avatar={mascota.avatar} tamano="flotante" />
           </span>
           {mascota.avisos.length > 0 && (
             <span

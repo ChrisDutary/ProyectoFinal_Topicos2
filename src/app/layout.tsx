@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "VacuPet · Control de vacunas para mascotas",
+  title: "VacuPet · Vacunas y cuidados para tus mascotas",
   description:
-    "Registra a tus mascotas y sus vacunas, conoce la próxima fecha y nunca pierdas un refuerzo.",
+    "Vacunas, cuidados y recordatorios de tus mascotas en un solo lugar: carnet en PDF, alertas antes de cada dosis, guías de aseo y una mascota compañera.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

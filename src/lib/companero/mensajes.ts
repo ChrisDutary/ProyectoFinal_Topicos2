@@ -36,6 +36,16 @@ export function saludo(especie: Especie): string {
   return especie === "perro" ? "¡Woof!" : "¡Miau!";
 }
 
+/**
+ * Burbuja al aparecer: saludo + pista de que se puede tocar.
+ * La primera vez (nunca ha abierto el chat) explica también que se puede arrastrar.
+ */
+export function mensajeBienvenida(especie: Especie, primeraVez: boolean): string {
+  return primeraVez
+    ? `${saludo(especie)} Tócame para cuidarme. También puedes arrastrarme.`
+    : `${saludo(especie)} Tócame si quieres jugar.`;
+}
+
 /** Etiqueta corta de cada necesidad (barras). */
 export function etiquetaNecesidad(necesidad: Necesidad, especie: Especie): string {
   switch (necesidad) {
@@ -201,7 +211,7 @@ export function todasLasFrases(): string[] {
   const lista: string[] = [];
   for (const especie of ["perro", "gato"] as const) {
     for (const n of NECESIDADES) lista.push(...PIDE[especie][n], ...RESPUESTAS[especie][n]);
-    lista.push(...FELIZ[especie], saludo(especie));
+    lista.push(...FELIZ[especie], saludo(especie), mensajeBienvenida(especie, true), mensajeBienvenida(especie, false));
   }
   return lista;
 }

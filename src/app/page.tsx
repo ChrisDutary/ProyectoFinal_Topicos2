@@ -8,7 +8,7 @@ const FUNCIONES: readonly { icono: NombreIcono; titulo: string; texto: string }[
   {
     icono: "mascotas",
     titulo: "Tus mascotas en un lugar",
-    texto: "Perros y gatos con foto, edad y peso. Solo tú ves su información.",
+    texto: "Ficha completa de perros y gatos: foto, edad, peso, sexo, microchip y alergias. Solo tú la ves.",
   },
   {
     icono: "vacuna",
@@ -35,6 +35,16 @@ const FUNCIONES: readonly { icono: NombreIcono; titulo: string; texto: string }[
     titulo: "Carnet en PDF",
     texto: "Descarga el carnet de vacunación para la veterinaria o un viaje.",
   },
+  {
+    icono: "cuidado",
+    titulo: "Guías de cuidado",
+    texto: "Paso a paso para bañarlo, cepillarlo, cortarle las uñas y más, para perro o gato.",
+  },
+  {
+    icono: "burbuja",
+    titulo: "Tu mascota compañera",
+    texto: "Tu mascota te saluda y te recuerda cuándo comer, pasear o bañarse, como un tamagotchi.",
+  },
 ];
 
 export default function Inicio() {
@@ -46,8 +56,8 @@ export default function Inicio() {
         </span>
         <h1 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">VacuPet</h1>
         <p className="mx-auto mt-3 max-w-xl text-base text-slate-700 sm:text-lg">
-          El control de vacunas de tus mascotas, sin papeles ni olvidos. Registra cada dosis y te
-          decimos qué está al día, qué se acerca y qué está vencido.
+          Vacunas, cuidados y recordatorios de tus mascotas en un solo lugar. Te decimos qué está al
+          día, qué se acerca y cómo mantenerlos limpios y felices.
         </p>
 
         <div className="mt-6 flex min-h-11 flex-wrap justify-center gap-3">
@@ -70,15 +80,15 @@ function BotonesSesion() {
           Crear cuenta gratis
         </Link>
         <Link href="/sign-in" className={`${clasesBoton("secundario")} px-5 py-2.5 text-base`}>
-          Iniciar sesión
+          Ya tengo cuenta
         </Link>
       </Show>
       <Show when="signed-in">
         <Link href="/inicio" className={`${clasesBoton("primario")} px-5 py-2.5 text-base`}>
-          Ir a mi panel
+          Entrar a VacuPet
         </Link>
         <Link href="/mascotas" className={`${clasesBoton("secundario")} px-5 py-2.5 text-base`}>
-          Ver mis mascotas
+          Ver a mis mascotas
         </Link>
       </Show>
     </>
@@ -102,7 +112,7 @@ function SeccionFunciones() {
         <h2 id="titulo-funciones" className="sr-only">
           Funciones
         </h2>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FUNCIONES.map((f) => (
             <li key={f.titulo} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <span className="flex size-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
