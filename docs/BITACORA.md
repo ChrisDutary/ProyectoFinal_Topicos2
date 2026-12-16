@@ -328,3 +328,19 @@ del estudiante, que seguía dañado desde la Fase 5c y bloqueaba la carpeta `.ne
   alcance (unos 60 componentes más las 26 guías, el catálogo de vacunas y el PDF) y se dejó para una fase futura.
 - **Documentación:** manual (sección 1 con los botones nuevos, sección 3 con la pista y *Moverla a otro lugar*, celular y
   preguntas frecuentes) con dos capturas nuevas (`manual-inicio.png`, `manual-companera-pista.png`).
+
+### Fase 8 · Entregables de la guía del proyecto final · 2026-12-16 (rama `docs/entrega-final`, #14)
+
+- **Pedido:** el estudiante compartió la guía del proyecto final y pidió revisar si estaba todo. El orquestador comparó punto
+  por punto **sin cambiar nada** y reportó lo que faltaba: issues, PRs, identificación de commits, historial de cambios, spec de
+  API, arquitectura original junto a la final y la presentación. El estudiante autorizó todo menos la presentación (para después).
+- **Hallazgo:** `docs/img/arquitectura.png`, presentada como "final", era idéntica al diagrama original de la Etapa 2. Se hizo
+  un diagrama final real (`arquitectura-final.png`, con fuente HTML editable) y se guardó el original como `arquitectura-original.png`.
+- **Issues y PRs retroactivos:** GitHub no permite fechas pasadas, así que se crearon el 16/12/2026 marcados como
+  `retroactivo` y con la fecha real en el texto: issues #1–#13 (uno por fase, con el agente responsable y la decisión humana,
+  cerrados con sus commits), PRs #16–#18 de las Fases 6, 6b y 7 contra ramas base en el commit anterior a cada merge (no tocan
+  `main`). Issues abiertos reales: #14 (esta entrega) y #15 (selector de idioma, pendiente).
+- **Specs** en `docs/specs/`: outcome, architecture, business-rules, api, data-model (con las migraciones 0002 y 0003),
+  acceptance-criteria (HU-24 a HU-28 para las funciones nuevas) y ai-log. Además `CHANGELOG.md` y la sección del README
+  *Cómo identificar el trabajo humano y el de los agentes*.
+- **Integración:** por un PR real hacia `main`; el merge lo hace el estudiante desde GitHub.

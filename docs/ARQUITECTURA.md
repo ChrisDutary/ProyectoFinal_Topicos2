@@ -3,7 +3,9 @@
 Documento técnico: cómo está organizada la aplicación, cómo fluyen los datos, por qué se tomaron las
 decisiones de diseño y cuáles son las reglas de negocio.
 
-![Arquitectura de alto nivel](img/arquitectura.png)
+![Arquitectura final de alto nivel](img/arquitectura-final.png)
+
+> La arquitectura original de la Etapa 2 y lo que cambió están en [specs/architecture.md](specs/architecture.md). El modelo de datos actualizado con las migraciones `0002` y `0003` está en [specs/data-model.md](specs/data-model.md).
 
 ---
 

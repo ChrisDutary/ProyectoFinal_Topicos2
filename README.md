@@ -76,8 +76,11 @@ Detalle completo en [`docs/PROBLEMA_Y_OUTCOME.md`](docs/PROBLEMA_Y_OUTCOME.md).
 
 ## Arquitectura
 
-![Diagrama de arquitectura](docs/img/arquitectura.png)
+| Original (Etapa 2) | Final (diciembre 2026) |
+|---|---|
+| ![Arquitectura original de la Etapa 2](docs/img/arquitectura-original.png) | ![Arquitectura final con Inicio, Cuidado, mascota compañera, Storage, /api/salud, SonarCloud y el equipo de agentes](docs/img/arquitectura-final.png) |
 
+Qué cambió entre ambas y por qué: [`docs/specs/architecture.md`](docs/specs/architecture.md).
 Explicación detallada, diagramas Mermaid (componentes, entidad-relación y secuencias) y decisiones de
 diseño en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
 
@@ -164,7 +167,9 @@ _Capturas tomadas durante las pruebas end-to-end con datos de prueba._
 ```
 ProyectoFinal_Topicos2/
 ├─ .github/workflows/ci.yml     # CI: lint + typecheck + cobertura + SonarCloud
+├─ CHANGELOG.md                 # historial de cambios por fase
 ├─ docs/                        # plan, bitácora, arquitectura, guías e historias de usuario
+│  ├─ specs/                     # outcome, arquitectura, reglas, API, modelo de datos, criterios, AI log
 │  ├─ bitacora/                 # reporte de cada agente de IA
 │  └─ img/                      # diagramas y capturas
 ├─ supabase/migrations/         # script SQL del esquema y datos semilla
@@ -213,6 +218,32 @@ IA se revisa, se prueba y se corrige antes de integrarse.
 - Registro de lo que hizo cada agente y sus decisiones: [`docs/BITACORA.md`](docs/BITACORA.md)
 - Historias de usuario: [`docs/historias-de-usuario.md`](docs/historias-de-usuario.md)
 - **Resumen del uso de IA** (métricas, errores detectados, límites y lecciones): [`docs/RESUMEN_USO_IA.md`](docs/RESUMEN_USO_IA.md)
+- **AI Development Log** (herramientas, equipo, línea de tiempo y prompts): [`docs/specs/ai-log.md`](docs/specs/ai-log.md)
+
+### Cómo identificar el trabajo humano y el de los agentes
+
+| Dónde | Cómo se distingue |
+|---|---|
+| **Commits** | Todos los escribió el **orquestador** (Claude Code) en la cuenta del estudiante y llevan la línea `Co-Authored-By: Claude …`. El mensaje empieza con la fase (`Fase 6: …`, `Docs: …`, `Calidad: …`) y en la bitácora se ve qué agente hizo cada parte. Los commits `Merge pull request …` se crean cuando el **estudiante** aprueba y fusiona el PR en GitHub. |
+| **Issues** | Etiqueta `agente-ia` = trabajo de los agentes; `decision-humana` = decisión o aprobación del estudiante. Cada issue nombra al agente responsable y lo que decidió el estudiante. |
+| **PRs** | Describen qué hicieron los agentes y la sección *Revisión y aprobación humana*. |
+| **Bitácora** | [`docs/BITACORA.md`](docs/BITACORA.md) registra por fase qué pidió el estudiante, qué hizo cada agente y quién aprobó; los reportes de cada agente están en [`docs/bitacora/`](docs/bitacora/). |
+
+Los issues #1–#13 y los PRs #16–#18 son **retroactivos**: se crearon el 16/12/2026 para registrar trabajo ya hecho
+(GitHub no permite fechas pasadas) y llevan la fecha real en el texto. Los commits conservan su fecha original.
+Historial de cambios por fase: [`CHANGELOG.md`](CHANGELOG.md).
+
+## Specs
+
+| Spec | Archivo |
+|---|---|
+| Outcome | [`docs/specs/outcome.md`](docs/specs/outcome.md) |
+| Arquitectura (original y final) | [`docs/specs/architecture.md`](docs/specs/architecture.md) |
+| Reglas de negocio | [`docs/specs/business-rules.md`](docs/specs/business-rules.md) |
+| API | [`docs/specs/api.md`](docs/specs/api.md) |
+| Modelo de datos | [`docs/specs/data-model.md`](docs/specs/data-model.md) |
+| Criterios de aceptación | [`docs/specs/acceptance-criteria.md`](docs/specs/acceptance-criteria.md) |
+| AI log | [`docs/specs/ai-log.md`](docs/specs/ai-log.md) |
 
 ## Manual de usuario
 
