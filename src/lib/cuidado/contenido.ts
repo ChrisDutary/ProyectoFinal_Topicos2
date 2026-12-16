@@ -625,8 +625,8 @@ export const ELEMENTOS_CUIDADO: readonly ElementoCuidado[] = [
 
 /** Tarjeta destacada de cada pestaña y especie. */
 export const DESTACADOS: readonly Destacado[] = [
-  { pestana: "aseo", especie: "perro", titulo: "Esquema básico de aseo", color: "ciruela", ilustracion: "utensilios", guiaId: "esquema-aseo-perro" },
-  { pestana: "aseo", especie: "gato", titulo: "Esquema básico de aseo", color: "ciruela", ilustracion: "utensilios", guiaId: "esquema-aseo-gato" },
+  { pestana: "aseo", especie: "perro", titulo: "Esquema básico de aseo", color: "celeste", ilustracion: "utensilios", guiaId: "esquema-aseo-perro" },
+  { pestana: "aseo", especie: "gato", titulo: "Esquema básico de aseo", color: "celeste", ilustracion: "utensilios", guiaId: "esquema-aseo-gato" },
   { pestana: "salud", especie: "perro", titulo: "Revisión semanal en casa", color: "petroleo", ilustracion: "revision", guiaId: "revision-semanal" },
   { pestana: "salud", especie: "gato", titulo: "Revisión semanal en casa", color: "petroleo", ilustracion: "revision", guiaId: "revision-semanal" },
   { pestana: "rutina", especie: "perro", titulo: "Un día ideal", color: "teja", ilustracion: "rutina", guiaId: "rutina-diaria-perro" },

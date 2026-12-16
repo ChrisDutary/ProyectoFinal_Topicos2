@@ -47,7 +47,7 @@ describe("elementosDe", () => {
     expect(elementosDe("gato", "salud", propios, []).map((e) => e.id)).toEqual(["c"]);
   });
   it("excluye la guía destacada", () => {
-    const destacados = [{ pestana: "aseo", especie: "perro", titulo: "x", color: "ciruela", ilustracion: "bano", guiaId: "a" }] as const;
+    const destacados = [{ pestana: "aseo", especie: "perro", titulo: "x", color: "celeste", ilustracion: "bano", guiaId: "a" }] as const;
     expect(elementosDe("perro", "aseo", propios, destacados)).toEqual([]);
   });
   it("elementoPorId", () => {

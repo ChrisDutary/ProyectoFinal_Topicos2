@@ -84,11 +84,11 @@ export function SeccionCuidado({
     refsPestanas.current[id]?.focus();
   }
 
-  const estilo = destacado ? ESTILO_DESTACADO[destacado.color] : ESTILO_DESTACADO.ciruela;
+  const estilo = destacado ? ESTILO_DESTACADO[destacado.color] : ESTILO_DESTACADO.celeste;
   const paraQuien = mascota ? mascota.nombre : `tu ${NOMBRE[especie]}`;
 
   return (
-    <div className="-mx-4 -mt-6 min-w-0 bg-amber-50/80 px-4 pt-6 pb-10 sm:mx-0 sm:mt-0 sm:rounded-3xl sm:px-6">
+    <div className="min-w-0 pb-6">
       {/* Encabezado */}
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
@@ -96,7 +96,7 @@ export function SeccionCuidado({
           <p className="mt-1 text-sm text-slate-600">Guías sencillas de aseo y bienestar.</p>
         </div>
         {mascota && (
-          <div className="flex min-w-0 shrink items-center gap-2 rounded-full bg-white py-1 pr-3 pl-1 shadow-sm ring-1 ring-amber-100">
+          <div className="flex min-w-0 shrink items-center gap-2 rounded-full bg-white py-1 pr-3 pl-1 ring-1 ring-slate-200">
             <AvatarMascota url={mascota.url} nombre={mascota.nombre} especie={mascota.especie} avatar={mascota.avatar} tamano="sm" />
             <span className="max-w-24 truncate text-sm font-semibold text-slate-800 sm:max-w-40">{mascota.nombre}</span>
           </div>
@@ -115,8 +115,8 @@ export function SeccionCuidado({
               onClick={() => setEspecie(e.id)}
               className={`flex items-center justify-center gap-2 rounded-2xl border px-3 py-2.5 text-sm font-semibold transition-colors ${FOCO} ${
                 activa
-                  ? "border-slate-900 bg-slate-900 text-white"
-                  : "border-amber-200 bg-white text-slate-700 hover:bg-amber-100"
+                  ? "border-emerald-600 bg-emerald-600 text-white shadow-sm"
+                  : "border-slate-200 bg-white text-slate-700 hover:bg-emerald-50"
               }`}
             >
               <Icono nombre={e.id} className="size-5" />
@@ -127,7 +127,7 @@ export function SeccionCuidado({
       </div>
 
       {/* Pestañas tipo píldora */}
-      <div role="tablist" aria-label="Tipo de cuidado" className="mt-4 grid grid-cols-3 gap-1 rounded-full bg-white p-1 shadow-sm ring-1 ring-amber-100 sm:max-w-md">
+      <div role="tablist" aria-label="Tipo de cuidado" className="mt-4 grid grid-cols-3 gap-1 rounded-full bg-white p-1 ring-1 ring-slate-200 sm:max-w-md">
         {PESTANAS.map((p, i) => {
           const activa = p.id === pestana;
           return (
@@ -145,7 +145,7 @@ export function SeccionCuidado({
               onClick={() => setPestana(p.id)}
               onKeyDown={(e) => teclaPestana(e, i)}
               className={`rounded-full px-3 py-2 text-sm font-semibold transition-colors ${FOCO} ${
-                activa ? "bg-purple-800 text-white shadow" : "text-slate-600 hover:bg-amber-50"
+                activa ? estilo.pestana : "text-slate-600 hover:bg-slate-100"
               }`}
             >
               {p.etiqueta}
@@ -192,7 +192,7 @@ export function SeccionCuidado({
             aria-pressed={soloFavoritos}
             onClick={() => setSoloFavoritos((v) => !v)}
             className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold ${FOCO} ${
-              soloFavoritos ? "border-rose-300 bg-rose-50 text-rose-700" : "border-amber-200 bg-white text-slate-600"
+              soloFavoritos ? "border-rose-300 bg-rose-50 text-rose-700" : "border-slate-200 bg-white text-slate-600"
             }`}
           >
             <Icono nombre="corazon" className="size-4" fill={soloFavoritos ? "currentColor" : "none"} />
@@ -202,7 +202,7 @@ export function SeccionCuidado({
 
         {/* Grilla */}
         {visibles.length === 0 ? (
-          <p className="rounded-3xl bg-white px-4 py-6 text-center text-sm text-slate-600 ring-1 ring-amber-100">
+          <p className="rounded-3xl bg-white px-4 py-6 text-center text-sm text-slate-600 ring-1 ring-slate-200">
             Aún no marcas favoritos en esta pestaña. Toca el corazón de una tarjeta para guardarla.
           </p>
         ) : (
