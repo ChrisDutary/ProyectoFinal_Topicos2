@@ -22,6 +22,11 @@ export const NOMBRES_ICONO = [
   "perro",
   "gato",
   "veterinaria", // clínica / estetoscopio
+  "inicio", // casa (pestaña Inicio)
+  "cuidado", // gota con brillo (aseo)
+  "corazon", // favorito
+  "burbuja", // globo de diálogo (compañero)
+  "cerrar", // X
 ] as const;
 
 export type NombreIcono = (typeof NOMBRES_ICONO)[number];

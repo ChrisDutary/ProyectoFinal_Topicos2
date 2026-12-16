@@ -4,7 +4,7 @@
  */
 import type { CatalogoVacunaRow, MascotaRow, VacunaAplicadaRow } from "./database";
 
-export type { Especie } from "./database";
+export type { Especie, SexoMascota } from "./database";
 export type Mascota = MascotaRow;
 export type CatalogoVacuna = CatalogoVacunaRow;
 export type VacunaAplicada = VacunaAplicadaRow;

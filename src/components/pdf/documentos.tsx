@@ -12,6 +12,7 @@ import { AVISO_REFERENCIAL } from "@/lib/dominio/esquema";
 import { fichaCarnet, seccionesCarnet, textoEmision } from "@/lib/reportes/tablas";
 import type { BloqueMascotaPdf, DatosCarnet, DocumentoReporte, SeccionTabla } from "@/lib/reportes/tipos";
 import type { FechaISO } from "@/types/dominio";
+import { datosExtraMascota } from "@/components/mascotas/datosExtra";
 
 // Sin guiones de corte de palabra ("Reemplaza-da"): en español se ve mal.
 Font.registerHyphenationCallback((palabra) => [palabra]);
@@ -168,7 +169,7 @@ export function CarnetPdf({ carnet }: { carnet: DatosCarnet }) {
         <Text style={s.subtitulo}>{textoEmision(carnet.emitido)}</Text>
         <View style={s.separador} />
         <View style={s.ficha}>
-          {fichaCarnet(carnet).map(([etiqueta, valor]) => (
+          {[...fichaCarnet(carnet), ...datosExtraMascota(carnet.mascota)].map(([etiqueta, valor]) => (
             <View key={etiqueta} style={s.fichaItem}>
               <Text style={s.fichaEtiqueta}>{etiqueta}</Text>
               <Text style={s.fichaValor}>{valor}</Text>

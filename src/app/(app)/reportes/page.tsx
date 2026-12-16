@@ -66,11 +66,17 @@ async function ContenidoReportes({ searchParams }: Props) {
         titulo="Reportes"
         descripcion="Cómo van las vacunas de tus mascotas y qué toca hacer."
         acciones={
-          // <a> normal: es una descarga (Route Handler), no una página.
-          <a href={urlPdf} className={clasesBoton("primario")} download>
-            <Icono nombre="descargar" className="size-4" />
-            Descargar PDF
-          </a>
+          <>
+            <BotonEnlace href="/reportes/panel" variante="secundario">
+              <Icono nombre="panel" className="size-4 text-emerald-700" />
+              Ver panel con gráficas
+            </BotonEnlace>
+            {/* <a> normal: es una descarga (Route Handler), no una página. */}
+            <a href={urlPdf} className={clasesBoton("primario")} download>
+              <Icono nombre="descargar" className="size-4" />
+              Descargar PDF
+            </a>
+          </>
         }
       />
       <div className="space-y-6">

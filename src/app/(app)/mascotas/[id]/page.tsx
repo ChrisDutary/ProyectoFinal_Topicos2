@@ -8,6 +8,7 @@ import { BotonEnlace, EstadoVacio, clasesBoton, formatoFecha } from "@/component
 import { ConfirmarEliminacion } from "@/components/layout/ConfirmarEliminacion";
 import { EsqueletoPagina } from "@/components/layout/Esqueletos";
 import { AvatarMascota, NOMBRE_ESPECIE } from "@/components/mascotas/AvatarMascota";
+import { datosExtraMascota } from "@/components/mascotas/datosExtra";
 import { HistorialVacunas } from "@/components/vacunas/HistorialVacunas";
 import { alertas } from "@/lib/dominio/estados";
 import { hoyISO } from "@/lib/dominio/fechas";
@@ -80,6 +81,12 @@ async function FichaMascota({ params }: { params: Params }) {
             <h1 id="nombre-mascota" className="text-2xl font-bold break-words text-slate-900">
               {mascota.nombre}
             </h1>
+            {mascota.principal && (
+              <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-800 ring-1 ring-inset ring-emerald-200">
+                <Icono nombre="corazon" className="size-3.5" />
+                Compañera
+              </span>
+            )}
             <p className="text-slate-600">
               {NOMBRE_ESPECIE[mascota.especie]}
               {mascota.raza ? ` · ${mascota.raza}` : ""}
@@ -100,7 +107,28 @@ async function FichaMascota({ params }: { params: Params }) {
                 {mascota.peso_kg != null ? `${mascota.peso_kg.toLocaleString("es-PA")} kg` : "—"}
               </dd>
             </div>
+            {datosExtraMascota(mascota).map(([etiqueta, valor]) => (
+              <div key={etiqueta} className="min-w-0">
+                <dt className="text-slate-500">{etiqueta}</dt>
+                <dd className="font-medium break-words text-slate-900">{valor}</dd>
+              </div>
+            ))}
           </dl>
+          {mascota.alergias && (
+            <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+              <Icono nombre="alerta" className="mt-0.5 size-4 shrink-0 text-amber-600" />
+              <p className="min-w-0 break-words">
+                <span className="font-semibold">Alergias o condiciones: </span>
+                {mascota.alergias}
+              </p>
+            </div>
+          )}
+          {mascota.notas && (
+            <div className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-700">
+              <p className="font-medium text-slate-900">Notas</p>
+              <p className="break-words whitespace-pre-line">{mascota.notas}</p>
+            </div>
+          )}
           {pendientes.length > 0 && (
             <p
               className={`rounded-lg px-3 py-2 text-sm ${

@@ -6,6 +6,7 @@
  */
 
 export type Especie = "perro" | "gato";
+export type SexoMascota = "macho" | "hembra";
 
 export type CatalogoVacunaRow = {
   id: string;
@@ -33,6 +34,15 @@ export type MascotaRow = {
   foto_path: string | null;
   /** Avatar ilustrado elegido (migración 0002). Ver src/lib/marca/avatares.ts. */
   avatar: string | null;
+  /** Datos extra opcionales (migración 0003). */
+  sexo: SexoMascota | null;
+  esterilizado: boolean | null;
+  color: string | null;
+  microchip: string | null;
+  alergias: string | null;
+  notas: string | null;
+  /** Mascota "compañera" que aparece flotando en la app (máx. una por usuario). */
+  principal: boolean;
   created_at: string;
   updated_at: string;
 };
@@ -56,7 +66,20 @@ type Opcionales<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
 
 export type MascotaInsert = Opcionales<
   MascotaRow,
-  "id" | "raza" | "peso_kg" | "foto_path" | "avatar" | "created_at" | "updated_at"
+  | "id"
+  | "raza"
+  | "peso_kg"
+  | "foto_path"
+  | "avatar"
+  | "sexo"
+  | "esterilizado"
+  | "color"
+  | "microchip"
+  | "alergias"
+  | "notas"
+  | "principal"
+  | "created_at"
+  | "updated_at"
 >;
 export type VacunaAplicadaInsert = Opcionales<
   VacunaAplicadaRow,
