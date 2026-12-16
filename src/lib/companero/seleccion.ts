@@ -7,6 +7,10 @@ import type { AvisoVacuna } from "./mensajes";
 /** Claves de almacenamiento del navegador. */
 export const CLAVE_SELECCION = "vacupet:companero:seleccion";
 export const CLAVE_SALUDO = "vacupet:companero:saludo";
+/** Dónde dejó el usuario el botón flotante (JSON `{ derecha, abajo }`). */
+export const CLAVE_POSICION = "vacupet:companero:posicion";
+/** "1" cuando el usuario ya abrió el chat alguna vez (deja de mostrar la pista larga). */
+export const CLAVE_CONOCIDA = "vacupet:companero:conocida";
 export function claveNecesidades(mascotaId: string): string {
   return `vacupet:companero:necesidades:${mascotaId}`;
 }

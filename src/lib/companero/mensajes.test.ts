@@ -10,6 +10,7 @@ import {
   mensajesAlAbrir,
   respuestaAccion,
   saludo,
+  mensajeBienvenida,
   textoAvisoVacuna,
   todasLasFrases,
   type AvisoVacuna,
@@ -24,6 +25,19 @@ describe("saludo", () => {
   it("perro ladra y gato maúlla", () => {
     expect(saludo("perro")).toBe("¡Woof!");
     expect(saludo("gato")).toBe("¡Miau!");
+  });
+});
+
+describe("mensajeBienvenida", () => {
+  it("empieza con el saludo de su especie e invita a tocar", () => {
+    for (const primeraVez of [true, false]) {
+      expect(mensajeBienvenida("perro", primeraVez)).toMatch(/^¡Woof! Tócame/);
+      expect(mensajeBienvenida("gato", primeraVez)).toMatch(/^¡Miau! Tócame/);
+    }
+  });
+  it("solo la primera vez explica que se puede arrastrar", () => {
+    expect(mensajeBienvenida("perro", true)).toContain("arrastrarme");
+    expect(mensajeBienvenida("perro", false)).not.toContain("arrastrarme");
   });
 });
 

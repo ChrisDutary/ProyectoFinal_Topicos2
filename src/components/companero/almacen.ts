@@ -34,6 +34,30 @@ export function escribir(area: Area, clave: string, valor: string): void {
   window.dispatchEvent(new Event(EVENTO));
 }
 
+export function borrar(area: Area, clave: string): void {
+  memoria.delete(`${area}:${clave}`);
+  try {
+    window[area].removeItem(clave);
+  } catch {
+    // Sin almacenamiento: ya se borró de memoria.
+  }
+  window.dispatchEvent(new Event(EVENTO));
+}
+
+function suscribirVentana(aviso: () => void): () => void {
+  window.addEventListener("resize", aviso);
+  return () => window.removeEventListener("resize", aviso);
+}
+
+/** Tamaño de la ventana como texto "ancho x alto" (null en el servidor). */
+export function useTamanoVentana(): string | null {
+  return useSyncExternalStore(
+    suscribirVentana,
+    () => `${window.innerWidth}x${window.innerHeight}`,
+    () => null,
+  );
+}
+
 function suscribir(aviso: () => void): () => void {
   window.addEventListener("storage", aviso);
   window.addEventListener(EVENTO, aviso);

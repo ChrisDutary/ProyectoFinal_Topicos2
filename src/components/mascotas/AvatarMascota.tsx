@@ -7,6 +7,8 @@ export const NOMBRE_ESPECIE: Record<Especie, string> = { perro: "Perro", gato: "
 const TAMANOS = {
   sm: "size-10",
   md: "size-16",
+  /** Botón flotante de la mascota compañera (52 px). */
+  flotante: "size-13",
   lg: "size-28 sm:size-32",
 } as const;
 
