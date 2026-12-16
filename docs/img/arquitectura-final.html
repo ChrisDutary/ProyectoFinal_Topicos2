@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;width:2400px;height:1700px;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#1e293b;position:relative}
+.title{position:absolute;left:80px;top:30px;width:2240px;height:80px;background:#d1fae5;border:2px solid #059669;font:bold 40px Arial;color:#065f46;display:flex;align-items:center;justify-content:center}
+.app{position:absolute;left:420px;top:150px;width:1500px;height:1110px;border:2px solid #64748b;border-radius:30px;background:#f8fafc}
+.app>h2{margin:12px 0 0;text-align:center;font:bold 27px Arial;color:#334155}
+.col{position:absolute;top:70px;width:680px;height:1015px;border:2px solid;border-radius:22px;padding:58px 30px 0}
+.col h3{position:absolute;top:10px;left:0;right:0;margin:0;text-align:center;font:bold 25px Arial}
+.ui{left:30px;background:#dbeafe;border-color:#3b82f6}.ui h3{color:#1e3a8a}
+.srv{left:790px;background:#fef3c7;border-color:#d97706}.srv h3{color:#78350f}
+.b{background:#fff;border:2px solid;border-radius:12px;height:96px;margin-bottom:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:23px;line-height:1.25;padding:0 10px}
+.ui .b{border-color:#60a5fa}.srv .b{border-color:#f59e0b}
+.b small{font-size:18px;color:#475569}
+.new{position:relative}.new::after{content:"NUEVO";position:absolute;top:-11px;right:12px;background:#059669;color:#fff;font:bold 14px Arial;padding:2px 8px;border-radius:8px}
+.user{position:absolute;left:60px;top:620px;width:300px;text-align:center;font-size:24px;color:#1e3a8a}
+.user .head{width:120px;height:60px;border-radius:50%;background:#bfdbfe;border:2px solid #3b82f6;margin:0 auto}
+.user .body{width:250px;height:90px;border-radius:120px 120px 0 0;background:#bfdbfe;border:2px solid #3b82f6;margin:4px auto 8px}
+.cloud{position:absolute;left:1990px;top:250px;width:330px;height:150px;background:#f1f5f9;border:2px solid #64748b;border-radius:80px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px}
+.db{position:absolute;left:1990px;width:330px;background:#dcfce7;border:2px solid #16a34a;border-radius:160px/40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:22px;padding:30px 16px;line-height:1.3}
+.sb{position:absolute;left:1970px;top:520px;width:370px;height:560px;border:2px dashed #16a34a;border-radius:20px}
+.sb b{position:absolute;top:10px;width:100%;text-align:center;font-size:24px;color:#166534}
+.arrow{position:absolute;height:4px;background:#475569}.arrow::after{content:"";position:absolute;right:-4px;top:-9px;border:11px solid transparent;border-left:16px solid #475569}
+.lbl{position:absolute;font-size:20px;color:#334155;background:#fff;padding:0 6px}
+.dev{position:absolute;left:80px;top:1310px;width:2240px;height:350px;background:#ede9fe;border:2px solid #7c3aed;border-radius:20px}
+.dev h3{margin:12px 0 0;text-align:center;font:bold 27px Arial;color:#4c1d95}
+.steps{display:flex;gap:28px;padding:30px 30px 0;align-items:center}
+.s{flex:1;height:170px;background:#fff;border:2px solid #8b5cf6;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:22px;line-height:1.3;padding:0 8px}
+.s small{font-size:17px;color:#475569}
+.dev .note{text-align:center;font-size:19px;color:#4c1d95;margin-top:16px}
+</style></head><body>
+<div class="title">Arquitectura final · VacuPet · Control de vacunas y cuidados para mascotas</div>
+<div class="user"><div class="head"></div><div class="body"></div>Dueño de la mascota<br>(navegador web / celular)</div>
+<div class="arrow" style="left:330px;top:745px;width:100px"></div><div class="lbl" style="left:338px;top:712px">HTTPS</div>
+<div class="app"><h2>APLICACIÓN NEXT.JS 16 (TypeScript) – desplegada en Vercel</h2>
+ <div class="col ui"><h3>INTERFAZ – React 19 + Tailwind 4</h3>
+  <div class="b">Portada · Inicio de sesión / Registro<small>(componentes de Clerk, en español)</small></div>
+  <div class="b new">Inicio<small>(lo que toca hoy, mis mascotas, accesos rápidos)</small></div>
+  <div class="b">Mascotas y ficha<small>(foto, avatar ilustrado, datos opcionales)</small></div>
+  <div class="b">Vacunas · Esquema recomendado<small>(faltantes y % de cumplimiento)</small></div>
+  <div class="b">Calendario y alertas<small>(al día / próxima / vencida)</small></div>
+  <div class="b new">Cuidado<small>(26 guías de aseo, modales, lista semanal)</small></div>
+  <div class="b">Reportes + Panel de gráficas<small>(Recharts, filtros, PDF)</small></div>
+  <div class="b new">Mascota compañera flotante<small>(tamagotchi · estado en localStorage)</small></div>
+ </div>
+ <div class="col srv"><h3>SERVIDOR – Server Actions / API Routes</h3>
+  <div class="b">Protección de rutas<small>(src/proxy.ts · middleware de Clerk)</small></div>
+  <div class="b">Server Actions + validación zod<small>(crear / editar / eliminar mascotas y vacunas)</small></div>
+  <div class="b">Servicios con aislamiento por usuario<small>(requireUserId + filtro user_id)</small></div>
+  <div class="b">Lógica pura con pruebas (src/lib)<small>(próxima fecha, estados, esquema, reportes)</small></div>
+  <div class="b new">Lógica de compañera y Cuidado<small>(necesidades, mensajes, guías · funciones puras)</small></div>
+  <div class="b">Fotos en Storage privado<small>(validación 2 MB, URLs firmadas)</small></div>
+  <div class="b">Exportación a PDF<small>(/api/pdf/carnet · /api/pdf/reporte)</small></div>
+  <div class="b new">GET /api/salud<small>(pública · mantiene activo Supabase)</small></div>
+ </div>
+</div>
+<div class="arrow" style="left:1100px;top:290px;width:110px"></div><div class="lbl" style="left:1112px;top:256px">sesión</div>
+<div class="arrow" style="left:1100px;top:500px;width:110px"></div>
+<div class="arrow" style="left:1100px;top:1000px;width:110px"></div>
+<div class="cloud">Clerk<br>(autenticación de usuarios)</div>
+<div class="arrow" style="left:1890px;top:325px;width:95px;background:repeating-linear-gradient(90deg,#475569 0 10px,transparent 10px 18px)"></div><div class="lbl" style="left:1868px;top:290px">valida</div>
+<div class="sb"><b>Supabase</b></div>
+<div class="db" style="top:580px;height:270px"><b>PostgreSQL</b><span style="margin-top:10px">mascotas · vacunas_aplicadas<br>catalogo_vacunas</span><small style="font-size:18px;margin-top:10px">RLS activado · 3 migraciones</small></div>
+<div class="db" style="top:880px;height:180px">Storage<br>bucket privado de fotos</div>
+<div class="arrow" style="left:1890px;top:715px;width:95px"></div><div class="lbl" style="left:1866px;top:680px">consultas</div>
+<div class="arrow" style="left:1890px;top:970px;width:95px"></div>
+<div class="dev"><h3>CICLO DE DESARROLLO CON IA MULTIAGENTE</h3>
+ <div class="steps">
+  <div class="s">Estudiante<br><small>director: requisitos, decisiones, aprobación de merges</small></div>
+  <div class="s">Orquestador<br>Claude Code<br><small>Opus 5.5 · plan, contratos, revisión, commits</small></div>
+  <div class="s">10 subagentes<br>A1–A10<br><small>CLAUDE.md · skills · carpetas propias</small></div>
+  <div class="s">GitHub<br><small>ramas · issues · PRs · historial</small></div>
+  <div class="s">GitHub Actions<br><small>typecheck · lint · 415 pruebas Vitest · tarea diaria</small></div>
+  <div class="s">SonarCloud<br><small>Quality Gate OK<br>cobertura src/lib 98,2&nbsp;%</small></div>
+  <div class="s">Vercel<br><small>despliegue automático en cada push a main</small></div>
+ </div>
+ <div class="note">Cambios frente a la Etapa 2: Inicio, Cuidado y mascota compañera nuevos · Storage de fotos · /api/salud + mantenimiento diario · SonarCloud en lugar de SonarQube · subagentes de Claude Code en lugar de Copilot</div>
+</div>
+</body></html>
